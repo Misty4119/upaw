@@ -68,8 +68,8 @@
     },
     {
       "path": ".github/workflows/ci.yml",
-      "sha256": "65c972159405bdb7409e4f69a0267cb0136139b87011ae3e82705c4333584c3f",
-      "bytes": 3203
+      "sha256": "26031a4ed10ec57392cb2ff02f56eff9eb57cbfc18bdd8ebadc27e0e005a536d",
+      "bytes": 3375
     },
     {
       "path": ".github/workflows/release.yml",
