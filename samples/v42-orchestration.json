@@ -1,0 +1,26 @@
+{
+  "signals": {
+    "pattern": "research",
+    "risk": "standard",
+    "steps": 5,
+    "uncertainty": 2
+  },
+  "delegation": {
+    "availability": "observed",
+    "evidence_ref": "fixture:host-observation-not-a-real-capability",
+    "observed_at": "2026-12-01T00:00:00Z",
+    "expires_at": "2026-12-04T00:00:00Z"
+  },
+  "structure": {
+    "independent_subtasks": 3,
+    "needs_review": true
+  },
+  "budget": {
+    "max_workers": 3,
+    "max_rounds": 1
+  },
+  "benefit_reason": "Three independent source questions can be checked separately.",
+  "stop_conditions": [
+    "Return supported findings or explicit blockers after one round."
+  ]
+}

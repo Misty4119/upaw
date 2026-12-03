@@ -1,0 +1,10 @@
+{
+  "evidence_id":"EV-001",
+  "work_id":"WORK-001",
+  "criterion_id":"C-001",
+  "artifact_id":"ART-001",
+  "origin":"local-file",
+  "outcome":"PASS",
+  "method":"json_pointer_equals /passed true",
+  "summary":"Observed local report has typed Boolean passed=true; does not prove how the underlying report was generated"
+}

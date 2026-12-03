@@ -1,0 +1,19 @@
+{
+  "snapshot_id": "CAP-demo",
+  "host": "sample-host",
+  "observed_at": "2026-12-03T00:00:00Z",
+  "expires_at": "2026-12-04T00:00:00Z",
+  "source": "sample://host-advertisement",
+  "capabilities": [
+    {
+      "capability_id": "local-files",
+      "kind": "tool",
+      "status": "advertised",
+      "evidence_ref": "sample://host-advertisement/files",
+      "authorization": "unknown",
+      "constraints": [
+        "Only the host can authorize reads or writes; this sample grants nothing."
+      ]
+    }
+  ]
+}

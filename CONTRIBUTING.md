@@ -1,0 +1,36 @@
+# Contributing to UPAW
+
+Thanks for helping improve Universal Persistent Agent Workflow. Changes should
+strengthen the framework as one coherent product and preserve its portable,
+evidence-grounded behavior.
+
+## Before opening a pull request
+
+1. Open an issue first for a substantial behavior or architecture change.
+2. Keep changes scoped. Preserve existing user data and unrelated work.
+3. Update the relevant English documentation; add or update Traditional
+   Chinese documentation when the user-facing contract changes.
+4. Update `CHANGELOG.md` for user-visible behavior, compatibility, or packaging
+   changes.
+5. If adding a file intended for a release, rebuild the reviewed file inventory
+   with `python scripts/build_release.py --refresh-manifest --output <new-zip>`.
+   Review `MANIFEST.json` before building again without the refresh flag.
+6. Run the tests, evaluation fixtures, and package validator described in
+   [Development](docs/DEVELOPMENT.md).
+
+## Pull request expectations
+
+Explain the problem, the chosen change, relevant compatibility effects, and
+what you verified. Mark model behavior, host support, and external integrations
+as unverified unless you actually tested them on the named systems. Do not add
+private prompts, task records, credentials, user databases, or generated local
+reports.
+
+By submitting a contribution, you agree that it is provided under the
+repository's Apache-2.0 license. Do not submit third-party material unless its
+license permits inclusion and the required notices are supplied.
+
+## Development help
+
+See [Development](docs/DEVELOPMENT.md), [Architecture](docs/ARCHITECTURE.md),
+and [Research and compatibility](docs/RESEARCH_AND_COMPATIBILITY.md).

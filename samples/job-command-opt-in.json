@@ -1,0 +1,8 @@
+{
+  "job_id": "JOB-CMD-001",
+  "task_id": "TASK-001",
+  "kind": "local-command",
+  "argv": ["python", "--version"],
+  "timeout_seconds": 30,
+  "max_attempts": 1
+}

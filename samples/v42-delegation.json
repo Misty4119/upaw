@@ -1,0 +1,25 @@
+{
+  "task_id": "RESEARCH-01",
+  "purpose": "Investigate one primary-source question",
+  "baseline": "fixture:source-set-v1",
+  "read_scope": [
+    "Selected public primary sources"
+  ],
+  "write_scope": [],
+  "dependencies": [],
+  "acceptance": [
+    "Return claims with exact URLs and limitations"
+  ],
+  "forbidden_actions": [
+    "No publishing or account changes"
+  ],
+  "budget": {
+    "max_attempts": 2,
+    "max_seconds": 600,
+    "max_tokens": 10000
+  },
+  "stop_conditions": [
+    "Question resolved or evidence ceiling reached"
+  ],
+  "return_format": "Findings, evidence, uncertainty, next bounded action"
+}

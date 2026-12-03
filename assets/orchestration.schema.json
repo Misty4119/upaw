@@ -1,0 +1,127 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "UPAW Collaboration Signals 4.2",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "signals"
+  ],
+  "properties": {
+    "signals": {
+      "$ref": "route.schema.json"
+    },
+    "delegation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [],
+      "properties": {
+        "availability": {
+          "enum": [
+            "observed",
+            "unavailable",
+            "unknown"
+          ]
+        },
+        "evidence_ref": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000
+        },
+        "observed_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "expires_at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "required": [
+              "availability"
+            ],
+            "properties": {
+              "availability": {
+                "const": "observed"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "evidence_ref",
+              "observed_at",
+              "expires_at"
+            ]
+          }
+        }
+      ]
+    },
+    "structure": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [],
+      "properties": {
+        "independent_subtasks": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000
+        },
+        "shared_write_sets": {
+          "type": "boolean"
+        },
+        "sequential": {
+          "type": "boolean"
+        },
+        "contested_decision": {
+          "type": "boolean"
+        },
+        "needs_review": {
+          "type": "boolean"
+        }
+      }
+    },
+    "budget": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [],
+      "properties": {
+        "max_workers": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 16
+        },
+        "max_rounds": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10
+        },
+        "max_seconds": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10000000
+        },
+        "max_tokens": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10000000
+        }
+      }
+    },
+    "benefit_reason": {
+      "type": "string",
+      "maxLength": 4000
+    },
+    "stop_conditions": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 20,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 1000
+      }
+    }
+  }
+}

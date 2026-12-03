@@ -1,0 +1,8 @@
+{
+  "artifact_id":"ART-001",
+  "work_id":"WORK-001",
+  "kind":"local",
+  "path":"result.json",
+  "media_type":"application/json",
+  "description":"Observed report file (must already exist inside workspace)"
+}

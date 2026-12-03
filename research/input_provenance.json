@@ -1,0 +1,81 @@
+{
+  "release": "4.2.1",
+  "date": "2026-12-04",
+  "inputs": [
+    {
+      "file_name": "Universal-Persistent-Agent-Workflow-v4.1.0-Complete.zip",
+      "sha256": "8c8812bcce33a49a215ce89c31854d5f1954a1484827d802edc7fba8bd7820de",
+      "bytes": 185498,
+      "file_count": 177,
+      "zip_crc": "passed",
+      "source": "user-supplied archive",
+      "role": "base implementation"
+    },
+    {
+      "file_name": "ELO-evidence-led-orchestration-v1.0.0(1).zip",
+      "sha256": "86fce1e559230916a0a75a6cd6fb83460cb4f98d00a0006d62f205c092a505f6",
+      "bytes": 53601,
+      "file_count": 27,
+      "zip_crc": "passed",
+      "source": "user-supplied archive",
+      "role": "design input; no separate installation required"
+    },
+    {
+      "file_name": "self-improving-orchestration-v1.0.0.zip",
+      "sha256": "65b2f15137cd0635a1208e0c995495ec2203a567508f5af5584fcf51e1ed48bc",
+      "bytes": 21110,
+      "file_count": 15,
+      "zip_crc": "passed",
+      "source": "user-supplied archive",
+      "role": "design input; no separate installation required"
+    }
+  ],
+  "comparison": [
+    {
+      "packages": [
+        "universal-persistent-agent-workflow",
+        "evidence-led-orchestration"
+      ],
+      "same_relative_path_and_identical_bytes": [],
+      "exact_archive_equivalence": false,
+      "limit": "Exact file comparison only; shared concepts do not require identical prose."
+    },
+    {
+      "packages": [
+        "universal-persistent-agent-workflow",
+        "self-improving-orchestration"
+      ],
+      "same_relative_path_and_identical_bytes": [],
+      "exact_archive_equivalence": false,
+      "limit": "Exact file comparison only; shared concepts do not require identical prose."
+    },
+    {
+      "packages": [
+        "evidence-led-orchestration",
+        "self-improving-orchestration"
+      ],
+      "same_relative_path_and_identical_bytes": [],
+      "exact_archive_equivalence": false,
+      "limit": "Exact file comparison only; shared concepts do not require identical prose."
+    }
+  ],
+  "integration": [
+    {
+      "input": "UPAW 4.1.0",
+      "kept": "Core schema 2; optional runtime schema 1; routing, evidence, recovery, installer and component catalog",
+      "changed": "Runtime gate defects, JSON and snapshot integrity, new adaptation/evaluation/distribution modules, revised instructions"
+    },
+    {
+      "input": "ELO 1.0.0",
+      "kept": "Uncertainty-led strategy, native capability discovery, bounded delegation, independent review and recovery contracts",
+      "changed": "Integrated into one UPAW entry and references; no duplicate mandatory orchestration layer"
+    },
+    {
+      "input": "Self-Improving Orchestration 1.0.0",
+      "kept": "Predicted/observed outcomes, rationale, context and retain/refine/scope-limit/retire experience judgments",
+      "changed": "Operational awareness replaces anthropomorphic self-awareness; CRSI definition corrected from primary source; no automatic self-activation"
+    }
+  ],
+  "reproduction": "No original ZIP or external skill installation is required to use this release. Research pages are citations, not runtime dependencies.",
+  "rights_note": "On 2026-12-04, the project owner stated that UPAW, Evidence-Led Orchestration (ELO), and Self-Improving Orchestration are their authored works and explicitly authorized Apache-2.0 licensing for this release. This is an owner attestation, not an independent legal opinion. The supplied source archives had no separate license files. Research claims are paraphrased and cited in the literature registry; no third-party source code or paper text is vendored."
+}

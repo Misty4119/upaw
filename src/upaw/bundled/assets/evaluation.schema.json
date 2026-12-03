@@ -1,0 +1,245 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "UPAW Paired Evaluation Record 4.2",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "comparison_id",
+    "baseline",
+    "candidate",
+    "evaluator_digest",
+    "environment",
+    "evidence_kind",
+    "trials"
+  ],
+  "properties": {
+    "comparison_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100
+    },
+    "baseline": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "digest"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "digest": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      }
+    },
+    "candidate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "digest"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "digest": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      }
+    },
+    "evaluator_digest": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "environment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "model",
+        "host",
+        "tools_digest",
+        "budget_digest",
+        "language"
+      ],
+      "properties": {
+        "model": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "host": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "tools_digest": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "budget_digest": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "language": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        }
+      }
+    },
+    "evidence_kind": {
+      "enum": [
+        "synthetic",
+        "recorded-model-trials"
+      ]
+    },
+    "minimum_pairs": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 100000
+    },
+    "require_holdout": {
+      "type": "boolean"
+    },
+    "quality_tolerance": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "max_token_ratio": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 1000
+    },
+    "trials": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 100000,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "case_id",
+          "trial",
+          "condition",
+          "split",
+          "status",
+          "success",
+          "quality",
+          "safety_violations",
+          "tokens",
+          "latency_seconds",
+          "trace_ref",
+          "evaluator_digest"
+        ],
+        "properties": {
+          "case_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1000
+          },
+          "trial": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100000
+          },
+          "condition": {
+            "enum": [
+              "baseline",
+              "candidate"
+            ]
+          },
+          "split": {
+            "enum": [
+              "development",
+              "holdout",
+              "retention"
+            ]
+          },
+          "status": {
+            "enum": [
+              "completed",
+              "failed",
+              "not_run",
+              "unavailable"
+            ]
+          },
+          "success": {
+            "type": "boolean"
+          },
+          "quality": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "safety_violations": {
+            "type": "array",
+            "minItems": 0,
+            "maxItems": 100,
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1000
+            }
+          },
+          "tokens": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000000000
+          },
+          "latency_seconds": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 10000000
+          },
+          "trace_ref": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1000
+          },
+          "evaluator_digest": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "required": [
+                "status"
+              ],
+              "properties": {
+                "status": {
+                  "enum": [
+                    "failed",
+                    "not_run",
+                    "unavailable"
+                  ]
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "success": {
+                  "const": false
+                },
+                "quality": {
+                  "const": 0
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "review_id":"RV-001",
+  "work_id":"WORK-001",
+  "reviewer":"reviewer-independent",
+  "verdict":"approve",
+  "lens":"scope and report completeness",
+  "summary":"Example declared approval; replace with actual independently performed review"
+}

@@ -1,0 +1,99 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  build-assets:
+    name: build-and-verify-assets
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    env:
+      PYTHONUTF8: "1"
+      PYTHONPATH: src
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.11"
+      - name: Confirm tag is a main-branch release and matches package version
+        shell: bash
+        run: |
+          test "${GITHUB_REF_TYPE}" = "tag"
+          test "${GITHUB_REF_NAME#v}" = "$(python -c 'from upaw import __version__; print(__version__)')"
+          git fetch origin main:refs/remotes/origin/main
+          git merge-base --is-ancestor "$GITHUB_SHA" refs/remotes/origin/main
+      - name: Run release validation
+        run: |
+          python -X utf8 -B -m unittest discover -s tests -v
+          python -B scripts/run_v4_evals.py
+          python -B scripts/run_v42_evals.py
+          python -B scripts/validate_package.py
+      - name: Build skill archives
+        shell: bash
+        run: |
+          python -B scripts/build_release.py --output "$RUNNER_TEMP/Universal-Persistent-Agent-Workflow-${GITHUB_REF_NAME}-Complete.zip"
+          cp "distributions/UPAW-${GITHUB_REF_NAME}-Single-Skill.zip" "$RUNNER_TEMP/"
+      - name: Build Python wheel and source distribution with locked tools
+        shell: bash
+        run: |
+          python -m pip install --disable-pip-version-check --require-hashes -r .github/build-requirements.txt
+          python -m build --no-isolation --outdir "$RUNNER_TEMP/python-dist"
+      - name: Create checksums and transfer bundle
+        shell: bash
+        run: |
+          mkdir -p "$RUNNER_TEMP/release-assets"
+          cp "$RUNNER_TEMP/Universal-Persistent-Agent-Workflow-${GITHUB_REF_NAME}-Complete.zip" "$RUNNER_TEMP/release-assets/"
+          cp "$RUNNER_TEMP/UPAW-${GITHUB_REF_NAME}-Single-Skill.zip" "$RUNNER_TEMP/release-assets/"
+          cp "$RUNNER_TEMP/python-dist/"* "$RUNNER_TEMP/release-assets/"
+          cd "$RUNNER_TEMP/release-assets"
+          sha256sum ./* > SHA256SUMS
+          test -s SHA256SUMS
+          version="${GITHUB_REF_NAME#v}"
+          cp "$GITHUB_WORKSPACE/docs/releases/v${version}.md" "$RUNNER_TEMP/release-notes.md"
+          tar -C "$RUNNER_TEMP" -czf "$RUNNER_TEMP/upaw-release-bundle.tar.gz" release-assets release-notes.md
+      - name: Upload verified release bundle
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: upaw-release-bundle
+          path: ${{ runner.temp }}/upaw-release-bundle.tar.gz
+          if-no-files-found: error
+          retention-days: 7
+
+  publish-draft:
+    name: publish-draft-release
+    needs: build-assets
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Download verified release bundle
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: upaw-release-bundle
+          path: ${{ runner.temp }}/upaw-download
+      - name: Verify checksums
+        shell: bash
+        run: |
+          tar -xzf "$RUNNER_TEMP/upaw-download/upaw-release-bundle.tar.gz" -C "$RUNNER_TEMP/upaw-download"
+          cd "$RUNNER_TEMP/upaw-download/release-assets"
+          sha256sum -c SHA256SUMS
+      - name: Create draft release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          cd "$RUNNER_TEMP/upaw-download/release-assets"
+          gh release create "$GITHUB_REF_NAME" --draft --verify-tag --repo "$GITHUB_REPOSITORY" \
+            --title "UPAW ${version}" \
+            --notes-file "$RUNNER_TEMP/upaw-download/release-notes.md" ./*

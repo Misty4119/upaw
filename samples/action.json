@@ -1,0 +1,8 @@
+{
+  "action_id":"ACT-001",
+  "work_id":"WORK-001",
+  "idempotency_key":"workspace-goal001-render-v1",
+  "description":"Example: authorize and submit a single external render job after checking host-level permission",
+  "risk":"standard",
+  "destination":"external-service-identified-by-operator"
+}

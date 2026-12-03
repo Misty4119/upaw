@@ -1,0 +1,369 @@
+{
+  "catalog_version": "4.2.1",
+  "skills": [
+    {
+      "id": "constitution",
+      "layer": "S0",
+      "path": "skills/upaw-constitution/SKILL.md",
+      "tags": [
+        "all"
+      ],
+      "requires": []
+    },
+    {
+      "id": "evidence",
+      "layer": "S1",
+      "path": "skills/upaw-evidence/SKILL.md",
+      "tags": [
+        "evidence",
+        "verification",
+        "engineering",
+        "media",
+        "science",
+        "research"
+      ],
+      "requires": [
+        "constitution",
+        "planning"
+      ]
+    },
+    {
+      "id": "planning",
+      "layer": "S1",
+      "path": "skills/upaw-planning/SKILL.md",
+      "tags": [
+        "planning",
+        "workflow",
+        "engineering",
+        "media",
+        "science",
+        "research",
+        "recovery"
+      ],
+      "requires": [
+        "constitution",
+        "adaptive-routing"
+      ]
+    },
+    {
+      "id": "recovery",
+      "layer": "S1",
+      "path": "skills/upaw-recovery/SKILL.md",
+      "tags": [
+        "recovery",
+        "workflow",
+        "engineering",
+        "media",
+        "science",
+        "research"
+      ],
+      "requires": [
+        "constitution",
+        "planning"
+      ]
+    },
+    {
+      "id": "pattern-build",
+      "layer": "S2",
+      "path": "skills/upaw-pattern-build/SKILL.md",
+      "tags": [
+        "build",
+        "creation",
+        "media",
+        "engineering"
+      ],
+      "requires": [
+        "constitution",
+        "planning",
+        "evidence"
+      ]
+    },
+    {
+      "id": "pattern-explore",
+      "layer": "S2",
+      "path": "skills/upaw-pattern-explore/SKILL.md",
+      "tags": [
+        "exploration",
+        "research",
+        "science"
+      ],
+      "requires": [
+        "constitution",
+        "planning",
+        "evidence"
+      ]
+    },
+    {
+      "id": "pattern-monitor",
+      "layer": "S2",
+      "path": "skills/upaw-pattern-monitor/SKILL.md",
+      "tags": [
+        "monitor",
+        "monitoring"
+      ],
+      "requires": [
+        "constitution",
+        "planning"
+      ]
+    },
+    {
+      "id": "deep-research",
+      "layer": "S3",
+      "path": "skills/upaw-deep-research/SKILL.md",
+      "tags": [
+        "research",
+        "exploration"
+      ],
+      "requires": [
+        "constitution",
+        "planning",
+        "evidence",
+        "recovery"
+      ]
+    },
+    {
+      "id": "engineering",
+      "layer": "S3",
+      "path": "skills/upaw-engineering/SKILL.md",
+      "tags": [
+        "engineering",
+        "software"
+      ],
+      "requires": [
+        "constitution",
+        "planning",
+        "evidence",
+        "recovery"
+      ]
+    },
+    {
+      "id": "media-production",
+      "layer": "S3",
+      "path": "skills/upaw-media-production/SKILL.md",
+      "tags": [
+        "media",
+        "video",
+        "audio"
+      ],
+      "requires": [
+        "constitution",
+        "planning",
+        "evidence",
+        "recovery"
+      ]
+    },
+    {
+      "id": "scientific-research",
+      "layer": "S3",
+      "path": "skills/upaw-scientific-research/SKILL.md",
+      "tags": [
+        "science",
+        "experiment"
+      ],
+      "requires": [
+        "constitution",
+        "planning",
+        "evidence",
+        "recovery"
+      ]
+    },
+    {
+      "id": "tool-bridge",
+      "layer": "S4",
+      "path": "skills/upaw-tool-bridge/SKILL.md",
+      "tags": [
+        "tool",
+        "connector",
+        "integration"
+      ],
+      "requires": [
+        "constitution",
+        "recovery"
+      ]
+    },
+    {
+      "id": "project-context",
+      "layer": "S5",
+      "path": "skills/upaw-project-context/SKILL.md",
+      "tags": [
+        "project",
+        "context"
+      ],
+      "requires": [
+        "constitution",
+        "planning"
+      ]
+    },
+    {
+      "id": "skill-evolution",
+      "layer": "S6",
+      "path": "skills/upaw-skill-evolution/SKILL.md",
+      "tags": [
+        "evolution",
+        "skill-development"
+      ],
+      "requires": [
+        "constitution",
+        "evidence"
+      ]
+    },
+    {
+      "id": "adaptive-routing",
+      "layer": "S1",
+      "path": "skills/upaw-adaptive-routing/SKILL.md",
+      "tags": [
+        "routing",
+        "adaptive",
+        "auto",
+        "workflow",
+        "all"
+      ],
+      "requires": [
+        "constitution"
+      ]
+    },
+    {
+      "id": "pattern-answer",
+      "layer": "S2",
+      "path": "skills/upaw-pattern-answer/SKILL.md",
+      "tags": [
+        "answer",
+        "workflow"
+      ],
+      "requires": [
+        "constitution",
+        "adaptive-routing"
+      ]
+    },
+    {
+      "id": "pattern-audit",
+      "layer": "S2",
+      "path": "skills/upaw-pattern-audit/SKILL.md",
+      "tags": [
+        "audit",
+        "workflow"
+      ],
+      "requires": [
+        "constitution",
+        "adaptive-routing"
+      ]
+    },
+    {
+      "id": "pattern-creative",
+      "layer": "S2",
+      "path": "skills/upaw-pattern-creative/SKILL.md",
+      "tags": [
+        "creative",
+        "workflow"
+      ],
+      "requires": [
+        "constitution",
+        "adaptive-routing"
+      ]
+    },
+    {
+      "id": "pattern-data",
+      "layer": "S2",
+      "path": "skills/upaw-pattern-data/SKILL.md",
+      "tags": [
+        "data",
+        "workflow"
+      ],
+      "requires": [
+        "constitution",
+        "adaptive-routing"
+      ]
+    },
+    {
+      "id": "pattern-debug",
+      "layer": "S2",
+      "path": "skills/upaw-pattern-debug/SKILL.md",
+      "tags": [
+        "debug",
+        "workflow"
+      ],
+      "requires": [
+        "constitution",
+        "adaptive-routing"
+      ]
+    },
+    {
+      "id": "pattern-experiment",
+      "layer": "S2",
+      "path": "skills/upaw-pattern-experiment/SKILL.md",
+      "tags": [
+        "experiment",
+        "workflow"
+      ],
+      "requires": [
+        "constitution",
+        "adaptive-routing"
+      ]
+    },
+    {
+      "id": "pattern-incident",
+      "layer": "S2",
+      "path": "skills/upaw-pattern-incident/SKILL.md",
+      "tags": [
+        "incident",
+        "workflow"
+      ],
+      "requires": [
+        "constitution",
+        "adaptive-routing"
+      ]
+    },
+    {
+      "id": "pattern-migrate",
+      "layer": "S2",
+      "path": "skills/upaw-pattern-migrate/SKILL.md",
+      "tags": [
+        "migrate",
+        "workflow"
+      ],
+      "requires": [
+        "constitution",
+        "adaptive-routing"
+      ]
+    },
+    {
+      "id": "pattern-patch",
+      "layer": "S2",
+      "path": "skills/upaw-pattern-patch/SKILL.md",
+      "tags": [
+        "patch",
+        "workflow"
+      ],
+      "requires": [
+        "constitution",
+        "adaptive-routing"
+      ]
+    },
+    {
+      "id": "pattern-recover",
+      "layer": "S2",
+      "path": "skills/upaw-pattern-recover/SKILL.md",
+      "tags": [
+        "recover",
+        "workflow"
+      ],
+      "requires": [
+        "constitution",
+        "adaptive-routing"
+      ]
+    },
+    {
+      "id": "pattern-research",
+      "layer": "S2",
+      "path": "skills/upaw-pattern-research/SKILL.md",
+      "tags": [
+        "research",
+        "workflow"
+      ],
+      "requires": [
+        "constitution",
+        "adaptive-routing"
+      ]
+    }
+  ]
+}

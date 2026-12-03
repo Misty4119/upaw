@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "UPAW External Effect Intent 1.0",
+  "type": "object",
+  "required": ["effect_id", "task_ref", "idempotency_key", "principal_ref", "action", "resource", "arguments_digest", "risk"],
+  "properties": {
+    "effect_id": {"type": "string", "pattern": "^[A-Za-z0-9_.-]{1,100}$"},
+    "task_ref": {"type": "string", "pattern": "^[A-Za-z0-9_.-]{1,100}$"},
+    "idempotency_key": {"type": "string", "pattern": "^[A-Za-z0-9_.-]{1,100}$"},
+    "principal_ref": {"type": "string", "maxLength": 300, "minLength": 1},
+    "action": {"type": "string", "maxLength": 300, "minLength": 1},
+    "resource": {"type": "string", "maxLength": 300, "minLength": 1},
+    "arguments_digest": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "risk": {"enum": ["low", "standard", "high", "critical", "unknown"]}
+  },
+  "additionalProperties": false
+}

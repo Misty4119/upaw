@@ -1,0 +1,49 @@
+[build-system]
+requires = ["setuptools==84.2.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "universal-persistent-agent-workflow"
+version = "4.2.1"
+description = "A portable, evidence-grounded workflow framework for persistent AI agents"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+authors = [{name = "Misty4119"}]
+keywords = ["ai-agents", "agent-skills", "workflow-framework", "evidence", "recovery"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Software Development",
+  "Topic :: Utilities",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/Misty4119/upaw"
+Documentation = "https://github.com/Misty4119/upaw/tree/main/docs"
+Repository = "https://github.com/Misty4119/upaw"
+Issues = "https://github.com/Misty4119/upaw/issues"
+Changelog = "https://github.com/Misty4119/upaw/blob/main/CHANGELOG.md"
+
+[project.scripts]
+upaw = "upaw.cli:main"
+
+[tool.setuptools]
+include-package-data = true
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+upaw = ["bundled/LICENSE", "bundled/NOTICE", "bundled/PORTABLE.*.md", "bundled/skills/catalog.json", "bundled/skills/*/SKILL.md",
+        "bundled/skills/*/references/*.md", "bundled/skills/*/assets/*.md",
+        "bundled/references/*.md", "bundled/assets/*.md", "bundled/assets/*.schema.json",
+        "bundled/modes/*.md", "bundled/patterns/*.md", "bundled/profiles/*.md"]

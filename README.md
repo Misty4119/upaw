@@ -1,0 +1,87 @@
+# Universal Persistent Agent Workflow (UPAW)
+
+**One coherent workflow framework for AI agents that need to plan proportionately, act within authority, verify outcomes, and continue safely across sessions.**
+
+[繁體中文](README.zh-TW.md) · [Documentation](docs/README.md) · [Getting started](docs/GETTING_STARTED.md) · [Releases](https://github.com/Misty4119/upaw/releases)
+
+[![CI](https://github.com/Misty4119/upaw/actions/workflows/ci.yml/badge.svg)](https://github.com/Misty4119/upaw/actions/workflows/ci.yml)
+[![Latest release](https://img.shields.io/github/v/release/Misty4119/upaw)](https://github.com/Misty4119/upaw/releases)
+[![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
+
+UPAW is an independent product with a single workflow model—not a loose collection of unrelated skills. Its portable instructions, modular guidance, and optional local runtime work together while keeping host permissions and external effects under the host's control.
+
+## Start in under a minute
+
+Install the main skill into a project with the community Skills CLI (Node.js 22.20+):
+
+    npx skills add Misty4119/upaw --skill universal-persistent-agent-workflow -a codex
+
+For Claude Code, use `-a claude-code`. The CLI installs the self-contained portable skill; it does not install or run the optional Python runtime. See [all installation choices](docs/INSTALLATION.md).
+
+Then ask your agent to do a real task. UPAW keeps simple work direct and helps structure larger work around a clear outcome, bounded actions, evidence, and an appropriate stopping point.
+
+## What UPAW provides
+
+- A portable workflow for orienting, choosing effort, acting, checking results, adapting, and stopping or continuing.
+- Five effort levels, fourteen task patterns, nine domain profiles, and 26 composable component skills.
+- Evidence, recovery, collaboration, tool-boundary, and governed-improvement practices.
+- Optional Python 3.11+ CLI and local SQLite records, with no third-party runtime dependencies.
+- A self-contained primary skill, Complete source archive, Python wheel/source archive, and SHA-256 checksums in GitHub Releases.
+
+## Choose an installation
+
+| Need | Install | Includes |
+| --- | --- | --- |
+| Use UPAW as an agent skill | `npx skills add Misty4119/upaw --skill universal-persistent-agent-workflow -a codex` | Portable instructions, references, assets, license and attribution notice |
+| Use the local CLI from a release | `uvx --from "git+https://github.com/Misty4119/upaw.git@v4.2.1" upaw --help` | Python CLI and bundled portable resources |
+| Inspect or develop the framework | Download the Complete ZIP or clone this repository | Source, docs, tests, schemas, samples, eval fixtures |
+| Use one portable skill ZIP | Download UPAW-v4.2.1-Single-Skill.zip | One Agent Skill entry, references, assets, license and notice; no runtime |
+
+The Python package is available from GitHub source and release artifacts. It is **not published to PyPI**. The repository contains an Agent Plugins 1.0.0 manifest, but has not been submitted to a plugin marketplace. No MCP server is bundled.
+
+## Example: inspect the routing recommendation
+
+From a source checkout with Python 3.11 or later:
+
+    python scripts/upaw.py profiles
+    python scripts/upaw.py route-text "Review this API change for correctness and security"
+
+The router is advisory. It does not authorize an action or invoke tools. The optional local runtime can store workflow records in SQLite; it does not authenticate actors or provide an operating-system sandbox.
+
+## Architecture at a glance
+
+    User goal and host policy
+              ↓
+       UPAW main skill ─────── Optional Python CLI / local records
+              ↓
+      effort + task pattern + domain guidance
+              ↓
+      authorized host tools or local operations
+              ↓
+      outcome and effects verified → stop or safe handoff
+
+The host supplies models, tools, identity, authorization, isolation, and scheduling. UPAW supplies workflow guidance and explicit local utilities. A stored checkpoint is not permission; a recommendation is not an execution; a hash is not proof of correctness.
+
+## Documentation
+
+- [Installation](docs/INSTALLATION.md)
+- [Getting started](docs/GETTING_STARTED.md)
+- [Architecture and boundaries](docs/ARCHITECTURE.md)
+- [Research and compatibility decisions](docs/RESEARCH_AND_COMPATIBILITY.md)
+- [Development and validation](docs/DEVELOPMENT.md)
+- [Release process](docs/RELEASING.md)
+- [Changelog](CHANGELOG.md)
+- [Security policy](SECURITY.md)
+- [Contributing](CONTRIBUTING.md)
+
+## Verify a release
+
+Download artifacts from [GitHub Releases](https://github.com/Misty4119/upaw/releases), then compare their SHA-256 digests with the matching `SHA256SUMS` file. The Complete ZIP includes a file inventory and integrity checks; these establish package identity, not author identity or behavioral correctness.
+
+## License and attribution
+
+UPAW is licensed under [Apache License 2.0](LICENSE). The project owner confirmed authorship and Apache-2.0 licensing of the UPAW, Evidence-Led Orchestration (ELO), and Self-Improving Orchestration source materials. Research claims are paraphrased and cited in [the literature registry](research/literature_registry.json). The original input archives contained no separate license files; the owner confirmation and its limits are recorded in [source provenance](research/input_provenance.json). No third-party source code or paper text is vendored.
+
+## Current limits
+
+UPAW does not promise background work between sessions, automatic host activation, model quality, authenticated external effects, or cross-provider benchmark results. Optional local command workers run with the current process's operating-system permissions; use a real host sandbox when isolation is required. See the [security and authority model](docs/05-security-authority.md).

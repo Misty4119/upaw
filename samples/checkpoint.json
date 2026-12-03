@@ -1,0 +1,8 @@
+{
+  "checkpoint_id":"CP-001",
+  "work_id":"WORK-001",
+  "summary":"Initial objective and work contracts created. Artifacts and evidence may still be absent.",
+  "next_steps":["Inspect current workspace and any pending actions", "Produce actual artifact", "Verify according to acceptance contract"],
+  "open_questions":["Is the actual user-authorized scope complete?"],
+  "observed_at":"example-not-a-real-timestamp"
+}

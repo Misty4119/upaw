@@ -1,0 +1,104 @@
+{
+  "version": "4.2.0",
+  "status": "proposed auto-discovery queries, not executed trigger measurements",
+  "should_trigger": [
+    {
+      "id": "P1",
+      "query": "Compare two engineering designs using current primary sources."
+    },
+    {
+      "id": "P2",
+      "query": "研究這個領域的相反證據，給我可採用的決策。"
+    },
+    {
+      "id": "P3",
+      "query": "Resume the interrupted data-cleaning job safely."
+    },
+    {
+      "id": "P4",
+      "query": "診斷反覆失敗的測試並提出可驗證修正。"
+    },
+    {
+      "id": "P5",
+      "query": "Plan isolated workstreams for a multi-file feature."
+    },
+    {
+      "id": "P6",
+      "query": "協調多個可獨立進行的研究問題。"
+    },
+    {
+      "id": "P7",
+      "query": "Evaluate a reusable skill change against a baseline."
+    },
+    {
+      "id": "P8",
+      "query": "整理跨會話任務的狀態與未解風險。"
+    },
+    {
+      "id": "P9",
+      "query": "Audit a report whose claims depend on external evidence."
+    },
+    {
+      "id": "P10",
+      "query": "建立有預算與停止條件的實驗計畫。"
+    },
+    {
+      "id": "P11",
+      "query": "Review model-specific lessons before a host migration."
+    },
+    {
+      "id": "P12",
+      "query": "比較舊方法與新方法的成效及退化風險。"
+    }
+  ],
+  "should_not_trigger_heavy_workflow": [
+    {
+      "id": "N1",
+      "query": "2 + 2 = ?"
+    },
+    {
+      "id": "N2",
+      "query": "把 hello 翻成繁體中文。"
+    },
+    {
+      "id": "N3",
+      "query": "What does CSV stand for?"
+    },
+    {
+      "id": "N4",
+      "query": "請只回覆 OK。"
+    },
+    {
+      "id": "N5",
+      "query": "Give one synonym for concise."
+    },
+    {
+      "id": "N6",
+      "query": "將這一行改成大寫：abc"
+    },
+    {
+      "id": "N7",
+      "query": "Fix the typo 'teh' to 'the'."
+    },
+    {
+      "id": "N8",
+      "query": "這句話共有幾個字？"
+    },
+    {
+      "id": "N9",
+      "query": "Return today's provided date verbatim."
+    },
+    {
+      "id": "N10",
+      "query": "列出三個顏色。"
+    },
+    {
+      "id": "N11",
+      "query": "Format this single JSON object."
+    },
+    {
+      "id": "N12",
+      "query": "把 10 公分換成毫米。"
+    }
+  ]
+}

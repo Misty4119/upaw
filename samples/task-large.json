@@ -1,0 +1,8 @@
+{
+  "task_id": "TASK-LARGE", "title": "Cross-service application", "objective": "Develop and verify a connected set of services",
+  "done_when": ["Interfaces tested", "Risky external operations authenticated", "Release criteria recorded"],
+  "signals": {"pattern":"build", "domain":"engineering", "risk":"standard", "steps":30,
+              "dependencies":5, "spans_sessions":true, "external_systems":3,
+              "uncertainty":3, "independent_subtasks":5, "verification_demand":2,
+              "persistent_write_authorized":true, "router_mode":"auto"}
+}

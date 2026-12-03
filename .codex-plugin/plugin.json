@@ -1,0 +1,6 @@
+{
+  "name": "upaw",
+  "version": "4.2.1",
+  "description": "Portable evidence-grounded workflows for persistent AI agents.",
+  "skills": "./skills/"
+}

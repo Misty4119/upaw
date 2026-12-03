@@ -1,0 +1,7 @@
+{
+  "job_id": "JOB-001",
+  "task_id": "TASK-001",
+  "kind": "file-sha256",
+  "path": "README.md",
+  "max_attempts": 2
+}

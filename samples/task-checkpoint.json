@@ -1,0 +1,6 @@
+{
+  "checkpoint_id": "TCP-001", "task_id": "TASK-001",
+  "summary": "Local edit drafted; verify diff before acceptance",
+  "next_steps": ["Inspect resulting diff", "Run focused local check"],
+  "uncertain_actions": [], "source_ledger": [], "evidence_ledger": []
+}

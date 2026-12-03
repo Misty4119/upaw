@@ -1,0 +1,11 @@
+{
+  "work_id":"WORK-001",
+  "goal_id":"GOAL-001",
+  "title":"Generate and check result report",
+  "risk":"standard",
+  "depends_on":[],
+  "criteria":[
+    {"id":"C-001","description":"A report contains JSON Boolean passed=true","mode":"objective","validation":{"kind":"json_pointer_equals","pointer":"/passed","expected":true}}
+  ],
+  "scope":{"resources":["result.json"],"exclusions":["publishing","external side effects"]}
+}

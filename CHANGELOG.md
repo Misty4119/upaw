@@ -1,0 +1,57 @@
+# Changelog
+
+## 4.2.1 — 2026-12-04
+
+- Prepares the v4.2.0 workflow framework for public distribution without changing core, runtime, or adaptation schemas.
+- Publishes the Apache-2.0 owner-confirmed project license, Agent Skills metadata, and an Agent Plugins v1 manifest; retains research citations and records source-owner provenance.
+- Adds reproducible, inventory-gated distributions and an installable self-contained primary skill directory. New source files require an explicit manifest refresh before packaging.
+- Excludes local reports, task state, credentials, caches and environment files from public package inputs; preserves prior local smoke-test artifacts outside the release inventory.
+- Adds English-first and Traditional Chinese project guides, contributor and security policies, CI, release automation, and GitHub templates.
+- Validates Python 3.11+ package metadata with PEP 639 SPDX license fields. This is packaging and release maintenance; no model behavior or host activation claim is added.
+
+## 4.2.0 — 2026-12-03
+
+- Consolidates the supplied UPAW 4.1, ELO 1.0 and Self-Improving Orchestration 1.0 concepts into one independently usable package. Keeps 5 intensity levels, 14 patterns, 9 domains and the 26 named component skills.
+- Rewrites the compact entry and demand-loaded references around proportionate work, uncertainty-led decisions, real delegation, outcome evidence, recovery and governed adaptation; adds bilingual portable instructions.
+- Adds opt-in adaptation schema 1: immutable capability/experience/strategy records, digest-bound append-only reviews, scope-aware retrieval, expiry and retirement. A lesson remains information, never implicit authority or activation.
+- Adds pure orchestration advice, delegation contract checks and a paired-trial analyzer with holdout/retention and declared safety checks. These utilities do not dispatch agents, call models or automatically approve adoption.
+- Integrates runtime effects into Work risk, acceptance snapshots and recovery; rejects ambiguous Task/Work ownership, new effects under terminal parents and execution of cancelled queued jobs. Tightens receipt verification and authority-expiry rechecking.
+- Rejects nonstandard JSON, ambiguous JSON Pointer indices, corrupted or symlinked candidate snapshots and unsafe package paths. Adds SQLite online backup and migration guidance.
+- Adds deterministic Complete and Single-Skill ZIP builds, manifest and resource parity checks, source provenance, dependency inventory, versioned research registry and separately labeled model-evaluation proposals.
+- Preserves core schema 2 and runtime schema 1. See the release report for the actual local test run and its limits; no cross-provider model benchmark or automatic host activation is claimed.
+
+## 4.1.0 — 2026-11-06
+
+- Standardized 27 unique Skill entry names and directories; versioned metadata and catalog.
+- Added standalone profile-based installer: preview-first, explicit apply, managed replacement backups and quarantine removal.
+- Added capability probes which never imply authorization or verified native discovery.
+- Added optional runtime schema 1 without changing SQLite core schema 2; job queue, bounded attempts, leases, fencing epochs and heartbeat.
+- Added read-only file digest worker, opt-in local argv command worker, and non-replaying uncertain state.
+- Added host-only external effect intent, scoped policy check, typed receipt verification, no automatic CLI dispatch.
+- Added portable read-only task capsule, versioned schemas, samples, Traditional Chinese operating documents and expanded regression tests.
+- Retained v4.0.0 core state, migration and routing contracts.
+
+## 4.0.0 — Consolidated archive integration
+- Merges the two separately supplied 4.0.0 packages into one consistent schema 2 distribution.
+- Restores the preview `route-demo` CLI using the current read-only v4 router; does not reinstate the obsolete preview router as runtime code.
+- Archives unique preview documentation and the full historical v3 Chinese specification without conflicting active implementation paths.
+- Rejects unknown structured router keys rather than silently ignoring misspelled policy indicators.
+- Prevents SQLite migration backups from following a symlinked backup folder.
+- Adds integration documentation, source provenance and merge regression tests; keeps version 4.0.0 as requested.
+
+## 4.0.0 — Adaptive Universal Workflow Control (2026-10-24)
+
+- Added conservative Chinese/English natural-language `route-text` intake (low-confidence advisory, no permissions).
+- Added 5-tier deterministic routing and 14 composable task patterns; router is read-only and has no execution capability.
+- Added TaskEnvelope, persisted route history and TaskCheckpointV2 / resume with contract-change blockers.
+- Added explicit schema v1→v2 SQLite backup-and-migrate command; old data preserved and legacy approvals need revalidation.
+- Added risk floor, override/hysteresis, conservative unknown-risk handling and fail-closed host adapter protocols.
+- Fixed three reproduced v3 invariants: closed Goal work creation, stale human acceptance on changed material, and action risk escalation.
+- Bound independent reviews to action state changes; blocked self-declared confirmation for elevated external actions.
+- Added read-only SQLite connections for read commands, terminal Work mutation protection and stricter idempotency key reuse checks.
+- Added modular modes, patterns, expanded skill registry, domain guides, evaluation fixtures, migration docs and Chinese reference.
+- Limits: no real host authentication, external provider attestation, remote execution, distributed scheduler or actual semantic memory engine.
+
+## 3.0.0 — Archived predecessor
+
+UPAW v3.0.0 local SQLite workflow core and 40 manual evaluation scenarios are retained as the compatibility basis. Refer to the original v3 release for its exact historical files.

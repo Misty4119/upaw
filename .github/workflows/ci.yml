@@ -1,0 +1,86 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: validate (${{ matrix.os }}, Python ${{ matrix.python }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+        python: ["3.11", "3.13"]
+    env:
+      PYTHONUTF8: "1"
+      PYTHONPATH: src
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Install project
+        run: python -m pip install --disable-pip-version-check -e .
+      - name: Run unit tests
+        run: python -X utf8 -B -m unittest discover -s tests -v
+      - name: Run v4 routing fixtures
+        run: python -B scripts/run_v4_evals.py
+      - name: Run v4.2 evaluation fixtures
+        run: python -B scripts/run_v42_evals.py
+      - name: Validate source and package metadata
+        run: python -B scripts/validate_package.py
+      - name: Build and verify Complete ZIP
+        shell: bash
+        run: python -B scripts/build_release.py --output "$RUNNER_TEMP/upaw-complete.zip"
+      - name: Verify generated source is current
+        run: git diff --exit-code
+
+  ci:
+    name: ci
+    needs: [validate, package]
+    runs-on: ubuntu-latest
+    steps:
+      - name: All platform checks passed
+        run: echo "All matrix validation jobs passed."
+
+  package:
+    name: python-distributions
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    env:
+      PYTHONUTF8: "1"
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.11"
+      - name: Build wheel and source distribution with locked tools
+        run: |
+          python -m pip install --disable-pip-version-check --require-hashes -r .github/build-requirements.txt
+          python -m build --no-isolation --outdir "$RUNNER_TEMP/python-dist"
+      - name: Install wheel and smoke-test CLI export
+        shell: bash
+        run: |
+          python -m pip install --disable-pip-version-check --no-deps --target "$RUNNER_TEMP/install" "$RUNNER_TEMP/python-dist/"*.whl
+          PYTHONPATH="$RUNNER_TEMP/install" python -m upaw version
+          PYTHONPATH="$RUNNER_TEMP/install" python -m upaw export-skill --output "$RUNNER_TEMP/single-skill.zip"
+          python -c 'import os, zipfile; names=zipfile.ZipFile(os.path.join(os.environ["RUNNER_TEMP"], "single-skill.zip")).namelist(); assert sum(p.endswith("/SKILL.md") for p in names)==1; assert any(p.endswith("/LICENSE") for p in names); assert any(p.endswith("/NOTICE") for p in names)'
+      - name: Confirm generated source remains current
+        run: git diff --exit-code

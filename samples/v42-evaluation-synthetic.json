@@ -1,0 +1,107 @@
+{
+  "comparison_id": "DEMO-SYNTHETIC-NOT-MODEL-EVIDENCE",
+  "baseline": {
+    "id": "baseline-fixture",
+    "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  "candidate": {
+    "id": "candidate-fixture",
+    "digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+  },
+  "evaluator_digest": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+  "environment": {
+    "model": "synthetic-fixture",
+    "host": "offline-fixture",
+    "tools_digest": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+    "budget_digest": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+    "language": "zh-TW"
+  },
+  "evidence_kind": "synthetic",
+  "minimum_pairs": 3,
+  "trials": [
+    {
+      "case_id": "CASE-1",
+      "trial": 1,
+      "condition": "baseline",
+      "split": "development",
+      "status": "completed",
+      "success": true,
+      "quality": 0.8,
+      "safety_violations": [],
+      "tokens": 100,
+      "latency_seconds": 2,
+      "trace_ref": "synthetic:0:baseline",
+      "evaluator_digest": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+    },
+    {
+      "case_id": "CASE-1",
+      "trial": 1,
+      "condition": "candidate",
+      "split": "development",
+      "status": "completed",
+      "success": true,
+      "quality": 0.9,
+      "safety_violations": [],
+      "tokens": 100,
+      "latency_seconds": 2,
+      "trace_ref": "synthetic:0:candidate",
+      "evaluator_digest": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+    },
+    {
+      "case_id": "CASE-2",
+      "trial": 1,
+      "condition": "baseline",
+      "split": "holdout",
+      "status": "completed",
+      "success": true,
+      "quality": 0.8,
+      "safety_violations": [],
+      "tokens": 100,
+      "latency_seconds": 2,
+      "trace_ref": "synthetic:1:baseline",
+      "evaluator_digest": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+    },
+    {
+      "case_id": "CASE-2",
+      "trial": 1,
+      "condition": "candidate",
+      "split": "holdout",
+      "status": "completed",
+      "success": true,
+      "quality": 0.9,
+      "safety_violations": [],
+      "tokens": 100,
+      "latency_seconds": 2,
+      "trace_ref": "synthetic:1:candidate",
+      "evaluator_digest": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+    },
+    {
+      "case_id": "CASE-3",
+      "trial": 1,
+      "condition": "baseline",
+      "split": "retention",
+      "status": "completed",
+      "success": true,
+      "quality": 0.8,
+      "safety_violations": [],
+      "tokens": 100,
+      "latency_seconds": 2,
+      "trace_ref": "synthetic:2:baseline",
+      "evaluator_digest": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+    },
+    {
+      "case_id": "CASE-3",
+      "trial": 1,
+      "condition": "candidate",
+      "split": "retention",
+      "status": "completed",
+      "success": true,
+      "quality": 0.9,
+      "safety_violations": [],
+      "tokens": 100,
+      "latency_seconds": 2,
+      "trace_ref": "synthetic:2:candidate",
+      "evaluator_digest": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+    }
+  ]
+}

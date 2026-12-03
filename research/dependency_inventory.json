@@ -1,0 +1,75 @@
+{
+  "release": "4.2.1",
+  "inventory_kind": "typed human-review inventory, not a certified SBOM",
+  "runtime": [
+    {
+      "name": "Python",
+      "kind": "interpreter",
+      "requirement": ">=3.11",
+      "required_for": "optional local CLI and scripts",
+      "bundled": false
+    },
+    {
+      "name": "Python standard library and sqlite3",
+      "kind": "standard library",
+      "required_for": "optional local state and deterministic utilities",
+      "external_python_packages": []
+    }
+  ],
+  "build": [
+    {
+      "name": "build",
+      "kind": "locked build runner",
+      "requirement": "==1.6.1",
+      "required_for": "wheel and source distribution builds; hash-pinned in .github/build-requirements.txt"
+    },
+    {
+      "name": "setuptools",
+      "kind": "isolated build backend",
+      "requirement": "==84.2.1",
+      "required_for": "wheel and source distribution builds; also pinned in pyproject.toml"
+    },
+    {
+      "name": "packaging and pyproject-hooks",
+      "kind": "build runner dependencies",
+      "requirement": "==26.4 and ==1.3.3",
+      "required_for": "build frontend; hash-pinned in .github/build-requirements.txt"
+    },
+    {
+      "name": "colorama",
+      "kind": "conditional build runner dependency",
+      "requirement": "==0.4.6 on Windows",
+      "required_for": "build frontend terminal handling; hash-pinned in .github/build-requirements.txt"
+    }
+  ],
+  "agent_host": [
+    {
+      "name": "host model, tools, storage and delegation",
+      "kind": "external host capability",
+      "required_for": "actual agent work",
+      "availability": "must be observed; not bundled",
+      "authority": "host and existing user authorization"
+    }
+  ],
+  "research_sources": {
+    "file": "literature_registry.json",
+    "runtime_dependency": false
+  },
+  "inherited_skills": {
+    "file": "../skills/catalog.json",
+    "external_install_required": false
+  },
+  "network": {
+    "standard_cli_requires_network": false,
+    "automatic_dependency_download": false,
+    "automatic_model_calls": false
+  },
+  "not_shipped": [
+    "model weights",
+    "MCP server",
+    "provider account credentials",
+    "remote scheduler",
+    "OS sandbox",
+    "external package dependencies"
+  ]
+}

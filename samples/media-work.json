@@ -1,0 +1,7 @@
+{
+  "work_id":"MEDIA-001", "goal_id":"GOAL-001", "title":"Deliver reviewed edit", "risk":"standard", "depends_on":[],
+  "criteria":[
+    {"id":"TECH","description":"Export exists and falls within approved size bounds; stronger video metadata validation must occur externally","mode":"objective","validation":{"kind":"size_range","min_bytes":10000,"max_bytes":4000000000}},
+    {"id":"CREATIVE","description":"Editor or stakeholder accepts pacing, rights and creative intent","mode":"human"}
+  ]
+}

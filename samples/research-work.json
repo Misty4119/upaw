@@ -1,0 +1,7 @@
+{
+  "work_id":"RESEARCH-001", "goal_id":"GOAL-001", "title":"Produce reviewed evidence map", "risk":"standard", "depends_on":[],
+  "criteria":[
+    {"id":"SOURCES","description":"Dated bibliography file lists explicitly scoped sources","mode":"objective","validation":{"kind":"text_contains","needle":"Sources checked:"}},
+    {"id":"INFERENCE","description":"Research reviewer accepts separation of evidence, uncertainty and conclusions","mode":"human"}
+  ]
+}

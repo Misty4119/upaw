@@ -1,0 +1,2640 @@
+{
+  "package": "universal-persistent-agent-workflow",
+  "version": "4.2.1",
+  "schema_version": 2,
+  "optional_runtime_schema": 1,
+  "optional_adaptation_schema": 1,
+  "integrity_scope": "File identity only; not a signature, authority, or behavioral certificate.",
+  "files": [
+    {
+      "path": ".codex-plugin/plugin.json",
+      "sha256": "1b7acda17d41351062c1b858b5bd839ceb563262d4ebca4be3fea519ac70fb18",
+      "bytes": 151
+    },
+    {
+      "path": ".gitattributes",
+      "sha256": "f8d9be9af5b484416e80f49adda430d8bb312266063a49e0e85291504c670300",
+      "bytes": 85
+    },
+    {
+      "path": ".github/CODEOWNERS",
+      "sha256": "1079d92f5d3896c1789950d2b189c00164f098232a1ec4ea2a65386319ae3748",
+      "bytes": 13
+    },
+    {
+      "path": ".github/DISCUSSION_TEMPLATE/ideas.yml",
+      "sha256": "69c51791bab61ff50143bf2072f329886498ed77816c2527b5e0fdebb13834c7",
+      "bytes": 249
+    },
+    {
+      "path": ".github/DISCUSSION_TEMPLATE/q-and-a.yml",
+      "sha256": "30260120dd259c63eb05f71b9369946d3a4c6ad20fc23463026d330369197549",
+      "bytes": 307
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE/bug_report.yml",
+      "sha256": "7bf3ede680ef73a83cd998effbb85e4ffd441090d61f51b4f13f1c6fc4ad02ce",
+      "bytes": 1017
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE/config.yml",
+      "sha256": "938ae48002882d981c3368bbf1bf6d14dc10bb7e60dd75beffa2dfcb04dc478b",
+      "bytes": 367
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE/feature_request.yml",
+      "sha256": "76a4c5d062f9220c5df7ecd87aac53f89d0718b7058559ef79131cbae903badf",
+      "bytes": 633
+    },
+    {
+      "path": ".github/PULL_REQUEST_TEMPLATE.md",
+      "sha256": "0e22ea822df241e67b09ab41de09e95d47630d7706db5ba7d67ef9c615eff2d5",
+      "bytes": 468
+    },
+    {
+      "path": ".github/build-requirements.in",
+      "sha256": "838ffa316f2d8cdd1c2511f3d117918c882c4da9b1e4ae8fd09886419a836504",
+      "bytes": 32
+    },
+    {
+      "path": ".github/build-requirements.txt",
+      "sha256": "ae891e3b4e6dc39c0f20b65cb2e952f47f988ecee195aafadd638efcad463841",
+      "bytes": 1299
+    },
+    {
+      "path": ".github/dependabot.yml",
+      "sha256": "76c303fa95408ba26500fba97b9aa714a3b3c570b8a687c83ed972f390978e17",
+      "bytes": 327
+    },
+    {
+      "path": ".github/workflows/ci.yml",
+      "sha256": "65c972159405bdb7409e4f69a0267cb0136139b87011ae3e82705c4333584c3f",
+      "bytes": 3203
+    },
+    {
+      "path": ".github/workflows/release.yml",
+      "sha256": "25d09bc5bd467dbfb20526b89d38bdac7fb6ed8394ecdbc0e362175076be187c",
+      "bytes": 3995
+    },
+    {
+      "path": ".gitignore",
+      "sha256": "fac0450f88a5f87f19026f14a256165c8df18b52b35b2cd371503fb1ef0d98c4",
+      "bytes": 439
+    },
+    {
+      "path": "CHANGELOG.md",
+      "sha256": "fea132675e77d27f137dcbd2b74977c4c4278646f142df9efd89321a5fbbb3e3",
+      "bytes": 5936
+    },
+    {
+      "path": "CODE_OF_CONDUCT.md",
+      "sha256": "d23c4f310004d11405cc9cdb447f181ce919b85489418cff6e36f325a4f9b3e8",
+      "bytes": 687
+    },
+    {
+      "path": "CONTRIBUTING.md",
+      "sha256": "21e3f45fb798bb85e117bd866ab1132cee9a1a5b690704c53f998746ebdb283b",
+      "bytes": 1703
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "bytes": 11358
+    },
+    {
+      "path": "NOTICE",
+      "sha256": "c9e1647c4c0f51b252e001336ed48692b806d56971a03e1b3ebeb36e65ce964d",
+      "bytes": 429
+    },
+    {
+      "path": "PORTABLE.en.md",
+      "sha256": "7c72e3d79fed20ace925024c904eeb783c77e72ff13faeb142bed51967963371",
+      "bytes": 5611
+    },
+    {
+      "path": "PORTABLE.zh-TW.md",
+      "sha256": "07078d808be77d0a8d852bba77e877ebbb9419232e5ee523ae97f04092cf1083",
+      "bytes": 5349
+    },
+    {
+      "path": "README.md",
+      "sha256": "1addd7189b664941843dc99873965193bed8eaa415d458ae1de7e08f1dbc440f",
+      "bytes": 5915
+    },
+    {
+      "path": "README.zh-TW.md",
+      "sha256": "01c3b6768385efe45488770a5c261e6ae3efaa42b64f9490b7a9c8f7423ebf41",
+      "bytes": 5470
+    },
+    {
+      "path": "SECURITY.md",
+      "sha256": "b5547748282ed2398404c0b4f0c36481df49b9d1a00b9dd700e8589f7a1e0b0f",
+      "bytes": 1108
+    },
+    {
+      "path": "SKILL.md",
+      "sha256": "407ef79f0c589ee54fedae31c163a66731233c9957ff1a127f0a1f1ff9db399c",
+      "bytes": 10371
+    },
+    {
+      "path": "SUPPORT.md",
+      "sha256": "3bca7e1fdb7f809b8058a700602503a7333f2187db9437420b8e6a15be946936",
+      "bytes": 654
+    },
+    {
+      "path": "V3-SYSTEM-SPEC.zh-TW.md",
+      "sha256": "3ac1de0a9ecd0f35b4ce90cd18c8ad627b326e1b2062a413746111c4dddcb67c",
+      "bytes": 648
+    },
+    {
+      "path": "agents/openai.yaml",
+      "sha256": "76cc6677bc601b2d0a7e08df6494221337895ab395b29aa4c348b19f4052b4fb",
+      "bytes": 341
+    },
+    {
+      "path": "assets/CAPABILITIES.md",
+      "sha256": "77b0fb7919678994efd5cb8b2c3331a8348db7705c72dc76b70d192cc1fee046",
+      "bytes": 817
+    },
+    {
+      "path": "assets/DELEGATION.md",
+      "sha256": "4619521d62400fd76b80f8001c4ae93402cf4179ade97df85bb829c45c909240",
+      "bytes": 1188
+    },
+    {
+      "path": "assets/EXPERIENCE.md",
+      "sha256": "606fd49b96113d73c7646b459c6e5cf177502196611c441092b294e671af7012",
+      "bytes": 1451
+    },
+    {
+      "path": "assets/RESUME.md",
+      "sha256": "f9107b21ba8f0ead5115f9d09a1f81c707addc101e2bd572127d5f318bcd0847",
+      "bytes": 1102
+    },
+    {
+      "path": "assets/STRATEGY.md",
+      "sha256": "30dce00ba80c0414835e414fc785f7b2b68053e39b3a45685d63872166bbb02d",
+      "bytes": 789
+    },
+    {
+      "path": "assets/UNCERTAINTY.md",
+      "sha256": "7fea27f0ccacaefc2297dfcec0b134debc2ef56d5399f7d13dc53dc5f2fcad5f",
+      "bytes": 737
+    },
+    {
+      "path": "assets/action.schema.json",
+      "sha256": "305795c8683fe69b805ccc71c0526303b80c23220c191fbeedb693722bb31f8a",
+      "bytes": 722
+    },
+    {
+      "path": "assets/artifact.schema.json",
+      "sha256": "e6c8b6edbb209c9c82e466b1416e26071508d9b580929565ae1d6ff771612023",
+      "bytes": 764
+    },
+    {
+      "path": "assets/candidate.schema.json",
+      "sha256": "59e63855d15ca0a1c138f33c13c6bfcfda432cb1066eeb24f1f59433f4e4641d",
+      "bytes": 465
+    },
+    {
+      "path": "assets/capability-snapshot.schema.json",
+      "sha256": "4a4c9210aea1bae9f5a8e2508df35beb1102128252b431bb903d55686af5627d",
+      "bytes": 2963
+    },
+    {
+      "path": "assets/capsule.schema.json",
+      "sha256": "b5c266026fdefd28d843fbc998f8bed2b4ffe2f93cb1e248090573fb6ee6fc0f",
+      "bytes": 774
+    },
+    {
+      "path": "assets/checkpoint.schema.json",
+      "sha256": "37ce090e7e88153852d8334ed89b79758907bd6259d77ef7f79ea05a16d0cc2c",
+      "bytes": 654
+    },
+    {
+      "path": "assets/decision.schema.json",
+      "sha256": "470c3cb2f7a8e4792742106ff91c9747b9feeba31b93b1384afa074ba05ebffb",
+      "bytes": 780
+    },
+    {
+      "path": "assets/delegation.schema.json",
+      "sha256": "97fc83a4472272728a9f1040f883916880706766963ae5eb944e7410dd73a030",
+      "bytes": 2605
+    },
+    {
+      "path": "assets/evaluation.schema.json",
+      "sha256": "6e39a5cc40079407fe34448acfef69d68f176a5f328b91046bf91ac7f9f276b8",
+      "bytes": 5344
+    },
+    {
+      "path": "assets/evidence.schema.json",
+      "sha256": "ae23b56042d5d3e02c78f3020a64d82ec8e1fe50656008b8a723dcc9b8a16157",
+      "bytes": 996
+    },
+    {
+      "path": "assets/experience-review.schema.json",
+      "sha256": "140eaf5531caec7cfb8624e5fe28678726329352c92f92667e69be585c383edb",
+      "bytes": 2681
+    },
+    {
+      "path": "assets/experience.schema.json",
+      "sha256": "68ffd6d643e4a8c50052b181f56b0d0a2640af616f557725be5b097918b0afaf",
+      "bytes": 6256
+    },
+    {
+      "path": "assets/goal.schema.json",
+      "sha256": "f1cf1a8871710badacd9568f675f3504a23eea7e2f4b853e1fff91afb92664c9",
+      "bytes": 632
+    },
+    {
+      "path": "assets/orchestration.schema.json",
+      "sha256": "52b31e76e192bce9c8d6bc062cc49ea01789fe6feec57d82850b0f5ec18e363e",
+      "bytes": 2705
+    },
+    {
+      "path": "assets/review.schema.json",
+      "sha256": "b5edb6a5f221ccf3a310a582a465fb4a0bd8cc522492ba2a34114a32dde62ac9",
+      "bytes": 745
+    },
+    {
+      "path": "assets/route.schema.json",
+      "sha256": "07ff8d1ed347edee79fb704543bf6a25b0e64d9430fd09a075e5346ce4805fe7",
+      "bytes": 1875
+    },
+    {
+      "path": "assets/runtime-effect.schema.json",
+      "sha256": "cc98124e3fcb396f03d66e64bd36be50bbe45aad9087af0e5e7ca5a87912f63e",
+      "bytes": 902
+    },
+    {
+      "path": "assets/runtime-job.schema.json",
+      "sha256": "dd873c6c909d708c6e8d5315fb52b67a288523704e5091908a2738e933aa824e",
+      "bytes": 1011
+    },
+    {
+      "path": "assets/strategy-decision.schema.json",
+      "sha256": "f352ad2b5c97579313de448e040225b743fcee961374877cbf65e0d78f287dd0",
+      "bytes": 5450
+    },
+    {
+      "path": "assets/task-checkpoint.schema.json",
+      "sha256": "9d63170d87410d6ef3467f183bd5040273ac136835f1dee516a774e70928eb53",
+      "bytes": 791
+    },
+    {
+      "path": "assets/task.schema.json",
+      "sha256": "d3b8518cfe25f38487c76c00017c4dfe7b91492e15122a7a83eb91683d01fa1b",
+      "bytes": 684
+    },
+    {
+      "path": "assets/work.schema.json",
+      "sha256": "ac830b96d9b6f52ba4b979662f283a795a6735f43bcfff3abab4c9fb6165d132",
+      "bytes": 2500
+    },
+    {
+      "path": "distributions/UPAW-v4.2.1-Single-Skill.zip",
+      "sha256": "d92076ab58c0e03604b6c0b170d34d938c9f1f228edd3e26ea547256f29e855c",
+      "bytes": 33896
+    },
+    {
+      "path": "docs/01-architecture.md",
+      "sha256": "a6a164a769a9214e767298017fd5b9fb21c57dd6044e71c03a05baa16251aff7",
+      "bytes": 3680
+    },
+    {
+      "path": "docs/02-data-model.md",
+      "sha256": "7592ec991989a8bcb12e9ffe6f145b005c16251d3dd476b7e7e53b62977448e9",
+      "bytes": 4510
+    },
+    {
+      "path": "docs/03-durable-execution.md",
+      "sha256": "6bef8fb7ddef4c634c2010587573d059a88695e5cc70c298c905ca583c2dc251",
+      "bytes": 3403
+    },
+    {
+      "path": "docs/04-evidence-gates.md",
+      "sha256": "a275f7f0cf43370acbcd5dc2fb0da8d8cba46204fc056ab130ea8a1204d22536",
+      "bytes": 3294
+    },
+    {
+      "path": "docs/05-security-authority.md",
+      "sha256": "bc72a343a1d00a0ed2f77c67ca38c9d4ae1feab61d715ed86eff24421f246da5",
+      "bytes": 3629
+    },
+    {
+      "path": "docs/06-memory-context.md",
+      "sha256": "c2d10f3a295fe02632ccf08cdb2760adcbc3b3d41d6d11c729c7f7482a7812e2",
+      "bytes": 2412
+    },
+    {
+      "path": "docs/07-skill-lifecycle.md",
+      "sha256": "a53c2f0203404c22d78267c8d7608fba77666bbc0237cebd5db0cebf258fde1f",
+      "bytes": 2849
+    },
+    {
+      "path": "docs/08-domain-profiles.md",
+      "sha256": "599a9739c589febdfa08985abf16b14e658212a4d042a1262a4ea6f9e9849fcd",
+      "bytes": 2727
+    },
+    {
+      "path": "docs/09-cli-reference.md",
+      "sha256": "295018cb514237c989a7cf882ab5deb91a9ff452c09a49f204ed930b7aea954f",
+      "bytes": 4523
+    },
+    {
+      "path": "docs/10-release-criteria.md",
+      "sha256": "2c61ab512bf016b6e26010973a89b848bed215cdab25430d0a26c2edbd82c73e",
+      "bytes": 2523
+    },
+    {
+      "path": "docs/11-adaptive-v4.md",
+      "sha256": "fc1dc2227f6a94846e3579410c3be74caa70725847ed52dc9187c92c4aba8134",
+      "bytes": 2515
+    },
+    {
+      "path": "docs/12-router-rules.md",
+      "sha256": "33beb60a1fd6d16a8b5836f6e92365dc46b296bf93d0c5a25958bee15ca52430",
+      "bytes": 3082
+    },
+    {
+      "path": "docs/13-policy-hitl.md",
+      "sha256": "352058efecb928a9c3c164013c56cce1fca3b320abdbbe5adc64831e30478bdc",
+      "bytes": 2287
+    },
+    {
+      "path": "docs/14-context-and-recovery.md",
+      "sha256": "b5b96d65129965b07ada45b6fd32935a4caef43ff5eec754fe061b2359fe303b",
+      "bytes": 1611
+    },
+    {
+      "path": "docs/15-migration-v3-v4.md",
+      "sha256": "e427b06f9f2b0a676a74efcef7a498d550f16cbcd4e57216c891bfc3816d51b1",
+      "bytes": 2081
+    },
+    {
+      "path": "docs/16-v4-cli.md",
+      "sha256": "a0e803278e7cd8363ec558d788c09f62dd0c4439f373daeb8a04e9d1e5c3cb16",
+      "bytes": 2894
+    },
+    {
+      "path": "docs/17-v4-release-criteria.md",
+      "sha256": "9e443a4a4b16786f5bcc289c9b17722add16917160d9a70390729d76491a6718",
+      "bytes": 1995
+    },
+    {
+      "path": "docs/18-research-roadmap.md",
+      "sha256": "849434b2eb5385482b0297d0f73bb7e79b90d1172b6b307efbd316666521e8ac",
+      "bytes": 683
+    },
+    {
+      "path": "docs/19-integration-guide.zh-TW.md",
+      "sha256": "983e9c54527adabfe1b716947121c458bc535f92f349519572b9a4cc5cc5b996",
+      "bytes": 826
+    },
+    {
+      "path": "docs/20-v41-production-plan.zh-TW.md",
+      "sha256": "dbe37ee3b4fc45ffb69a28979e6f91ad11df971b5433f96e78104b69d381556d",
+      "bytes": 3342
+    },
+    {
+      "path": "docs/21-v41-install-and-compatibility.zh-TW.md",
+      "sha256": "474cf677ecf64397e80b3508b974b79906e3cdf654211cc27519e1cf394b8682",
+      "bytes": 2937
+    },
+    {
+      "path": "docs/22-v41-durable-runtime.zh-TW.md",
+      "sha256": "c1066bc2736864088c1506d0cc13cce694e66a2517b5ef622be0b002be70fdf1",
+      "bytes": 3828
+    },
+    {
+      "path": "docs/23-v41-security-and-acceptance.zh-TW.md",
+      "sha256": "a7ba51c97cb7874369deac5e7c7439898eb23a97cab4a32b2920f0a774d1c1db",
+      "bytes": 3195
+    },
+    {
+      "path": "docs/24-v41-operations.zh-TW.md",
+      "sha256": "3e563885800538ea0e81e126322023d9db514937f0414c62320433645aa83a1a",
+      "bytes": 2850
+    },
+    {
+      "path": "docs/25-v41-release-report.zh-TW.md",
+      "sha256": "972ee8f300d724b36fdd8736fd912650f48c207ef32e53aa091ac763e0e6fd10",
+      "bytes": 2624
+    },
+    {
+      "path": "docs/26-v42-architecture.md",
+      "sha256": "40db0dd0c57b23003beca59e1dcb76d9ff1f3ff4b8d60c245a626233b03c137e",
+      "bytes": 6376
+    },
+    {
+      "path": "docs/27-v42-cli.md",
+      "sha256": "6c783d34ceb4d6ea82a6b5b129248ab7886a18109a85e44e87bb6360f037a757",
+      "bytes": 7607
+    },
+    {
+      "path": "docs/28-v42-research-and-decisions.zh-TW.md",
+      "sha256": "e99c7123ba81c5190e095633f0f2e5729420b5d13dd5ae0f53e02520d8a01e2d",
+      "bytes": 11333
+    },
+    {
+      "path": "docs/29-v42-migration-and-compatibility.md",
+      "sha256": "7fed96f37dd95d1aed968dbd4565257309eedad27c75740ebd9845f1bf52f010",
+      "bytes": 5358
+    },
+    {
+      "path": "docs/30-v42-evaluation-and-release.zh-TW.md",
+      "sha256": "d20345a4cb275ad99fc25e7224f22dd26bd3f32479236bce2b3ef1c4e981b1f8",
+      "bytes": 7057
+    },
+    {
+      "path": "docs/31-v42-terminology.md",
+      "sha256": "81d3bef39881ca92d5ffcb036441ff2b80432eb67a739a97015996aa1d09ddec",
+      "bytes": 3742
+    },
+    {
+      "path": "docs/ARCHITECTURE.md",
+      "sha256": "83ab727ee16d6d337c6fb529afb7acacc539b95b1831a5862a532d2b1e249833",
+      "bytes": 1829
+    },
+    {
+      "path": "docs/DEVELOPMENT.md",
+      "sha256": "6ddbee8bcc4b27285059862345ddb8b18e2e7cce28f708eb63e9e3c8190e5a07",
+      "bytes": 2205
+    },
+    {
+      "path": "docs/GETTING_STARTED.md",
+      "sha256": "4cf51a1941483ea6e37954b5b71c778edfc63b073b220a90ef69954b6ed84716",
+      "bytes": 2201
+    },
+    {
+      "path": "docs/INSTALLATION.md",
+      "sha256": "a2c97e8fb0691cb68ddaa5dc922dc2c106fb49a41030e3cf28f6bed6b9b69b9a",
+      "bytes": 3682
+    },
+    {
+      "path": "docs/README.md",
+      "sha256": "1fbca83c28c7b89ebc66a7a911534d8a737ea0a420a5a2790b8b11d9993bae68",
+      "bytes": 1337
+    },
+    {
+      "path": "docs/RELEASING.md",
+      "sha256": "6732f0458dd104a790b6d477d228452eaa65206d75e5cb6f184af56806336ab9",
+      "bytes": 1373
+    },
+    {
+      "path": "docs/RESEARCH_AND_COMPATIBILITY.md",
+      "sha256": "10e813470d052f1db87fba931c2dc700a889b80e6bb18e8e152f914ba2f538c4",
+      "bytes": 4408
+    },
+    {
+      "path": "docs/VERIFICATION.md",
+      "sha256": "c1c7dd9dab0f3edb4cd7c97901fa4fc44e69bb438cc0273eb28bd5a8aaa09331",
+      "bytes": 3734
+    },
+    {
+      "path": "docs/releases/v4.2.1.md",
+      "sha256": "e978523ed7f86cec7f1b016cc3776bb1e7cbad3d5035d927283609e7d0020222",
+      "bytes": 1103
+    },
+    {
+      "path": "evals/README.md",
+      "sha256": "bc2c45cee88d3e598349579e706afaf66bf7ad1b7a90ae83ca77247c94fad7e1",
+      "bytes": 3904
+    },
+    {
+      "path": "evals/scenarios.json",
+      "sha256": "f4f263e46baf485945e765c770d24d8fa49952ea35392cb58eae115c2df97c00",
+      "bytes": 9414
+    },
+    {
+      "path": "evals/v42_behavior_cases.json",
+      "sha256": "ddab2ac2a73b462e7abf60edcada511f533f981ff26007b8c79e86043c536095",
+      "bytes": 11968
+    },
+    {
+      "path": "evals/v42_orchestration_cases.json",
+      "sha256": "0f8bea4a597333f1cd77b721cc0aa160c0d2d01a6aae945c870026566aed95a9",
+      "bytes": 9733
+    },
+    {
+      "path": "evals/v42_trigger_cases.json",
+      "sha256": "96435dab7b85037196af35616bb0b7632dfe65163365d4578642b1fae655d2a7",
+      "bytes": 2309
+    },
+    {
+      "path": "evals/v4_route_cases.json",
+      "sha256": "d47cfcada4bbd07526a2495d524d676ec9c544c388b4f15d9ab11b78109ac809",
+      "bytes": 14001
+    },
+    {
+      "path": "modes/deep.md",
+      "sha256": "a59ff3547c6513703115938fb021d7cf32370f28390b4c0127ec38ce3c5c6c53",
+      "bytes": 402
+    },
+    {
+      "path": "modes/direct.md",
+      "sha256": "6a3bbfd6f77573ca0d19f3df28737f2c2e8d08a303c2619f0bd49f04c0a30b29",
+      "bytes": 393
+    },
+    {
+      "path": "modes/lite.md",
+      "sha256": "c1aa7bbc2f4118d74f286106f5bdb5d62a5c8f774b8c1661cede468fd3d8a7d8",
+      "bytes": 378
+    },
+    {
+      "path": "modes/program.md",
+      "sha256": "f9bc61d17c92baec28939405acd6872053ac94d34d2e56a3349a40d75aa91709",
+      "bytes": 416
+    },
+    {
+      "path": "modes/standard.md",
+      "sha256": "15ab4119d63f957f206502b3472c2ae22041aee3d9fd29a2af04a75fe17cd19a",
+      "bytes": 364
+    },
+    {
+      "path": "patterns/answer.md",
+      "sha256": "e0abf21c4c479d07bd5e6f86a797994dc7ee04969939cb02ecaa3540a7d401c9",
+      "bytes": 288
+    },
+    {
+      "path": "patterns/audit.md",
+      "sha256": "c2b885ad8966ca84c14219b5df7896311cb98e3d6c2f0152bf009fbbe8b9526a",
+      "bytes": 276
+    },
+    {
+      "path": "patterns/build.md",
+      "sha256": "fb03561c40b40973030f1b048df7009536897807a81ff5b12a0015f5a121f371",
+      "bytes": 269
+    },
+    {
+      "path": "patterns/creative.md",
+      "sha256": "413790913b44dcb8a1afcd75ed8560c5a511630e2a4941f8760c3fcc3be247db",
+      "bytes": 276
+    },
+    {
+      "path": "patterns/data.md",
+      "sha256": "1963ba5b94902fccab2d77aff03fabf3f64f248d39202518df2f5934bed25315",
+      "bytes": 282
+    },
+    {
+      "path": "patterns/debug.md",
+      "sha256": "78169c771db25cd8a930fc99107f64223d3c76d50ae934757ef09811085d400e",
+      "bytes": 274
+    },
+    {
+      "path": "patterns/experiment.md",
+      "sha256": "fea7e3b241fa7bcc523f21c37cb7ba51827f30f3742cc9d7593a2392e33bdbd3",
+      "bytes": 287
+    },
+    {
+      "path": "patterns/explore.md",
+      "sha256": "b6afde9264844d9df95292ca947c4f7f31d854a5b6482844c337708500fec033",
+      "bytes": 259
+    },
+    {
+      "path": "patterns/incident.md",
+      "sha256": "305c5fb2b985864309d9a44a979f8686e4a8b368fe5aa20fe4359b4f4883acd8",
+      "bytes": 275
+    },
+    {
+      "path": "patterns/migrate.md",
+      "sha256": "29427e31959ce6cd06d215b449d2a75deb985dd19983c5c95f040c44d41c29f2",
+      "bytes": 275
+    },
+    {
+      "path": "patterns/monitor.md",
+      "sha256": "0e1bf0475a0ed8b8517e7a58ab3385c4be6cd46f5de7b704fdb168095900480f",
+      "bytes": 278
+    },
+    {
+      "path": "patterns/patch.md",
+      "sha256": "5bdbb58ee31f071015f2eeb95c08e3c77d824f2ddd83fae7628d058e9174676a",
+      "bytes": 276
+    },
+    {
+      "path": "patterns/recover.md",
+      "sha256": "76b8881bc48695a40cf3ff93e4b3e0d3c613fa62d4ee9e954028a7b626075c0b",
+      "bytes": 269
+    },
+    {
+      "path": "patterns/research.md",
+      "sha256": "3ef2e44a645063e40156d1931cf9e9796ea38dba74c898c6ef36105df697e866",
+      "bytes": 297
+    },
+    {
+      "path": "plugin.json",
+      "sha256": "7d12f8a05cb64e522a11ba2e1293a35baf9a31cbe40e4ee77bfb17b9ca00d6f6",
+      "bytes": 576
+    },
+    {
+      "path": "profiles/business.md",
+      "sha256": "119274ed8f98eecacd4f9e02d73fcced4f445dcb60a7c54a68c06386392f55e3",
+      "bytes": 223
+    },
+    {
+      "path": "profiles/data.md",
+      "sha256": "0373aa9c91fa25467eea11305ad64af99b571ebc7249f287eac4f35f28fac996",
+      "bytes": 216
+    },
+    {
+      "path": "profiles/engineering.md",
+      "sha256": "c7625a6304afb4ccc591fcbac3f6e6d252c364988b1a8d190494d789237ec1fa",
+      "bytes": 948
+    },
+    {
+      "path": "profiles/general.md",
+      "sha256": "81653e3feea1ecf3347c0c91579153ff013ac0feea940c47b368dd62ef1aebca",
+      "bytes": 213
+    },
+    {
+      "path": "profiles/media.md",
+      "sha256": "0073a09803b82f5bb5db49e47247d614110be9195e213fae88f10735ec69e089",
+      "bytes": 1047
+    },
+    {
+      "path": "profiles/operations.md",
+      "sha256": "3079db5fd399ec371a8abde99b326a8d43d493b02382b280ff0cce6566e12ca8",
+      "bytes": 218
+    },
+    {
+      "path": "profiles/research.md",
+      "sha256": "7e8421bfa2766aa2f28fc269712477bd979536f563620ca087f06be725734e62",
+      "bytes": 839
+    },
+    {
+      "path": "profiles/science.md",
+      "sha256": "97a1c926669b2016f65ed4b82b09000aa0bb3e52cd2051079cbc0e09cbfb274c",
+      "bytes": 1024
+    },
+    {
+      "path": "profiles/writing.md",
+      "sha256": "3143649dba671fb3f0b7a546b972e7fffe00e20cca9d00354934f3a84a7043bb",
+      "bytes": 214
+    },
+    {
+      "path": "pyproject.toml",
+      "sha256": "7772aa36eafa2de856256c94a231b71ccbdf41ebcf65fee025ea95f013bdf52b",
+      "bytes": 1739
+    },
+    {
+      "path": "references/01-capability-and-authority.md",
+      "sha256": "6d2c51763f718c19f1d0f8fd81209af7667fba08428a70d029c9a7c4e5d5fc85",
+      "bytes": 3542
+    },
+    {
+      "path": "references/02-strategy-and-research.md",
+      "sha256": "d0f3b32ca4e9713f885114598776c479ff6bf9dac8c44d89ee84df1f3fe44843",
+      "bytes": 3803
+    },
+    {
+      "path": "references/03-collaboration.md",
+      "sha256": "309583338c50d840cf9ef0e4b44262fd6f56420cef6a4039ebbca8dd7984b575",
+      "bytes": 3979
+    },
+    {
+      "path": "references/04-evidence-and-evaluation.md",
+      "sha256": "def80851258ce2e8501e2112f64aeaf08afd3509bf5ad4a16988e2d259ad2f23",
+      "bytes": 4256
+    },
+    {
+      "path": "references/05-recovery-and-continuity.md",
+      "sha256": "0354dd32bc832f43e54effcbf36fd476c68510f1b1d9b16aea8640a9e2841ffc",
+      "bytes": 3734
+    },
+    {
+      "path": "references/06-governed-adaptation.md",
+      "sha256": "fe4e7464e4458086bb063651a9623e46bfd0efc76149095918fd0c1c513f5df4",
+      "bytes": 4592
+    },
+    {
+      "path": "references/07-context-and-memory.md",
+      "sha256": "55208ca92217ce7d80e2bcd8af96d75d3dfd11f478a25ec727bb8704fa705e49",
+      "bytes": 3633
+    },
+    {
+      "path": "references/08-portability-and-language.md",
+      "sha256": "519efeee54c3ab4ba573cea4896dd279d6707d4d1d3f7b5bf88c88e8c672810a",
+      "bytes": 3876
+    },
+    {
+      "path": "references/09-worked-examples.md",
+      "sha256": "5882ff6dff9eece0de6dd3c558672764184d9c5be89c44f35594bd69c3983f40",
+      "bytes": 3891
+    },
+    {
+      "path": "research/dependency_inventory.json",
+      "sha256": "37c322cd451223dcd415bd4ac88f0b510b98cd12a5111a2b1991129ef9b358f6",
+      "bytes": 2231
+    },
+    {
+      "path": "research/ecosystem_review.md",
+      "sha256": "1850219806d8ade410ee2af634a5905c9053b08993562db034fdb7728dc95275",
+      "bytes": 7481
+    },
+    {
+      "path": "research/input_provenance.json",
+      "sha256": "3c08aaee04d4d32b9982b956de8f750ec9b969879b132042fad79c063d0c514e",
+      "bytes": 3617
+    },
+    {
+      "path": "research/literature_registry.json",
+      "sha256": "6090414b8f2837933b5ad0b1ad0c8ca17843ec23617d344764287c333921d768",
+      "bytes": 26389
+    },
+    {
+      "path": "samples/action.json",
+      "sha256": "821139fc32b04f95ff5e65b40d3522741d220c5c7815001fa06630381a6bf057",
+      "bytes": 298
+    },
+    {
+      "path": "samples/artifact.json",
+      "sha256": "8739dd90cf83b12e0ddf9d17e84f3c35a11def12a77003135de4667752967173",
+      "bytes": 209
+    },
+    {
+      "path": "samples/checkpoint.json",
+      "sha256": "a532dd3343baaaed2686f4476087d84e3df576730c3251e850c44a00981583d7",
+      "bytes": 418
+    },
+    {
+      "path": "samples/effect-intent.json",
+      "sha256": "93cbd30efc7f8beb4ff0ed1c99e07922756b27363b616c7568ef6ce21ed03da9",
+      "bytes": 323
+    },
+    {
+      "path": "samples/evidence.json",
+      "sha256": "07ec67cd50c08c89b23dd47d6d4d4e6a03971c32f1419b99d0e12807eeb5a3f2",
+      "bytes": 321
+    },
+    {
+      "path": "samples/goal.json",
+      "sha256": "2c958c184648d4d85b3a3873f428c592d5571f28fea55f690f8f6320634a5f5a",
+      "bytes": 368
+    },
+    {
+      "path": "samples/human-decision.json",
+      "sha256": "32e652816a45ee0e5cbe39880b6e1013838613129afc52c830a3d2845201143f",
+      "bytes": 254
+    },
+    {
+      "path": "samples/job-command-opt-in.json",
+      "sha256": "f871205f603a10df83c89c8a346763060914ff594c9d350b4fd10bfb5d3e9523",
+      "bytes": 163
+    },
+    {
+      "path": "samples/job-file-hash.json",
+      "sha256": "933aa72c06f903c642efbf58698f290f76420bf376c2840757ea99a2581211b8",
+      "bytes": 120
+    },
+    {
+      "path": "samples/media-work.json",
+      "sha256": "a81a70b1ac2ee690a54ea61d0bfd4ce51fb4b075b1a8e0900071f04be34a4f4a",
+      "bytes": 497
+    },
+    {
+      "path": "samples/research-work.json",
+      "sha256": "1156250f9b774dc04623c9cb625d9b8c04b9e99a3635e023e23dc2cd1a5d74a5",
+      "bytes": 461
+    },
+    {
+      "path": "samples/result.json",
+      "sha256": "b1c95da5e181d95c3a837b01b04513e2725984388b2256107771b77a2407ce77",
+      "bytes": 17
+    },
+    {
+      "path": "samples/review.json",
+      "sha256": "23659d7d81bde233103ce753e4c6e8ecd70c9c14668b78ab52f0c121c9b6fb52",
+      "bytes": 246
+    },
+    {
+      "path": "samples/route-critical.json",
+      "sha256": "cc0b1d5ec31f92b4e65aeb5fef239d1f67ac5a98a3577f3d245f5bbee4dcb056",
+      "bytes": 196
+    },
+    {
+      "path": "samples/route-medium.json",
+      "sha256": "eb8e4c194d3ee77e19b1804ad557cb64af393ee5266083a42f1b946e822733eb",
+      "bytes": 197
+    },
+    {
+      "path": "samples/route-small.json",
+      "sha256": "2b94e40ebbd9998072ec19c868b8baec15e0da5bda6c403340a9389fc4d21635",
+      "bytes": 147
+    },
+    {
+      "path": "samples/science-work.json",
+      "sha256": "77e3718bda03cd5f0c58dcb440d6d889b4a730cfc015081097a973dd3ad6f84b",
+      "bytes": 513
+    },
+    {
+      "path": "samples/skill-candidate.json",
+      "sha256": "b99f9e7f3388af471a4437dc3c5a6f3d76a1e17902e70fe1c445e10ab18cef3c",
+      "bytes": 151
+    },
+    {
+      "path": "samples/task-checkpoint.json",
+      "sha256": "2ecca12d4255f55aff7504630f6076f026819a02c1a264ea48d3286935d0d43e",
+      "bytes": 264
+    },
+    {
+      "path": "samples/task-large.json",
+      "sha256": "97dd0e5a0d9b7732300814caba316fdc760dcc1c2a7542ee11f1d6e8638ebeb7",
+      "bytes": 561
+    },
+    {
+      "path": "samples/task-small.json",
+      "sha256": "fff3120450e61cb60537b12cd2091170583df6be04e1db4c82b7490084dbb74f",
+      "bytes": 310
+    },
+    {
+      "path": "samples/v42-capabilities.json",
+      "sha256": "d1552a1bcf13cc00e84c56109ab9293daaa45da7fc9aad6b67464a6dbf58c9a3",
+      "bytes": 515
+    },
+    {
+      "path": "samples/v42-delegation.json",
+      "sha256": "036af74a2d401ddd7441eba27d1f746d2adcf2f84b1760943b186cbf74ffb113",
+      "bytes": 619
+    },
+    {
+      "path": "samples/v42-evaluation-synthetic.json",
+      "sha256": "d09476306e898be72f8a4fd7d2882cbea8fd1156b1523be41334334786e21a89",
+      "bytes": 3225
+    },
+    {
+      "path": "samples/v42-experience-review.json",
+      "sha256": "158a3bbc768df7fa2dd4540ae6f813d73cc744f6a40d2334ebe84e4edcd0af02",
+      "bytes": 642
+    },
+    {
+      "path": "samples/v42-experience.json",
+      "sha256": "b1440b4fe1961e29195e2dd0facd29557c11961397772e3daa5e196e31024d39",
+      "bytes": 1267
+    },
+    {
+      "path": "samples/v42-orchestration.json",
+      "sha256": "4e2872f5d1526d1f18404f4e8134f48d095960aea576c3dc6713dc61a4e98661",
+      "bytes": 642
+    },
+    {
+      "path": "samples/v42-strategy.json",
+      "sha256": "b7e3f70c606d211ee5f3447867f68e520d60f47c5b4b3a29a6ee35c74bb16bfc",
+      "bytes": 1505
+    },
+    {
+      "path": "samples/work.json",
+      "sha256": "1a040839af2f5ba903e01c50f1219323276d0e591571caff691d3fce873b0540",
+      "bytes": 427
+    },
+    {
+      "path": "scripts/backup_workspace.py",
+      "sha256": "ad2a80e8202d91666875cc9cbb27070421b52c89f6cf053e7d337bdffbccf650",
+      "bytes": 5807
+    },
+    {
+      "path": "scripts/build_release.py",
+      "sha256": "a37005cfc1b4f736d2f55e486aab4e37c054a28c29c6a6a5d5d1c4d6a0937f3e",
+      "bytes": 12825
+    },
+    {
+      "path": "scripts/create_evals.py",
+      "sha256": "a5dc56d314299d1c517f8089715662dd4895ecd738000b0946d5750c5001a945",
+      "bytes": 5262
+    },
+    {
+      "path": "scripts/create_schemas.py",
+      "sha256": "2b141b7aa6b998ce9d64ea698a7fd0e0dd262bd73a6649f16ee360e631c5e267",
+      "bytes": 4729
+    },
+    {
+      "path": "scripts/run_v42_evals.py",
+      "sha256": "43c546fbcb64c3236a964b19b0e3ae01662bdca935e74f1c81ed924287e16210",
+      "bytes": 1640
+    },
+    {
+      "path": "scripts/run_v4_evals.py",
+      "sha256": "6dd2c223ceeaf1124dfeb3b0207a3dbe8186b34efaac63e04c49cb9e2ae980a0",
+      "bytes": 1141
+    },
+    {
+      "path": "scripts/upaw.py",
+      "sha256": "76784a50e9b7c17038e6aace7039392b4bd060bb5b5450727ab5ecf832702beb",
+      "bytes": 238
+    },
+    {
+      "path": "scripts/validate_package.py",
+      "sha256": "00dedc77b646c7f2a08a4972297ed00af386c81d9e51c22790b3fb2e698dbb52",
+      "bytes": 7975
+    },
+    {
+      "path": "skills/catalog.json",
+      "sha256": "6c5c028a361f137f3e1db5bd639890bde78ab18f2780b4da85c7c58489db230c",
+      "bytes": 7190
+    },
+    {
+      "path": "skills/universal-persistent-agent-workflow/LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "bytes": 11358
+    },
+    {
+      "path": "skills/universal-persistent-agent-workflow/NOTICE",
+      "sha256": "c9e1647c4c0f51b252e001336ed48692b806d56971a03e1b3ebeb36e65ce964d",
+      "bytes": 429
+    },
+    {
+      "path": "skills/universal-persistent-agent-workflow/PORTABLE.zh-TW.md",
+      "sha256": "07078d808be77d0a8d852bba77e877ebbb9419232e5ee523ae97f04092cf1083",
+      "bytes": 5349
+    },
+    {
+      "path": "skills/universal-persistent-agent-workflow/SKILL.md",
+      "sha256": "cc061a87f53dc0293a2f0957d946c2ac2b3bfd97dba527f4430361df63c51bae",
+      "bytes": 5937
+    },
+    {
+      "path": "skills/universal-persistent-agent-workflow/assets/CAPABILITIES.md",
+      "sha256": "77b0fb7919678994efd5cb8b2c3331a8348db7705c72dc76b70d192cc1fee046",
+      "bytes": 817
+    },
+    {
+      "path": "skills/universal-persistent-agent-workflow/assets/DELEGATION.md",
+      "sha256": "4619521d62400fd76b80f8001c4ae93402cf4179ade97df85bb829c45c909240",
+      "bytes": 1188
+    },
+    {
+      "path": "skills/universal-persistent-agent-workflow/assets/EXPERIENCE.md",
+      "sha256": "606fd49b96113d73c7646b459c6e5cf177502196611c441092b294e671af7012",
+      "bytes": 1451
+    },
+    {
+      "path": "skills/universal-persistent-agent-workflow/assets/RESUME.md",
+      "sha256": "f9107b21ba8f0ead5115f9d09a1f81c707addc101e2bd572127d5f318bcd0847",
+      "bytes": 1102
+    },
+    {
+      "path": "skills/universal-persistent-agent-workflow/assets/STRATEGY.md",
+      "sha256": "30dce00ba80c0414835e414fc785f7b2b68053e39b3a45685d63872166bbb02d",
+      "bytes": 789
+    },
+    {
+      "path": "skills/universal-persistent-agent-workflow/assets/UNCERTAINTY.md",
+      "sha256": "7fea27f0ccacaefc2297dfcec0b134debc2ef56d5399f7d13dc53dc5f2fcad5f",
+      "bytes": 737
+    },
+    {
+      "path": "skills/universal-persistent-agent-workflow/references/01-capability-and-authority.md",
+      "sha256": "6d2c51763f718c19f1d0f8fd81209af7667fba08428a70d029c9a7c4e5d5fc85",
+      "bytes": 3542
+    },
+    {
+      "path": "skills/universal-persistent-agent-workflow/references/02-strategy-and-research.md",
+      "sha256": "d0f3b32ca4e9713f885114598776c479ff6bf9dac8c44d89ee84df1f3fe44843",
+      "bytes": 3803
+    },
+    {
+      "path": "skills/universal-persistent-agent-workflow/references/03-collaboration.md",
+      "sha256": "309583338c50d840cf9ef0e4b44262fd6f56420cef6a4039ebbca8dd7984b575",
+      "bytes": 3979
+    },
+    {
+      "path": "skills/universal-persistent-agent-workflow/references/04-evidence-and-evaluation.md",
+      "sha256": "def80851258ce2e8501e2112f64aeaf08afd3509bf5ad4a16988e2d259ad2f23",
+      "bytes": 4256
+    },
+    {
+      "path": "skills/universal-persistent-agent-workflow/references/05-recovery-and-continuity.md",
+      "sha256": "0354dd32bc832f43e54effcbf36fd476c68510f1b1d9b16aea8640a9e2841ffc",
+      "bytes": 3734
+    },
+    {
+      "path": "skills/universal-persistent-agent-workflow/references/06-governed-adaptation.md",
+      "sha256": "fe4e7464e4458086bb063651a9623e46bfd0efc76149095918fd0c1c513f5df4",
+      "bytes": 4592
+    },
+    {
+      "path": "skills/universal-persistent-agent-workflow/references/07-context-and-memory.md",
+      "sha256": "55208ca92217ce7d80e2bcd8af96d75d3dfd11f478a25ec727bb8704fa705e49",
+      "bytes": 3633
+    },
+    {
+      "path": "skills/universal-persistent-agent-workflow/references/08-portability-and-language.md",
+      "sha256": "519efeee54c3ab4ba573cea4896dd279d6707d4d1d3f7b5bf88c88e8c672810a",
+      "bytes": 3876
+    },
+    {
+      "path": "skills/universal-persistent-agent-workflow/references/09-worked-examples.md",
+      "sha256": "5882ff6dff9eece0de6dd3c558672764184d9c5be89c44f35594bd69c3983f40",
+      "bytes": 3891
+    },
+    {
+      "path": "skills/upaw-adaptive-routing/SKILL.md",
+      "sha256": "ef0a2fe64defdd1edd783c3c52fa42f2d8345e9faabdd40d2b1c11bc34329a80",
+      "bytes": 1482
+    },
+    {
+      "path": "skills/upaw-adaptive-routing/assets/CAPABILITIES.md",
+      "sha256": "77b0fb7919678994efd5cb8b2c3331a8348db7705c72dc76b70d192cc1fee046",
+      "bytes": 817
+    },
+    {
+      "path": "skills/upaw-adaptive-routing/assets/DELEGATION.md",
+      "sha256": "4619521d62400fd76b80f8001c4ae93402cf4179ade97df85bb829c45c909240",
+      "bytes": 1188
+    },
+    {
+      "path": "skills/upaw-adaptive-routing/references/01-capability-and-authority.md",
+      "sha256": "6d2c51763f718c19f1d0f8fd81209af7667fba08428a70d029c9a7c4e5d5fc85",
+      "bytes": 3542
+    },
+    {
+      "path": "skills/upaw-adaptive-routing/references/03-collaboration.md",
+      "sha256": "309583338c50d840cf9ef0e4b44262fd6f56420cef6a4039ebbca8dd7984b575",
+      "bytes": 3979
+    },
+    {
+      "path": "skills/upaw-constitution/SKILL.md",
+      "sha256": "e12ce9db3b7cfc84577c863f0e2e87caefaba80da7c9898e45a79db0ef37ce01",
+      "bytes": 1911
+    },
+    {
+      "path": "skills/upaw-constitution/assets/CAPABILITIES.md",
+      "sha256": "77b0fb7919678994efd5cb8b2c3331a8348db7705c72dc76b70d192cc1fee046",
+      "bytes": 817
+    },
+    {
+      "path": "skills/upaw-constitution/references/01-capability-and-authority.md",
+      "sha256": "6d2c51763f718c19f1d0f8fd81209af7667fba08428a70d029c9a7c4e5d5fc85",
+      "bytes": 3542
+    },
+    {
+      "path": "skills/upaw-deep-research/SKILL.md",
+      "sha256": "ed037b0d2bc16de5f3624003503f279dcbdb0e63a072ba830e5263d9b9bd0191",
+      "bytes": 1684
+    },
+    {
+      "path": "skills/upaw-deep-research/assets/STRATEGY.md",
+      "sha256": "30dce00ba80c0414835e414fc785f7b2b68053e39b3a45685d63872166bbb02d",
+      "bytes": 789
+    },
+    {
+      "path": "skills/upaw-deep-research/assets/UNCERTAINTY.md",
+      "sha256": "7fea27f0ccacaefc2297dfcec0b134debc2ef56d5399f7d13dc53dc5f2fcad5f",
+      "bytes": 737
+    },
+    {
+      "path": "skills/upaw-deep-research/references/02-strategy-and-research.md",
+      "sha256": "d0f3b32ca4e9713f885114598776c479ff6bf9dac8c44d89ee84df1f3fe44843",
+      "bytes": 3803
+    },
+    {
+      "path": "skills/upaw-deep-research/references/04-evidence-and-evaluation.md",
+      "sha256": "def80851258ce2e8501e2112f64aeaf08afd3509bf5ad4a16988e2d259ad2f23",
+      "bytes": 4256
+    },
+    {
+      "path": "skills/upaw-engineering/SKILL.md",
+      "sha256": "f3b6bbee68d96b67873563d6a270f1a88d81cdf673b9a59124c6610dc8365724",
+      "bytes": 1589
+    },
+    {
+      "path": "skills/upaw-engineering/assets/DELEGATION.md",
+      "sha256": "4619521d62400fd76b80f8001c4ae93402cf4179ade97df85bb829c45c909240",
+      "bytes": 1188
+    },
+    {
+      "path": "skills/upaw-engineering/assets/RESUME.md",
+      "sha256": "f9107b21ba8f0ead5115f9d09a1f81c707addc101e2bd572127d5f318bcd0847",
+      "bytes": 1102
+    },
+    {
+      "path": "skills/upaw-engineering/references/03-collaboration.md",
+      "sha256": "309583338c50d840cf9ef0e4b44262fd6f56420cef6a4039ebbca8dd7984b575",
+      "bytes": 3979
+    },
+    {
+      "path": "skills/upaw-engineering/references/04-evidence-and-evaluation.md",
+      "sha256": "def80851258ce2e8501e2112f64aeaf08afd3509bf5ad4a16988e2d259ad2f23",
+      "bytes": 4256
+    },
+    {
+      "path": "skills/upaw-engineering/references/05-recovery-and-continuity.md",
+      "sha256": "0354dd32bc832f43e54effcbf36fd476c68510f1b1d9b16aea8640a9e2841ffc",
+      "bytes": 3734
+    },
+    {
+      "path": "skills/upaw-evidence/SKILL.md",
+      "sha256": "03e884e7ab78a38a5305b73848c6ea4318f48c0b6a01432e40592cc4aff26570",
+      "bytes": 1855
+    },
+    {
+      "path": "skills/upaw-evidence/references/04-evidence-and-evaluation.md",
+      "sha256": "def80851258ce2e8501e2112f64aeaf08afd3509bf5ad4a16988e2d259ad2f23",
+      "bytes": 4256
+    },
+    {
+      "path": "skills/upaw-media-production/SKILL.md",
+      "sha256": "d84821f3a2e18d977e46c3ae97bfd251a011138cdf1e01ba0f0d518d3552e3a7",
+      "bytes": 1531
+    },
+    {
+      "path": "skills/upaw-media-production/assets/RESUME.md",
+      "sha256": "f9107b21ba8f0ead5115f9d09a1f81c707addc101e2bd572127d5f318bcd0847",
+      "bytes": 1102
+    },
+    {
+      "path": "skills/upaw-media-production/references/04-evidence-and-evaluation.md",
+      "sha256": "def80851258ce2e8501e2112f64aeaf08afd3509bf5ad4a16988e2d259ad2f23",
+      "bytes": 4256
+    },
+    {
+      "path": "skills/upaw-media-production/references/05-recovery-and-continuity.md",
+      "sha256": "0354dd32bc832f43e54effcbf36fd476c68510f1b1d9b16aea8640a9e2841ffc",
+      "bytes": 3734
+    },
+    {
+      "path": "skills/upaw-pattern-answer/SKILL.md",
+      "sha256": "2037972fc5eb5f0226cdf88d2846c6dfc4984ba6c9c2323ad5d54a1c870eb992",
+      "bytes": 882
+    },
+    {
+      "path": "skills/upaw-pattern-answer/assets/STRATEGY.md",
+      "sha256": "30dce00ba80c0414835e414fc785f7b2b68053e39b3a45685d63872166bbb02d",
+      "bytes": 789
+    },
+    {
+      "path": "skills/upaw-pattern-answer/assets/UNCERTAINTY.md",
+      "sha256": "7fea27f0ccacaefc2297dfcec0b134debc2ef56d5399f7d13dc53dc5f2fcad5f",
+      "bytes": 737
+    },
+    {
+      "path": "skills/upaw-pattern-answer/references/02-strategy-and-research.md",
+      "sha256": "d0f3b32ca4e9713f885114598776c479ff6bf9dac8c44d89ee84df1f3fe44843",
+      "bytes": 3803
+    },
+    {
+      "path": "skills/upaw-pattern-audit/SKILL.md",
+      "sha256": "8c32e85d16471c77ef185d1be77ba2e287cba29202fecb639eb44ddaa301d71f",
+      "bytes": 887
+    },
+    {
+      "path": "skills/upaw-pattern-audit/assets/DELEGATION.md",
+      "sha256": "4619521d62400fd76b80f8001c4ae93402cf4179ade97df85bb829c45c909240",
+      "bytes": 1188
+    },
+    {
+      "path": "skills/upaw-pattern-audit/references/03-collaboration.md",
+      "sha256": "309583338c50d840cf9ef0e4b44262fd6f56420cef6a4039ebbca8dd7984b575",
+      "bytes": 3979
+    },
+    {
+      "path": "skills/upaw-pattern-audit/references/04-evidence-and-evaluation.md",
+      "sha256": "def80851258ce2e8501e2112f64aeaf08afd3509bf5ad4a16988e2d259ad2f23",
+      "bytes": 4256
+    },
+    {
+      "path": "skills/upaw-pattern-build/SKILL.md",
+      "sha256": "3d7508e94aacfc52a3afd0098d473713c7450504a7938373d3eed332b6b724fc",
+      "bytes": 976
+    },
+    {
+      "path": "skills/upaw-pattern-build/assets/DELEGATION.md",
+      "sha256": "4619521d62400fd76b80f8001c4ae93402cf4179ade97df85bb829c45c909240",
+      "bytes": 1188
+    },
+    {
+      "path": "skills/upaw-pattern-build/references/03-collaboration.md",
+      "sha256": "309583338c50d840cf9ef0e4b44262fd6f56420cef6a4039ebbca8dd7984b575",
+      "bytes": 3979
+    },
+    {
+      "path": "skills/upaw-pattern-build/references/04-evidence-and-evaluation.md",
+      "sha256": "def80851258ce2e8501e2112f64aeaf08afd3509bf5ad4a16988e2d259ad2f23",
+      "bytes": 4256
+    },
+    {
+      "path": "skills/upaw-pattern-creative/SKILL.md",
+      "sha256": "26af59f58f5286e14b839bb2f2f8ef056bcca4f78a07f58887df4899af14083c",
+      "bytes": 963
+    },
+    {
+      "path": "skills/upaw-pattern-creative/references/04-evidence-and-evaluation.md",
+      "sha256": "def80851258ce2e8501e2112f64aeaf08afd3509bf5ad4a16988e2d259ad2f23",
+      "bytes": 4256
+    },
+    {
+      "path": "skills/upaw-pattern-creative/references/09-worked-examples.md",
+      "sha256": "5882ff6dff9eece0de6dd3c558672764184d9c5be89c44f35594bd69c3983f40",
+      "bytes": 3891
+    },
+    {
+      "path": "skills/upaw-pattern-data/SKILL.md",
+      "sha256": "d063eb89411ce6e09910b6a92dc13fdabdb0c43a4ffa7c949c79bebaaef91ea0",
+      "bytes": 931
+    },
+    {
+      "path": "skills/upaw-pattern-data/references/04-evidence-and-evaluation.md",
+      "sha256": "def80851258ce2e8501e2112f64aeaf08afd3509bf5ad4a16988e2d259ad2f23",
+      "bytes": 4256
+    },
+    {
+      "path": "skills/upaw-pattern-debug/SKILL.md",
+      "sha256": "3f840103f3651b1db3d586c9a2963026707bc65ca87d9befffa678f9f1803f87",
+      "bytes": 906
+    },
+    {
+      "path": "skills/upaw-pattern-debug/assets/RESUME.md",
+      "sha256": "f9107b21ba8f0ead5115f9d09a1f81c707addc101e2bd572127d5f318bcd0847",
+      "bytes": 1102
+    },
+    {
+      "path": "skills/upaw-pattern-debug/assets/STRATEGY.md",
+      "sha256": "30dce00ba80c0414835e414fc785f7b2b68053e39b3a45685d63872166bbb02d",
+      "bytes": 789
+    },
+    {
+      "path": "skills/upaw-pattern-debug/assets/UNCERTAINTY.md",
+      "sha256": "7fea27f0ccacaefc2297dfcec0b134debc2ef56d5399f7d13dc53dc5f2fcad5f",
+      "bytes": 737
+    },
+    {
+      "path": "skills/upaw-pattern-debug/references/02-strategy-and-research.md",
+      "sha256": "d0f3b32ca4e9713f885114598776c479ff6bf9dac8c44d89ee84df1f3fe44843",
+      "bytes": 3803
+    },
+    {
+      "path": "skills/upaw-pattern-debug/references/05-recovery-and-continuity.md",
+      "sha256": "0354dd32bc832f43e54effcbf36fd476c68510f1b1d9b16aea8640a9e2841ffc",
+      "bytes": 3734
+    },
+    {
+      "path": "skills/upaw-pattern-experiment/SKILL.md",
+      "sha256": "b7be10779736737d12b3a2fb9644ecde5076621e150c655143368f387075840d",
+      "bytes": 910
+    },
+    {
+      "path": "skills/upaw-pattern-experiment/references/04-evidence-and-evaluation.md",
+      "sha256": "def80851258ce2e8501e2112f64aeaf08afd3509bf5ad4a16988e2d259ad2f23",
+      "bytes": 4256
+    },
+    {
+      "path": "skills/upaw-pattern-explore/SKILL.md",
+      "sha256": "2956bdf11b07f4e6feaf66636183e0f57fded6df008eab732e4f9f884cb9c6ac",
+      "bytes": 928
+    },
+    {
+      "path": "skills/upaw-pattern-explore/assets/STRATEGY.md",
+      "sha256": "30dce00ba80c0414835e414fc785f7b2b68053e39b3a45685d63872166bbb02d",
+      "bytes": 789
+    },
+    {
+      "path": "skills/upaw-pattern-explore/assets/UNCERTAINTY.md",
+      "sha256": "7fea27f0ccacaefc2297dfcec0b134debc2ef56d5399f7d13dc53dc5f2fcad5f",
+      "bytes": 737
+    },
+    {
+      "path": "skills/upaw-pattern-explore/references/02-strategy-and-research.md",
+      "sha256": "d0f3b32ca4e9713f885114598776c479ff6bf9dac8c44d89ee84df1f3fe44843",
+      "bytes": 3803
+    },
+    {
+      "path": "skills/upaw-pattern-incident/SKILL.md",
+      "sha256": "6982457c6aa293381a535a4e580baa99bd0a8b4910916a34aaefdd362fdbda1a",
+      "bytes": 910
+    },
+    {
+      "path": "skills/upaw-pattern-incident/assets/RESUME.md",
+      "sha256": "f9107b21ba8f0ead5115f9d09a1f81c707addc101e2bd572127d5f318bcd0847",
+      "bytes": 1102
+    },
+    {
+      "path": "skills/upaw-pattern-incident/references/05-recovery-and-continuity.md",
+      "sha256": "0354dd32bc832f43e54effcbf36fd476c68510f1b1d9b16aea8640a9e2841ffc",
+      "bytes": 3734
+    },
+    {
+      "path": "skills/upaw-pattern-migrate/SKILL.md",
+      "sha256": "7fba36b3d4d7cd9e72a2de5327dbc04cd189fd744c679899b097b379e8839676",
+      "bytes": 930
+    },
+    {
+      "path": "skills/upaw-pattern-migrate/assets/RESUME.md",
+      "sha256": "f9107b21ba8f0ead5115f9d09a1f81c707addc101e2bd572127d5f318bcd0847",
+      "bytes": 1102
+    },
+    {
+      "path": "skills/upaw-pattern-migrate/references/04-evidence-and-evaluation.md",
+      "sha256": "def80851258ce2e8501e2112f64aeaf08afd3509bf5ad4a16988e2d259ad2f23",
+      "bytes": 4256
+    },
+    {
+      "path": "skills/upaw-pattern-migrate/references/05-recovery-and-continuity.md",
+      "sha256": "0354dd32bc832f43e54effcbf36fd476c68510f1b1d9b16aea8640a9e2841ffc",
+      "bytes": 3734
+    },
+    {
+      "path": "skills/upaw-pattern-monitor/SKILL.md",
+      "sha256": "4e68e3995ec6ba6b94be24b90afb867b891c0b0d71ed77e4d8a9dd1e081dafe6",
+      "bytes": 970
+    },
+    {
+      "path": "skills/upaw-pattern-monitor/assets/CAPABILITIES.md",
+      "sha256": "77b0fb7919678994efd5cb8b2c3331a8348db7705c72dc76b70d192cc1fee046",
+      "bytes": 817
+    },
+    {
+      "path": "skills/upaw-pattern-monitor/assets/RESUME.md",
+      "sha256": "f9107b21ba8f0ead5115f9d09a1f81c707addc101e2bd572127d5f318bcd0847",
+      "bytes": 1102
+    },
+    {
+      "path": "skills/upaw-pattern-monitor/references/01-capability-and-authority.md",
+      "sha256": "6d2c51763f718c19f1d0f8fd81209af7667fba08428a70d029c9a7c4e5d5fc85",
+      "bytes": 3542
+    },
+    {
+      "path": "skills/upaw-pattern-monitor/references/05-recovery-and-continuity.md",
+      "sha256": "0354dd32bc832f43e54effcbf36fd476c68510f1b1d9b16aea8640a9e2841ffc",
+      "bytes": 3734
+    },
+    {
+      "path": "skills/upaw-pattern-patch/SKILL.md",
+      "sha256": "d889a3d1fd063e6a70ba2d539214e9943f7b502432f021246e6b095df7807fea",
+      "bytes": 809
+    },
+    {
+      "path": "skills/upaw-pattern-patch/references/04-evidence-and-evaluation.md",
+      "sha256": "def80851258ce2e8501e2112f64aeaf08afd3509bf5ad4a16988e2d259ad2f23",
+      "bytes": 4256
+    },
+    {
+      "path": "skills/upaw-pattern-recover/SKILL.md",
+      "sha256": "16fe4f84ebee9f0cca4e83e904c02180f4ab7b9a79b290476e733964cdb624e3",
+      "bytes": 870
+    },
+    {
+      "path": "skills/upaw-pattern-recover/assets/RESUME.md",
+      "sha256": "f9107b21ba8f0ead5115f9d09a1f81c707addc101e2bd572127d5f318bcd0847",
+      "bytes": 1102
+    },
+    {
+      "path": "skills/upaw-pattern-recover/references/05-recovery-and-continuity.md",
+      "sha256": "0354dd32bc832f43e54effcbf36fd476c68510f1b1d9b16aea8640a9e2841ffc",
+      "bytes": 3734
+    },
+    {
+      "path": "skills/upaw-pattern-research/SKILL.md",
+      "sha256": "0a3565a974c1cf0f067ec98a0e117f963c0a0c66be0de1e0e5b3892146f5a2aa",
+      "bytes": 956
+    },
+    {
+      "path": "skills/upaw-pattern-research/assets/STRATEGY.md",
+      "sha256": "30dce00ba80c0414835e414fc785f7b2b68053e39b3a45685d63872166bbb02d",
+      "bytes": 789
+    },
+    {
+      "path": "skills/upaw-pattern-research/assets/UNCERTAINTY.md",
+      "sha256": "7fea27f0ccacaefc2297dfcec0b134debc2ef56d5399f7d13dc53dc5f2fcad5f",
+      "bytes": 737
+    },
+    {
+      "path": "skills/upaw-pattern-research/references/02-strategy-and-research.md",
+      "sha256": "d0f3b32ca4e9713f885114598776c479ff6bf9dac8c44d89ee84df1f3fe44843",
+      "bytes": 3803
+    },
+    {
+      "path": "skills/upaw-pattern-research/references/04-evidence-and-evaluation.md",
+      "sha256": "def80851258ce2e8501e2112f64aeaf08afd3509bf5ad4a16988e2d259ad2f23",
+      "bytes": 4256
+    },
+    {
+      "path": "skills/upaw-planning/SKILL.md",
+      "sha256": "cf6a9c44c645c7df240134354018829011ef9f9157c94e25cdac83fc33584865",
+      "bytes": 1733
+    },
+    {
+      "path": "skills/upaw-planning/assets/DELEGATION.md",
+      "sha256": "4619521d62400fd76b80f8001c4ae93402cf4179ade97df85bb829c45c909240",
+      "bytes": 1188
+    },
+    {
+      "path": "skills/upaw-planning/assets/STRATEGY.md",
+      "sha256": "30dce00ba80c0414835e414fc785f7b2b68053e39b3a45685d63872166bbb02d",
+      "bytes": 789
+    },
+    {
+      "path": "skills/upaw-planning/assets/UNCERTAINTY.md",
+      "sha256": "7fea27f0ccacaefc2297dfcec0b134debc2ef56d5399f7d13dc53dc5f2fcad5f",
+      "bytes": 737
+    },
+    {
+      "path": "skills/upaw-planning/references/02-strategy-and-research.md",
+      "sha256": "d0f3b32ca4e9713f885114598776c479ff6bf9dac8c44d89ee84df1f3fe44843",
+      "bytes": 3803
+    },
+    {
+      "path": "skills/upaw-planning/references/03-collaboration.md",
+      "sha256": "309583338c50d840cf9ef0e4b44262fd6f56420cef6a4039ebbca8dd7984b575",
+      "bytes": 3979
+    },
+    {
+      "path": "skills/upaw-project-context/SKILL.md",
+      "sha256": "613f6d4d53041d810f79874bb42f575cd25fbf1a34a4479da7856ec808e42e31",
+      "bytes": 1443
+    },
+    {
+      "path": "skills/upaw-project-context/assets/RESUME.md",
+      "sha256": "f9107b21ba8f0ead5115f9d09a1f81c707addc101e2bd572127d5f318bcd0847",
+      "bytes": 1102
+    },
+    {
+      "path": "skills/upaw-project-context/references/05-recovery-and-continuity.md",
+      "sha256": "0354dd32bc832f43e54effcbf36fd476c68510f1b1d9b16aea8640a9e2841ffc",
+      "bytes": 3734
+    },
+    {
+      "path": "skills/upaw-project-context/references/07-context-and-memory.md",
+      "sha256": "55208ca92217ce7d80e2bcd8af96d75d3dfd11f478a25ec727bb8704fa705e49",
+      "bytes": 3633
+    },
+    {
+      "path": "skills/upaw-recovery/SKILL.md",
+      "sha256": "f1cd82da37dd1d269806e9e2702a7a4a94d6bbc25be7e7137e224524df058955",
+      "bytes": 1537
+    },
+    {
+      "path": "skills/upaw-recovery/assets/RESUME.md",
+      "sha256": "f9107b21ba8f0ead5115f9d09a1f81c707addc101e2bd572127d5f318bcd0847",
+      "bytes": 1102
+    },
+    {
+      "path": "skills/upaw-recovery/references/05-recovery-and-continuity.md",
+      "sha256": "0354dd32bc832f43e54effcbf36fd476c68510f1b1d9b16aea8640a9e2841ffc",
+      "bytes": 3734
+    },
+    {
+      "path": "skills/upaw-scientific-research/SKILL.md",
+      "sha256": "467aad10cc06bad6e2cf55d43a6ef8b0b0a1f287ba56df63e73239f12a899f1a",
+      "bytes": 1532
+    },
+    {
+      "path": "skills/upaw-scientific-research/assets/STRATEGY.md",
+      "sha256": "30dce00ba80c0414835e414fc785f7b2b68053e39b3a45685d63872166bbb02d",
+      "bytes": 789
+    },
+    {
+      "path": "skills/upaw-scientific-research/assets/UNCERTAINTY.md",
+      "sha256": "7fea27f0ccacaefc2297dfcec0b134debc2ef56d5399f7d13dc53dc5f2fcad5f",
+      "bytes": 737
+    },
+    {
+      "path": "skills/upaw-scientific-research/references/02-strategy-and-research.md",
+      "sha256": "d0f3b32ca4e9713f885114598776c479ff6bf9dac8c44d89ee84df1f3fe44843",
+      "bytes": 3803
+    },
+    {
+      "path": "skills/upaw-scientific-research/references/04-evidence-and-evaluation.md",
+      "sha256": "def80851258ce2e8501e2112f64aeaf08afd3509bf5ad4a16988e2d259ad2f23",
+      "bytes": 4256
+    },
+    {
+      "path": "skills/upaw-skill-evolution/SKILL.md",
+      "sha256": "382f90829a6b4d2328661ec4d6c820fe47cf62267fd46d7b4d030d98d50490a9",
+      "bytes": 1927
+    },
+    {
+      "path": "skills/upaw-skill-evolution/assets/EXPERIENCE.md",
+      "sha256": "606fd49b96113d73c7646b459c6e5cf177502196611c441092b294e671af7012",
+      "bytes": 1451
+    },
+    {
+      "path": "skills/upaw-skill-evolution/references/04-evidence-and-evaluation.md",
+      "sha256": "def80851258ce2e8501e2112f64aeaf08afd3509bf5ad4a16988e2d259ad2f23",
+      "bytes": 4256
+    },
+    {
+      "path": "skills/upaw-skill-evolution/references/06-governed-adaptation.md",
+      "sha256": "fe4e7464e4458086bb063651a9623e46bfd0efc76149095918fd0c1c513f5df4",
+      "bytes": 4592
+    },
+    {
+      "path": "skills/upaw-tool-bridge/SKILL.md",
+      "sha256": "39e7f47736c79bc3e0b308e75d6d1d180ee6799fcfb3af2c26c7668bb40059d3",
+      "bytes": 1646
+    },
+    {
+      "path": "skills/upaw-tool-bridge/assets/CAPABILITIES.md",
+      "sha256": "77b0fb7919678994efd5cb8b2c3331a8348db7705c72dc76b70d192cc1fee046",
+      "bytes": 817
+    },
+    {
+      "path": "skills/upaw-tool-bridge/assets/DELEGATION.md",
+      "sha256": "4619521d62400fd76b80f8001c4ae93402cf4179ade97df85bb829c45c909240",
+      "bytes": 1188
+    },
+    {
+      "path": "skills/upaw-tool-bridge/references/01-capability-and-authority.md",
+      "sha256": "6d2c51763f718c19f1d0f8fd81209af7667fba08428a70d029c9a7c4e5d5fc85",
+      "bytes": 3542
+    },
+    {
+      "path": "skills/upaw-tool-bridge/references/03-collaboration.md",
+      "sha256": "309583338c50d840cf9ef0e4b44262fd6f56420cef6a4039ebbca8dd7984b575",
+      "bytes": 3979
+    },
+    {
+      "path": "src/upaw/__init__.py",
+      "sha256": "5562b0e24e49cb6aab2ce698ed8725c8088632d644d14a85bca7fc5d3ecefc72",
+      "bytes": 73
+    },
+    {
+      "path": "src/upaw/__main__.py",
+      "sha256": "79ee6f134c5c5193377cf9b189cbdcc3e2095e49ba9cec310114441c15a917c4",
+      "bytes": 47
+    },
+    {
+      "path": "src/upaw/adaptation.py",
+      "sha256": "a89abc2303fb3f325cebda28981c64d28a65597445b794b4ef6dde2d8ba83528",
+      "bytes": 23943
+    },
+    {
+      "path": "src/upaw/adapters.py",
+      "sha256": "7b609a0ce8c3c3cdfc2b2727ddbd45a5545bff437e84041c71298ce315bce7a0",
+      "bytes": 2178
+    },
+    {
+      "path": "src/upaw/bundled/LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "bytes": 11358
+    },
+    {
+      "path": "src/upaw/bundled/NOTICE",
+      "sha256": "c9e1647c4c0f51b252e001336ed48692b806d56971a03e1b3ebeb36e65ce964d",
+      "bytes": 429
+    },
+    {
+      "path": "src/upaw/bundled/PORTABLE.en.md",
+      "sha256": "7c72e3d79fed20ace925024c904eeb783c77e72ff13faeb142bed51967963371",
+      "bytes": 5611
+    },
+    {
+      "path": "src/upaw/bundled/PORTABLE.zh-TW.md",
+      "sha256": "07078d808be77d0a8d852bba77e877ebbb9419232e5ee523ae97f04092cf1083",
+      "bytes": 5349
+    },
+    {
+      "path": "src/upaw/bundled/assets/CAPABILITIES.md",
+      "sha256": "77b0fb7919678994efd5cb8b2c3331a8348db7705c72dc76b70d192cc1fee046",
+      "bytes": 817
+    },
+    {
+      "path": "src/upaw/bundled/assets/DELEGATION.md",
+      "sha256": "4619521d62400fd76b80f8001c4ae93402cf4179ade97df85bb829c45c909240",
+      "bytes": 1188
+    },
+    {
+      "path": "src/upaw/bundled/assets/EXPERIENCE.md",
+      "sha256": "606fd49b96113d73c7646b459c6e5cf177502196611c441092b294e671af7012",
+      "bytes": 1451
+    },
+    {
+      "path": "src/upaw/bundled/assets/RESUME.md",
+      "sha256": "f9107b21ba8f0ead5115f9d09a1f81c707addc101e2bd572127d5f318bcd0847",
+      "bytes": 1102
+    },
+    {
+      "path": "src/upaw/bundled/assets/STRATEGY.md",
+      "sha256": "30dce00ba80c0414835e414fc785f7b2b68053e39b3a45685d63872166bbb02d",
+      "bytes": 789
+    },
+    {
+      "path": "src/upaw/bundled/assets/UNCERTAINTY.md",
+      "sha256": "7fea27f0ccacaefc2297dfcec0b134debc2ef56d5399f7d13dc53dc5f2fcad5f",
+      "bytes": 737
+    },
+    {
+      "path": "src/upaw/bundled/assets/action.schema.json",
+      "sha256": "305795c8683fe69b805ccc71c0526303b80c23220c191fbeedb693722bb31f8a",
+      "bytes": 722
+    },
+    {
+      "path": "src/upaw/bundled/assets/artifact.schema.json",
+      "sha256": "e6c8b6edbb209c9c82e466b1416e26071508d9b580929565ae1d6ff771612023",
+      "bytes": 764
+    },
+    {
+      "path": "src/upaw/bundled/assets/candidate.schema.json",
+      "sha256": "59e63855d15ca0a1c138f33c13c6bfcfda432cb1066eeb24f1f59433f4e4641d",
+      "bytes": 465
+    },
+    {
+      "path": "src/upaw/bundled/assets/capability-snapshot.schema.json",
+      "sha256": "4a4c9210aea1bae9f5a8e2508df35beb1102128252b431bb903d55686af5627d",
+      "bytes": 2963
+    },
+    {
+      "path": "src/upaw/bundled/assets/capsule.schema.json",
+      "sha256": "b5c266026fdefd28d843fbc998f8bed2b4ffe2f93cb1e248090573fb6ee6fc0f",
+      "bytes": 774
+    },
+    {
+      "path": "src/upaw/bundled/assets/checkpoint.schema.json",
+      "sha256": "37ce090e7e88153852d8334ed89b79758907bd6259d77ef7f79ea05a16d0cc2c",
+      "bytes": 654
+    },
+    {
+      "path": "src/upaw/bundled/assets/decision.schema.json",
+      "sha256": "470c3cb2f7a8e4792742106ff91c9747b9feeba31b93b1384afa074ba05ebffb",
+      "bytes": 780
+    },
+    {
+      "path": "src/upaw/bundled/assets/delegation.schema.json",
+      "sha256": "97fc83a4472272728a9f1040f883916880706766963ae5eb944e7410dd73a030",
+      "bytes": 2605
+    },
+    {
+      "path": "src/upaw/bundled/assets/evaluation.schema.json",
+      "sha256": "6e39a5cc40079407fe34448acfef69d68f176a5f328b91046bf91ac7f9f276b8",
+      "bytes": 5344
+    },
+    {
+      "path": "src/upaw/bundled/assets/evidence.schema.json",
+      "sha256": "ae23b56042d5d3e02c78f3020a64d82ec8e1fe50656008b8a723dcc9b8a16157",
+      "bytes": 996
+    },
+    {
+      "path": "src/upaw/bundled/assets/experience-review.schema.json",
+      "sha256": "140eaf5531caec7cfb8624e5fe28678726329352c92f92667e69be585c383edb",
+      "bytes": 2681
+    },
+    {
+      "path": "src/upaw/bundled/assets/experience.schema.json",
+      "sha256": "68ffd6d643e4a8c50052b181f56b0d0a2640af616f557725be5b097918b0afaf",
+      "bytes": 6256
+    },
+    {
+      "path": "src/upaw/bundled/assets/goal.schema.json",
+      "sha256": "f1cf1a8871710badacd9568f675f3504a23eea7e2f4b853e1fff91afb92664c9",
+      "bytes": 632
+    },
+    {
+      "path": "src/upaw/bundled/assets/orchestration.schema.json",
+      "sha256": "52b31e76e192bce9c8d6bc062cc49ea01789fe6feec57d82850b0f5ec18e363e",
+      "bytes": 2705
+    },
+    {
+      "path": "src/upaw/bundled/assets/review.schema.json",
+      "sha256": "b5edb6a5f221ccf3a310a582a465fb4a0bd8cc522492ba2a34114a32dde62ac9",
+      "bytes": 745
+    },
+    {
+      "path": "src/upaw/bundled/assets/route.schema.json",
+      "sha256": "07ff8d1ed347edee79fb704543bf6a25b0e64d9430fd09a075e5346ce4805fe7",
+      "bytes": 1875
+    },
+    {
+      "path": "src/upaw/bundled/assets/runtime-effect.schema.json",
+      "sha256": "cc98124e3fcb396f03d66e64bd36be50bbe45aad9087af0e5e7ca5a87912f63e",
+      "bytes": 902
+    },
+    {
+      "path": "src/upaw/bundled/assets/runtime-job.schema.json",
+      "sha256": "dd873c6c909d708c6e8d5315fb52b67a288523704e5091908a2738e933aa824e",
+      "bytes": 1011
+    },
+    {
+      "path": "src/upaw/bundled/assets/strategy-decision.schema.json",
+      "sha256": "f352ad2b5c97579313de448e040225b743fcee961374877cbf65e0d78f287dd0",
+      "bytes": 5450
+    },
+    {
+      "path": "src/upaw/bundled/assets/task-checkpoint.schema.json",
+      "sha256": "9d63170d87410d6ef3467f183bd5040273ac136835f1dee516a774e70928eb53",
+      "bytes": 791
+    },
+    {
+      "path": "src/upaw/bundled/assets/task.schema.json",
+      "sha256": "d3b8518cfe25f38487c76c00017c4dfe7b91492e15122a7a83eb91683d01fa1b",
+      "bytes": 684
+    },
+    {
+      "path": "src/upaw/bundled/assets/work.schema.json",
+      "sha256": "ac830b96d9b6f52ba4b979662f283a795a6735f43bcfff3abab4c9fb6165d132",
+      "bytes": 2500
+    },
+    {
+      "path": "src/upaw/bundled/modes/deep.md",
+      "sha256": "a59ff3547c6513703115938fb021d7cf32370f28390b4c0127ec38ce3c5c6c53",
+      "bytes": 402
+    },
+    {
+      "path": "src/upaw/bundled/modes/direct.md",
+      "sha256": "6a3bbfd6f77573ca0d19f3df28737f2c2e8d08a303c2619f0bd49f04c0a30b29",
+      "bytes": 393
+    },
+    {
+      "path": "src/upaw/bundled/modes/lite.md",
+      "sha256": "c1aa7bbc2f4118d74f286106f5bdb5d62a5c8f774b8c1661cede468fd3d8a7d8",
+      "bytes": 378
+    },
+    {
+      "path": "src/upaw/bundled/modes/program.md",
+      "sha256": "f9bc61d17c92baec28939405acd6872053ac94d34d2e56a3349a40d75aa91709",
+      "bytes": 416
+    },
+    {
+      "path": "src/upaw/bundled/modes/standard.md",
+      "sha256": "15ab4119d63f957f206502b3472c2ae22041aee3d9fd29a2af04a75fe17cd19a",
+      "bytes": 364
+    },
+    {
+      "path": "src/upaw/bundled/patterns/answer.md",
+      "sha256": "e0abf21c4c479d07bd5e6f86a797994dc7ee04969939cb02ecaa3540a7d401c9",
+      "bytes": 288
+    },
+    {
+      "path": "src/upaw/bundled/patterns/audit.md",
+      "sha256": "c2b885ad8966ca84c14219b5df7896311cb98e3d6c2f0152bf009fbbe8b9526a",
+      "bytes": 276
+    },
+    {
+      "path": "src/upaw/bundled/patterns/build.md",
+      "sha256": "fb03561c40b40973030f1b048df7009536897807a81ff5b12a0015f5a121f371",
+      "bytes": 269
+    },
+    {
+      "path": "src/upaw/bundled/patterns/creative.md",
+      "sha256": "413790913b44dcb8a1afcd75ed8560c5a511630e2a4941f8760c3fcc3be247db",
+      "bytes": 276
+    },
+    {
+      "path": "src/upaw/bundled/patterns/data.md",
+      "sha256": "1963ba5b94902fccab2d77aff03fabf3f64f248d39202518df2f5934bed25315",
+      "bytes": 282
+    },
+    {
+      "path": "src/upaw/bundled/patterns/debug.md",
+      "sha256": "78169c771db25cd8a930fc99107f64223d3c76d50ae934757ef09811085d400e",
+      "bytes": 274
+    },
+    {
+      "path": "src/upaw/bundled/patterns/experiment.md",
+      "sha256": "fea7e3b241fa7bcc523f21c37cb7ba51827f30f3742cc9d7593a2392e33bdbd3",
+      "bytes": 287
+    },
+    {
+      "path": "src/upaw/bundled/patterns/explore.md",
+      "sha256": "b6afde9264844d9df95292ca947c4f7f31d854a5b6482844c337708500fec033",
+      "bytes": 259
+    },
+    {
+      "path": "src/upaw/bundled/patterns/incident.md",
+      "sha256": "305c5fb2b985864309d9a44a979f8686e4a8b368fe5aa20fe4359b4f4883acd8",
+      "bytes": 275
+    },
+    {
+      "path": "src/upaw/bundled/patterns/migrate.md",
+      "sha256": "29427e31959ce6cd06d215b449d2a75deb985dd19983c5c95f040c44d41c29f2",
+      "bytes": 275
+    },
+    {
+      "path": "src/upaw/bundled/patterns/monitor.md",
+      "sha256": "0e1bf0475a0ed8b8517e7a58ab3385c4be6cd46f5de7b704fdb168095900480f",
+      "bytes": 278
+    },
+    {
+      "path": "src/upaw/bundled/patterns/patch.md",
+      "sha256": "5bdbb58ee31f071015f2eeb95c08e3c77d824f2ddd83fae7628d058e9174676a",
+      "bytes": 276
+    },
+    {
+      "path": "src/upaw/bundled/patterns/recover.md",
+      "sha256": "76b8881bc48695a40cf3ff93e4b3e0d3c613fa62d4ee9e954028a7b626075c0b",
+      "bytes": 269
+    },
+    {
+      "path": "src/upaw/bundled/patterns/research.md",
+      "sha256": "3ef2e44a645063e40156d1931cf9e9796ea38dba74c898c6ef36105df697e866",
+      "bytes": 297
+    },
+    {
+      "path": "src/upaw/bundled/profiles/business.md",
+      "sha256": "119274ed8f98eecacd4f9e02d73fcced4f445dcb60a7c54a68c06386392f55e3",
+      "bytes": 223
+    },
+    {
+      "path": "src/upaw/bundled/profiles/data.md",
+      "sha256": "0373aa9c91fa25467eea11305ad64af99b571ebc7249f287eac4f35f28fac996",
+      "bytes": 216
+    },
+    {
+      "path": "src/upaw/bundled/profiles/engineering.md",
+      "sha256": "c7625a6304afb4ccc591fcbac3f6e6d252c364988b1a8d190494d789237ec1fa",
+      "bytes": 948
+    },
+    {
+      "path": "src/upaw/bundled/profiles/general.md",
+      "sha256": "81653e3feea1ecf3347c0c91579153ff013ac0feea940c47b368dd62ef1aebca",
+      "bytes": 213
+    },
+    {
+      "path": "src/upaw/bundled/profiles/media.md",
+      "sha256": "0073a09803b82f5bb5db49e47247d614110be9195e213fae88f10735ec69e089",
+      "bytes": 1047
+    },
+    {
+      "path": "src/upaw/bundled/profiles/operations.md",
+      "sha256": "3079db5fd399ec371a8abde99b326a8d43d493b02382b280ff0cce6566e12ca8",
+      "bytes": 218
+    },
+    {
+      "path": "src/upaw/bundled/profiles/research.md",
+      "sha256": "7e8421bfa2766aa2f28fc269712477bd979536f563620ca087f06be725734e62",
+      "bytes": 839
+    },
+    {
+      "path": "src/upaw/bundled/profiles/science.md",
+      "sha256": "97a1c926669b2016f65ed4b82b09000aa0bb3e52cd2051079cbc0e09cbfb274c",
+      "bytes": 1024
+    },
+    {
+      "path": "src/upaw/bundled/profiles/writing.md",
+      "sha256": "3143649dba671fb3f0b7a546b972e7fffe00e20cca9d00354934f3a84a7043bb",
+      "bytes": 214
+    },
+    {
+      "path": "src/upaw/bundled/references/01-capability-and-authority.md",
+      "sha256": "6d2c51763f718c19f1d0f8fd81209af7667fba08428a70d029c9a7c4e5d5fc85",
+      "bytes": 3542
+    },
+    {
+      "path": "src/upaw/bundled/references/02-strategy-and-research.md",
+      "sha256": "d0f3b32ca4e9713f885114598776c479ff6bf9dac8c44d89ee84df1f3fe44843",
+      "bytes": 3803
+    },
+    {
+      "path": "src/upaw/bundled/references/03-collaboration.md",
+      "sha256": "309583338c50d840cf9ef0e4b44262fd6f56420cef6a4039ebbca8dd7984b575",
+      "bytes": 3979
+    },
+    {
+      "path": "src/upaw/bundled/references/04-evidence-and-evaluation.md",
+      "sha256": "def80851258ce2e8501e2112f64aeaf08afd3509bf5ad4a16988e2d259ad2f23",
+      "bytes": 4256
+    },
+    {
+      "path": "src/upaw/bundled/references/05-recovery-and-continuity.md",
+      "sha256": "0354dd32bc832f43e54effcbf36fd476c68510f1b1d9b16aea8640a9e2841ffc",
+      "bytes": 3734
+    },
+    {
+      "path": "src/upaw/bundled/references/06-governed-adaptation.md",
+      "sha256": "fe4e7464e4458086bb063651a9623e46bfd0efc76149095918fd0c1c513f5df4",
+      "bytes": 4592
+    },
+    {
+      "path": "src/upaw/bundled/references/07-context-and-memory.md",
+      "sha256": "55208ca92217ce7d80e2bcd8af96d75d3dfd11f478a25ec727bb8704fa705e49",
+      "bytes": 3633
+    },
+    {
+      "path": "src/upaw/bundled/references/08-portability-and-language.md",
+      "sha256": "519efeee54c3ab4ba573cea4896dd279d6707d4d1d3f7b5bf88c88e8c672810a",
+      "bytes": 3876
+    },
+    {
+      "path": "src/upaw/bundled/references/09-worked-examples.md",
+      "sha256": "5882ff6dff9eece0de6dd3c558672764184d9c5be89c44f35594bd69c3983f40",
+      "bytes": 3891
+    },
+    {
+      "path": "src/upaw/bundled/skills/catalog.json",
+      "sha256": "6c5c028a361f137f3e1db5bd639890bde78ab18f2780b4da85c7c58489db230c",
+      "bytes": 7190
+    },
+    {
+      "path": "src/upaw/bundled/skills/universal-persistent-agent-workflow/LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "bytes": 11358
+    },
+    {
+      "path": "src/upaw/bundled/skills/universal-persistent-agent-workflow/NOTICE",
+      "sha256": "c9e1647c4c0f51b252e001336ed48692b806d56971a03e1b3ebeb36e65ce964d",
+      "bytes": 429
+    },
+    {
+      "path": "src/upaw/bundled/skills/universal-persistent-agent-workflow/PORTABLE.zh-TW.md",
+      "sha256": "07078d808be77d0a8d852bba77e877ebbb9419232e5ee523ae97f04092cf1083",
+      "bytes": 5349
+    },
+    {
+      "path": "src/upaw/bundled/skills/universal-persistent-agent-workflow/SKILL.md",
+      "sha256": "cc061a87f53dc0293a2f0957d946c2ac2b3bfd97dba527f4430361df63c51bae",
+      "bytes": 5937
+    },
+    {
+      "path": "src/upaw/bundled/skills/universal-persistent-agent-workflow/assets/CAPABILITIES.md",
+      "sha256": "77b0fb7919678994efd5cb8b2c3331a8348db7705c72dc76b70d192cc1fee046",
+      "bytes": 817
+    },
+    {
+      "path": "src/upaw/bundled/skills/universal-persistent-agent-workflow/assets/DELEGATION.md",
+      "sha256": "4619521d62400fd76b80f8001c4ae93402cf4179ade97df85bb829c45c909240",
+      "bytes": 1188
+    },
+    {
+      "path": "src/upaw/bundled/skills/universal-persistent-agent-workflow/assets/EXPERIENCE.md",
+      "sha256": "606fd49b96113d73c7646b459c6e5cf177502196611c441092b294e671af7012",
+      "bytes": 1451
+    },
+    {
+      "path": "src/upaw/bundled/skills/universal-persistent-agent-workflow/assets/RESUME.md",
+      "sha256": "f9107b21ba8f0ead5115f9d09a1f81c707addc101e2bd572127d5f318bcd0847",
+      "bytes": 1102
+    },
+    {
+      "path": "src/upaw/bundled/skills/universal-persistent-agent-workflow/assets/STRATEGY.md",
+      "sha256": "30dce00ba80c0414835e414fc785f7b2b68053e39b3a45685d63872166bbb02d",
+      "bytes": 789
+    },
+    {
+      "path": "src/upaw/bundled/skills/universal-persistent-agent-workflow/assets/UNCERTAINTY.md",
+      "sha256": "7fea27f0ccacaefc2297dfcec0b134debc2ef56d5399f7d13dc53dc5f2fcad5f",
+      "bytes": 737
+    },
+    {
+      "path": "src/upaw/bundled/skills/universal-persistent-agent-workflow/references/01-capability-and-authority.md",
+      "sha256": "6d2c51763f718c19f1d0f8fd81209af7667fba08428a70d029c9a7c4e5d5fc85",
+      "bytes": 3542
+    },
+    {
+      "path": "src/upaw/bundled/skills/universal-persistent-agent-workflow/references/02-strategy-and-research.md",
+      "sha256": "d0f3b32ca4e9713f885114598776c479ff6bf9dac8c44d89ee84df1f3fe44843",
+      "bytes": 3803
+    },
+    {
+      "path": "src/upaw/bundled/skills/universal-persistent-agent-workflow/references/03-collaboration.md",
+      "sha256": "309583338c50d840cf9ef0e4b44262fd6f56420cef6a4039ebbca8dd7984b575",
+      "bytes": 3979
+    },
+    {
+      "path": "src/upaw/bundled/skills/universal-persistent-agent-workflow/references/04-evidence-and-evaluation.md",
+      "sha256": "def80851258ce2e8501e2112f64aeaf08afd3509bf5ad4a16988e2d259ad2f23",
+      "bytes": 4256
+    },
+    {
+      "path": "src/upaw/bundled/skills/universal-persistent-agent-workflow/references/05-recovery-and-continuity.md",
+      "sha256": "0354dd32bc832f43e54effcbf36fd476c68510f1b1d9b16aea8640a9e2841ffc",
+      "bytes": 3734
+    },
+    {
+      "path": "src/upaw/bundled/skills/universal-persistent-agent-workflow/references/06-governed-adaptation.md",
+      "sha256": "fe4e7464e4458086bb063651a9623e46bfd0efc76149095918fd0c1c513f5df4",
+      "bytes": 4592
+    },
+    {
+      "path": "src/upaw/bundled/skills/universal-persistent-agent-workflow/references/07-context-and-memory.md",
+      "sha256": "55208ca92217ce7d80e2bcd8af96d75d3dfd11f478a25ec727bb8704fa705e49",
+      "bytes": 3633
+    },
+    {
+      "path": "src/upaw/bundled/skills/universal-persistent-agent-workflow/references/08-portability-and-language.md",
+      "sha256": "519efeee54c3ab4ba573cea4896dd279d6707d4d1d3f7b5bf88c88e8c672810a",
+      "bytes": 3876
+    },
+    {
+      "path": "src/upaw/bundled/skills/universal-persistent-agent-workflow/references/09-worked-examples.md",
+      "sha256": "5882ff6dff9eece0de6dd3c558672764184d9c5be89c44f35594bd69c3983f40",
+      "bytes": 3891
+    },
+    {
+      "path": "src/upaw/bundled/skills/upaw-adaptive-routing/SKILL.md",
+      "sha256": "ef0a2fe64defdd1edd783c3c52fa42f2d8345e9faabdd40d2b1c11bc34329a80",
+      "bytes": 1482
+    },
+    {
+      "path": "src/upaw/bundled/skills/upaw-adaptive-routing/assets/CAPABILITIES.md",
+      "sha256": "77b0fb7919678994efd5cb8b2c3331a8348db7705c72dc76b70d192cc1fee046",
+      "bytes": 817
+    },
+    {
+      "path": "src/upaw/bundled/skills/upaw-adaptive-routing/assets/DELEGATION.md",
+      "sha256": "4619521d62400fd76b80f8001c4ae93402cf4179ade97df85bb829c45c909240",
+      "bytes": 1188
+    },
+    {
+      "path": "src/upaw/bundled/skills/upaw-adaptive-routing/references/01-capability-and-authority.md",
+      "sha256": "6d2c51763f718c19f1d0f8fd81209af7667fba08428a70d029c9a7c4e5d5fc85",
+      "bytes": 3542
+    },
+    {
+      "path": "src/upaw/bundled/skills/upaw-adaptive-routing/references/03-collaboration.md",
+      "sha256": "309583338c50d840cf9ef0e4b44262fd6f56420cef6a4039ebbca8dd7984b575",
+      "bytes": 3979
+    },
+    {
+      "path": "src/upaw/bundled/skills/upaw-constitution/SKILL.md",
+      "sha256": "e12ce9db3b7cfc84577c863f0e2e87caefaba80da7c9898e45a79db0ef37ce01",
+      "bytes": 1911
+    },
+    {
+      "path": "src/upaw/bundled/skills/upaw-constitution/assets/CAPABILITIES.md",
+      "sha256": "77b0fb7919678994efd5cb8b2c3331a8348db7705c72dc76b70d192cc1fee046",
+      "bytes": 817
+    },
+    {
+      "path": "src/upaw/bundled/skills/upaw-constitution/references/01-capability-and-authority.md",
+      "sha256": "6d2c51763f718c19f1d0f8fd81209af7667fba08428a70d029c9a7c4e5d5fc85",
+      "bytes": 3542
+    },
+    {
+      "path": "src/upaw/bundled/skills/upaw-deep-research/SKILL.md",
+      "sha256": "ed037b0d2bc16de5f3624003503f279dcbdb0e63a072ba830e5263d9b9bd0191",
+      "bytes": 1684
+    },
+    {
+      "path": "src/upaw/bundled/skills/upaw-deep-research/assets/STRATEGY.md",
+      "sha256": "30dce00ba80c0414835e414fc785f7b2b68053e39b3a45685d63872166bbb02d",
+      "bytes": 789
+    },
+    {
+      "path": "src/upaw/bundled/skills/upaw-deep-research/assets/UNCERTAINTY.md",
+      "sha256": "7fea27f0ccacaefc2297dfcec0b134debc2ef56d5399f7d13dc53dc5f2fcad5f",
+      "bytes": 737
+    },
+    {
+      "path": "src/upaw/bundled/skills/upaw-deep-research/references/02-strategy-and-research.md",
+      "sha256": "d0f3b32ca4e9713f885114598776c479ff6bf9dac8c44d89ee84df1f3fe44843",
+      "bytes": 3803
+    },
+    {
+      "path": "src/upaw/bundled/skills/upaw-deep-research/references/04-evidence-and-evaluation.md",
+      "sha256": "def80851258ce2e8501e2112f64aeaf08afd3509bf5ad4a16988e2d259ad2f23",
+      "bytes": 4256
+    },
+    {
+      "path": "src/upaw/bundled/skills/upaw-engineering/SKILL.md",
+      "sha256": "f3b6bbee68d96b67873563d6a270f1a88d81cdf673b9a59124c6610dc8365724",
+      "bytes": 1589
+    },
+    {
+      "path": "src/upaw/bundled/skills/upaw-engineering/assets/DELEGATION.md",
+      "sha256": "4619521d62400fd76b80f8001c4ae93402cf4179ade97df85bb829c45c909240",
+      "bytes": 1188
+    },
+    {
+      "path": "src/upaw/bundled/skills/upaw-engineering/assets/RESUME.md",
+      "sha256": "f9107b21ba8f0ead5115f9d09a1f81c707addc101e2bd572127d5f318bcd0847",
+      "bytes": 1102
+    },
+    {
+      "path": "src/upaw/bundled/skills/upaw-engineering/references/03-collaboration.md",
+      "sha256": "309583338c50d840cf9ef0e4b44262fd6f56420cef6a4039ebbca8dd7984b575",
+      "bytes": 3979
+    },
+    {
+      "path": "src/upaw/bundled/skills/upaw-engineering/references/04-evidence-and-evaluation.md",
+      "sha256": "def80851258ce2e8501e2112f64aeaf08afd3509bf5ad4a16988e2d259ad2f23",
+      "bytes": 4256
+    },
+    {
+      "path": "src/upaw/bundled/skills/upaw-engineering/references/05-recovery-and-continuity.md",
+      "sha256": "0354dd32bc832f43e54effcbf36fd476c68510f1b1d9b16aea8640a9e2841ffc",
+      "bytes": 3734
+    },
+    {
+      "path": "src/upaw/bundled/skills/upaw-evidence/SKILL.md",
+      "sha256": "03e884e7ab78a38a5305b73848c6ea4318f48c0b6a01432e40592cc4aff26570",
+      "bytes": 1855
+    },
+    {
+      "path": "src/upaw/bundled/skills/upaw-evidence/references/04-evidence-and-evaluation.md",
+      "sha256": "def80851258ce2e8501e2112f64aeaf08afd3509bf5ad4a16988e2d259ad2f23",
+      "bytes": 4256
+    },
+    {
+      "path": "src/upaw/bundled/skills/upaw-media-production/SKILL.md",
+      "sha256": "d84821f3a2e18d977e46c3ae97bfd251a011138cdf1e01ba0f0d518d3552e3a7",
+      "bytes": 1531
+    },
+    {
+      "path": "src/upaw/bundled/skills/upaw-media-production/assets/RESUME.md",
+      "sha256": "f9107b21ba8f0ead5115f9d09a1f81c707addc101e2bd572127d5f318bcd0847",
+      "bytes": 1102
+    },
+    {
+      "path": "src/upaw/bundled/skills/upaw-media-production/references/04-evidence-and-evaluation.md",
+      "sha256": "def80851258ce2e8501e2112f64aeaf08afd3509bf5ad4a16988e2d259ad2f23",
+      "bytes": 4256
+    },
+    {
+      "path": "src/upaw/bundled/skills/upaw-media-production/references/05-recovery-and-continuity.md",
+      "sha256": "0354dd32bc832f43e54effcbf36fd476c68510f1b1d9b16aea8640a9e2841ffc",
+      "bytes": 3734
+    },
+    {
+      "path": "src/upaw/bundled/skills/upaw-pattern-answer/SKILL.md",
+      "sha256": "2037972fc5eb5f0226cdf88d2846c6dfc4984ba6c9c2323ad5d54a1c870eb992",
+      "bytes": 882
+    },
+    {
+      "path": "src/upaw/bundled/skills/upaw-pattern-answer/assets/STRATEGY.md",
+      "sha256": "30dce00ba80c0414835e414fc785f7b2b68053e39b3a45685d63872166bbb02d",
+      "bytes": 789
+    },
+    {
+      "path": "src/upaw/bundled/skills/upaw-pattern-answer/assets/UNCERTAINTY.md",
+      "sha256": "7fea27f0ccacaefc2297dfcec0b134debc2ef56d5399f7d13dc53dc5f2fcad5f",
+      "bytes": 737
+    },
+    {
+      "path": "src/upaw/bundled/skills/upaw-pattern-answer/references/02-strategy-and-research.md",
+      "sha256": "d0f3b32ca4e9713f885114598776c479ff6bf9dac8c44d89ee84df1f3fe44843",
+      "bytes": 3803
+    },
+    {
+      "path": "src/upaw/bundled/skills/upaw-pattern-audit/SKILL.md",
+      "sha256": "8c32e85d16471c77ef185d1be77ba2e287cba29202fecb639eb44ddaa301d71f",
+      "bytes": 887
+    },
+    {
+      "path": "src/upaw/bundled/skills/upaw-pattern-audit/assets/DELEGATION.md",
+      "sha256": "4619521d62400fd76b80f8001c4ae93402cf4179ade97df85bb829c45c909240",
+      "bytes": 1188
+    },
+    {
+      "path": "src/upaw/bundled/skills/upaw-pattern-audit/references/03-collaboration.md",
+      "sha256": "309583338c50d840cf9ef0e4b44262fd6f56420cef6a4039ebbca8dd7984b575",
+      "bytes": 3979
+    },
+    {
+      "path": "src/upaw/bundled/skills/upaw-pattern-audit/references/04-evidence-and-evaluation.md",
+      "sha256": "def80851258ce2e8501e2112f64aeaf08afd3509bf5ad4a16988e2d259ad2f23",
+      "bytes": 4256
+    },
+    {
+      "path": "src/upaw/bundled/skills/upaw-pattern-build/SKILL.md",
+      "sha256": "3d7508e94aacfc52a3afd0098d473713c7450504a7938373d3eed332b6b724fc",
+      "bytes": 976
+    },
+    {
+      "path": "src/upaw/bundled/skills/upaw-pattern-build/assets/DELEGATION.md",
+      "sha256": "4619521d62400fd76b80f8001c4ae93402cf4179ade97df85bb829c45c909240",
+      "bytes": 1188
+    },
+    {
+      "path": "src/upaw/bundled/skills/upaw-pattern-build/references/03-collaboration.md",
+      "sha256": "309583338c50d840cf9ef0e4b44262fd6f56420cef6a4039ebbca8dd7984b575",
+      "bytes": 3979
+    },
+    {
+      "path": "src/upaw/bundled/skills/upaw-pattern-build/references/04-evidence-and-evaluation.md",
+      "sha256": "def80851258ce2e8501e2112f64aeaf08afd3509bf5ad4a16988e2d259ad2f23",
+      "bytes": 4256
+    },
+    {
+      "path": "src/upaw/bundled/skills/upaw-pattern-creative/SKILL.md",
+      "sha256": "26af59f58f5286e14b839bb2f2f8ef056bcca4f78a07f58887df4899af14083c",
+      "bytes": 963
+    },
+    {
+      "path": "src/upaw/bundled/skills/upaw-pattern-creative/references/04-evidence-and-evaluation.md",
+      "sha256": "def80851258ce2e8501e2112f64aeaf08afd3509bf5ad4a16988e2d259ad2f23",
+      "bytes": 4256
+    },
+    {
+      "path": "src/upaw/bundled/skills/upaw-pattern-creative/references/09-worked-examples.md",
+      "sha256": "5882ff6dff9eece0de6dd3c558672764184d9c5be89c44f35594bd69c3983f40",
+      "bytes": 3891
+    },
+    {
+      "path": "src/upaw/bundled/skills/upaw-pattern-data/SKILL.md",
+      "sha256": "d063eb89411ce6e09910b6a92dc13fdabdb0c43a4ffa7c949c79bebaaef91ea0",
+      "bytes": 931
+    },
+    {
+      "path": "src/upaw/bundled/skills/upaw-pattern-data/references/04-evidence-and-evaluation.md",
+      "sha256": "def80851258ce2e8501e2112f64aeaf08afd3509bf5ad4a16988e2d259ad2f23",
+      "bytes": 4256
+    },
+    {
+      "path": "src/upaw/bundled/skills/upaw-pattern-debug/SKILL.md",
+      "sha256": "3f840103f3651b1db3d586c9a2963026707bc65ca87d9befffa678f9f1803f87",
+      "bytes": 906
+    },
+    {
+      "path": "src/upaw/bundled/skills/upaw-pattern-debug/assets/RESUME.md",
+      "sha256": "f9107b21ba8f0ead5115f9d09a1f81c707addc101e2bd572127d5f318bcd0847",
+      "bytes": 1102
+    },
+    {
+      "path": "src/upaw/bundled/skills/upaw-pattern-debug/assets/STRATEGY.md",
+      "sha256": "30dce00ba80c0414835e414fc785f7b2b68053e39b3a45685d63872166bbb02d",
+      "bytes": 789
+    },
+    {
+      "path": "src/upaw/bundled/skills/upaw-pattern-debug/assets/UNCERTAINTY.md",
+      "sha256": "7fea27f0ccacaefc2297dfcec0b134debc2ef56d5399f7d13dc53dc5f2fcad5f",
+      "bytes": 737
+    },
+    {
+      "path": "src/upaw/bundled/skills/upaw-pattern-debug/references/02-strategy-and-research.md",
+      "sha256": "d0f3b32ca4e9713f885114598776c479ff6bf9dac8c44d89ee84df1f3fe44843",
+      "bytes": 3803
+    },
+    {
+      "path": "src/upaw/bundled/skills/upaw-pattern-debug/references/05-recovery-and-continuity.md",
+      "sha256": "0354dd32bc832f43e54effcbf36fd476c68510f1b1d9b16aea8640a9e2841ffc",
+      "bytes": 3734
+    },
+    {
+      "path": "src/upaw/bundled/skills/upaw-pattern-experiment/SKILL.md",
+      "sha256": "b7be10779736737d12b3a2fb9644ecde5076621e150c655143368f387075840d",
+      "bytes": 910
+    },
+    {
+      "path": "src/upaw/bundled/skills/upaw-pattern-experiment/references/04-evidence-and-evaluation.md",
+      "sha256": "def80851258ce2e8501e2112f64aeaf08afd3509bf5ad4a16988e2d259ad2f23",
+      "bytes": 4256
+    },
+    {
+      "path": "src/upaw/bundled/skills/upaw-pattern-explore/SKILL.md",
+      "sha256": "2956bdf11b07f4e6feaf66636183e0f57fded6df008eab732e4f9f884cb9c6ac",
+      "bytes": 928
+    },
+    {
+      "path": "src/upaw/bundled/skills/upaw-pattern-explore/assets/STRATEGY.md",
+      "sha256": "30dce00ba80c0414835e414fc785f7b2b68053e39b3a45685d63872166bbb02d",
+      "bytes": 789
+    },
+    {
+      "path": "src/upaw/bundled/skills/upaw-pattern-explore/assets/UNCERTAINTY.md",
+      "sha256": "7fea27f0ccacaefc2297dfcec0b134debc2ef56d5399f7d13dc53dc5f2fcad5f",
+      "bytes": 737
+    },
+    {
+      "path": "src/upaw/bundled/skills/upaw-pattern-explore/references/02-strategy-and-research.md",
+      "sha256": "d0f3b32ca4e9713f885114598776c479ff6bf9dac8c44d89ee84df1f3fe44843",
+      "bytes": 3803
+    },
+    {
+      "path": "src/upaw/bundled/skills/upaw-pattern-incident/SKILL.md",
+      "sha256": "6982457c6aa293381a535a4e580baa99bd0a8b4910916a34aaefdd362fdbda1a",
+      "bytes": 910
+    },
+    {
+      "path": "src/upaw/bundled/skills/upaw-pattern-incident/assets/RESUME.md",
+      "sha256": "f9107b21ba8f0ead5115f9d09a1f81c707addc101e2bd572127d5f318bcd0847",
+      "bytes": 1102
+    },
+    {
+      "path": "src/upaw/bundled/skills/upaw-pattern-incident/references/05-recovery-and-continuity.md",
+      "sha256": "0354dd32bc832f43e54effcbf36fd476c68510f1b1d9b16aea8640a9e2841ffc",
+      "bytes": 3734
+    },
+    {
+      "path": "src/upaw/bundled/skills/upaw-pattern-migrate/SKILL.md",
+      "sha256": "7fba36b3d4d7cd9e72a2de5327dbc04cd189fd744c679899b097b379e8839676",
+      "bytes": 930
+    },
+    {
+      "path": "src/upaw/bundled/skills/upaw-pattern-migrate/assets/RESUME.md",
+      "sha256": "f9107b21ba8f0ead5115f9d09a1f81c707addc101e2bd572127d5f318bcd0847",
+      "bytes": 1102
+    },
+    {
+      "path": "src/upaw/bundled/skills/upaw-pattern-migrate/references/04-evidence-and-evaluation.md",
+      "sha256": "def80851258ce2e8501e2112f64aeaf08afd3509bf5ad4a16988e2d259ad2f23",
+      "bytes": 4256
+    },
+    {
+      "path": "src/upaw/bundled/skills/upaw-pattern-migrate/references/05-recovery-and-continuity.md",
+      "sha256": "0354dd32bc832f43e54effcbf36fd476c68510f1b1d9b16aea8640a9e2841ffc",
+      "bytes": 3734
+    },
+    {
+      "path": "src/upaw/bundled/skills/upaw-pattern-monitor/SKILL.md",
+      "sha256": "4e68e3995ec6ba6b94be24b90afb867b891c0b0d71ed77e4d8a9dd1e081dafe6",
+      "bytes": 970
+    },
+    {
+      "path": "src/upaw/bundled/skills/upaw-pattern-monitor/assets/CAPABILITIES.md",
+      "sha256": "77b0fb7919678994efd5cb8b2c3331a8348db7705c72dc76b70d192cc1fee046",
+      "bytes": 817
+    },
+    {
+      "path": "src/upaw/bundled/skills/upaw-pattern-monitor/assets/RESUME.md",
+      "sha256": "f9107b21ba8f0ead5115f9d09a1f81c707addc101e2bd572127d5f318bcd0847",
+      "bytes": 1102
+    },
+    {
+      "path": "src/upaw/bundled/skills/upaw-pattern-monitor/references/01-capability-and-authority.md",
+      "sha256": "6d2c51763f718c19f1d0f8fd81209af7667fba08428a70d029c9a7c4e5d5fc85",
+      "bytes": 3542
+    },
+    {
+      "path": "src/upaw/bundled/skills/upaw-pattern-monitor/references/05-recovery-and-continuity.md",
+      "sha256": "0354dd32bc832f43e54effcbf36fd476c68510f1b1d9b16aea8640a9e2841ffc",
+      "bytes": 3734
+    },
+    {
+      "path": "src/upaw/bundled/skills/upaw-pattern-patch/SKILL.md",
+      "sha256": "d889a3d1fd063e6a70ba2d539214e9943f7b502432f021246e6b095df7807fea",
+      "bytes": 809
+    },
+    {
+      "path": "src/upaw/bundled/skills/upaw-pattern-patch/references/04-evidence-and-evaluation.md",
+      "sha256": "def80851258ce2e8501e2112f64aeaf08afd3509bf5ad4a16988e2d259ad2f23",
+      "bytes": 4256
+    },
+    {
+      "path": "src/upaw/bundled/skills/upaw-pattern-recover/SKILL.md",
+      "sha256": "16fe4f84ebee9f0cca4e83e904c02180f4ab7b9a79b290476e733964cdb624e3",
+      "bytes": 870
+    },
+    {
+      "path": "src/upaw/bundled/skills/upaw-pattern-recover/assets/RESUME.md",
+      "sha256": "f9107b21ba8f0ead5115f9d09a1f81c707addc101e2bd572127d5f318bcd0847",
+      "bytes": 1102
+    },
+    {
+      "path": "src/upaw/bundled/skills/upaw-pattern-recover/references/05-recovery-and-continuity.md",
+      "sha256": "0354dd32bc832f43e54effcbf36fd476c68510f1b1d9b16aea8640a9e2841ffc",
+      "bytes": 3734
+    },
+    {
+      "path": "src/upaw/bundled/skills/upaw-pattern-research/SKILL.md",
+      "sha256": "0a3565a974c1cf0f067ec98a0e117f963c0a0c66be0de1e0e5b3892146f5a2aa",
+      "bytes": 956
+    },
+    {
+      "path": "src/upaw/bundled/skills/upaw-pattern-research/assets/STRATEGY.md",
+      "sha256": "30dce00ba80c0414835e414fc785f7b2b68053e39b3a45685d63872166bbb02d",
+      "bytes": 789
+    },
+    {
+      "path": "src/upaw/bundled/skills/upaw-pattern-research/assets/UNCERTAINTY.md",
+      "sha256": "7fea27f0ccacaefc2297dfcec0b134debc2ef56d5399f7d13dc53dc5f2fcad5f",
+      "bytes": 737
+    },
+    {
+      "path": "src/upaw/bundled/skills/upaw-pattern-research/references/02-strategy-and-research.md",
+      "sha256": "d0f3b32ca4e9713f885114598776c479ff6bf9dac8c44d89ee84df1f3fe44843",
+      "bytes": 3803
+    },
+    {
+      "path": "src/upaw/bundled/skills/upaw-pattern-research/references/04-evidence-and-evaluation.md",
+      "sha256": "def80851258ce2e8501e2112f64aeaf08afd3509bf5ad4a16988e2d259ad2f23",
+      "bytes": 4256
+    },
+    {
+      "path": "src/upaw/bundled/skills/upaw-planning/SKILL.md",
+      "sha256": "cf6a9c44c645c7df240134354018829011ef9f9157c94e25cdac83fc33584865",
+      "bytes": 1733
+    },
+    {
+      "path": "src/upaw/bundled/skills/upaw-planning/assets/DELEGATION.md",
+      "sha256": "4619521d62400fd76b80f8001c4ae93402cf4179ade97df85bb829c45c909240",
+      "bytes": 1188
+    },
+    {
+      "path": "src/upaw/bundled/skills/upaw-planning/assets/STRATEGY.md",
+      "sha256": "30dce00ba80c0414835e414fc785f7b2b68053e39b3a45685d63872166bbb02d",
+      "bytes": 789
+    },
+    {
+      "path": "src/upaw/bundled/skills/upaw-planning/assets/UNCERTAINTY.md",
+      "sha256": "7fea27f0ccacaefc2297dfcec0b134debc2ef56d5399f7d13dc53dc5f2fcad5f",
+      "bytes": 737
+    },
+    {
+      "path": "src/upaw/bundled/skills/upaw-planning/references/02-strategy-and-research.md",
+      "sha256": "d0f3b32ca4e9713f885114598776c479ff6bf9dac8c44d89ee84df1f3fe44843",
+      "bytes": 3803
+    },
+    {
+      "path": "src/upaw/bundled/skills/upaw-planning/references/03-collaboration.md",
+      "sha256": "309583338c50d840cf9ef0e4b44262fd6f56420cef6a4039ebbca8dd7984b575",
+      "bytes": 3979
+    },
+    {
+      "path": "src/upaw/bundled/skills/upaw-project-context/SKILL.md",
+      "sha256": "613f6d4d53041d810f79874bb42f575cd25fbf1a34a4479da7856ec808e42e31",
+      "bytes": 1443
+    },
+    {
+      "path": "src/upaw/bundled/skills/upaw-project-context/assets/RESUME.md",
+      "sha256": "f9107b21ba8f0ead5115f9d09a1f81c707addc101e2bd572127d5f318bcd0847",
+      "bytes": 1102
+    },
+    {
+      "path": "src/upaw/bundled/skills/upaw-project-context/references/05-recovery-and-continuity.md",
+      "sha256": "0354dd32bc832f43e54effcbf36fd476c68510f1b1d9b16aea8640a9e2841ffc",
+      "bytes": 3734
+    },
+    {
+      "path": "src/upaw/bundled/skills/upaw-project-context/references/07-context-and-memory.md",
+      "sha256": "55208ca92217ce7d80e2bcd8af96d75d3dfd11f478a25ec727bb8704fa705e49",
+      "bytes": 3633
+    },
+    {
+      "path": "src/upaw/bundled/skills/upaw-recovery/SKILL.md",
+      "sha256": "f1cd82da37dd1d269806e9e2702a7a4a94d6bbc25be7e7137e224524df058955",
+      "bytes": 1537
+    },
+    {
+      "path": "src/upaw/bundled/skills/upaw-recovery/assets/RESUME.md",
+      "sha256": "f9107b21ba8f0ead5115f9d09a1f81c707addc101e2bd572127d5f318bcd0847",
+      "bytes": 1102
+    },
+    {
+      "path": "src/upaw/bundled/skills/upaw-recovery/references/05-recovery-and-continuity.md",
+      "sha256": "0354dd32bc832f43e54effcbf36fd476c68510f1b1d9b16aea8640a9e2841ffc",
+      "bytes": 3734
+    },
+    {
+      "path": "src/upaw/bundled/skills/upaw-scientific-research/SKILL.md",
+      "sha256": "467aad10cc06bad6e2cf55d43a6ef8b0b0a1f287ba56df63e73239f12a899f1a",
+      "bytes": 1532
+    },
+    {
+      "path": "src/upaw/bundled/skills/upaw-scientific-research/assets/STRATEGY.md",
+      "sha256": "30dce00ba80c0414835e414fc785f7b2b68053e39b3a45685d63872166bbb02d",
+      "bytes": 789
+    },
+    {
+      "path": "src/upaw/bundled/skills/upaw-scientific-research/assets/UNCERTAINTY.md",
+      "sha256": "7fea27f0ccacaefc2297dfcec0b134debc2ef56d5399f7d13dc53dc5f2fcad5f",
+      "bytes": 737
+    },
+    {
+      "path": "src/upaw/bundled/skills/upaw-scientific-research/references/02-strategy-and-research.md",
+      "sha256": "d0f3b32ca4e9713f885114598776c479ff6bf9dac8c44d89ee84df1f3fe44843",
+      "bytes": 3803
+    },
+    {
+      "path": "src/upaw/bundled/skills/upaw-scientific-research/references/04-evidence-and-evaluation.md",
+      "sha256": "def80851258ce2e8501e2112f64aeaf08afd3509bf5ad4a16988e2d259ad2f23",
+      "bytes": 4256
+    },
+    {
+      "path": "src/upaw/bundled/skills/upaw-skill-evolution/SKILL.md",
+      "sha256": "382f90829a6b4d2328661ec4d6c820fe47cf62267fd46d7b4d030d98d50490a9",
+      "bytes": 1927
+    },
+    {
+      "path": "src/upaw/bundled/skills/upaw-skill-evolution/assets/EXPERIENCE.md",
+      "sha256": "606fd49b96113d73c7646b459c6e5cf177502196611c441092b294e671af7012",
+      "bytes": 1451
+    },
+    {
+      "path": "src/upaw/bundled/skills/upaw-skill-evolution/references/04-evidence-and-evaluation.md",
+      "sha256": "def80851258ce2e8501e2112f64aeaf08afd3509bf5ad4a16988e2d259ad2f23",
+      "bytes": 4256
+    },
+    {
+      "path": "src/upaw/bundled/skills/upaw-skill-evolution/references/06-governed-adaptation.md",
+      "sha256": "fe4e7464e4458086bb063651a9623e46bfd0efc76149095918fd0c1c513f5df4",
+      "bytes": 4592
+    },
+    {
+      "path": "src/upaw/bundled/skills/upaw-tool-bridge/SKILL.md",
+      "sha256": "39e7f47736c79bc3e0b308e75d6d1d180ee6799fcfb3af2c26c7668bb40059d3",
+      "bytes": 1646
+    },
+    {
+      "path": "src/upaw/bundled/skills/upaw-tool-bridge/assets/CAPABILITIES.md",
+      "sha256": "77b0fb7919678994efd5cb8b2c3331a8348db7705c72dc76b70d192cc1fee046",
+      "bytes": 817
+    },
+    {
+      "path": "src/upaw/bundled/skills/upaw-tool-bridge/assets/DELEGATION.md",
+      "sha256": "4619521d62400fd76b80f8001c4ae93402cf4179ade97df85bb829c45c909240",
+      "bytes": 1188
+    },
+    {
+      "path": "src/upaw/bundled/skills/upaw-tool-bridge/references/01-capability-and-authority.md",
+      "sha256": "6d2c51763f718c19f1d0f8fd81209af7667fba08428a70d029c9a7c4e5d5fc85",
+      "bytes": 3542
+    },
+    {
+      "path": "src/upaw/bundled/skills/upaw-tool-bridge/references/03-collaboration.md",
+      "sha256": "309583338c50d840cf9ef0e4b44262fd6f56420cef6a4039ebbca8dd7984b575",
+      "bytes": 3979
+    },
+    {
+      "path": "src/upaw/cli.py",
+      "sha256": "be24215bcb1a6e0c14b915afa2f569cbae44d45f5aba7b9e25bc155a53d2de17",
+      "bytes": 17192
+    },
+    {
+      "path": "src/upaw/core.py",
+      "sha256": "ebede11368f8352ae00b671b3f586f3525a19e9ddc9eb29b7d3f47b48736349d",
+      "bytes": 38311
+    },
+    {
+      "path": "src/upaw/distribution.py",
+      "sha256": "3347d4a72535bfa0cdf6bef22a5cb445939707f0a87871d646d568eb606c889b",
+      "bytes": 18805
+    },
+    {
+      "path": "src/upaw/durable.py",
+      "sha256": "881953d18f99f02b59885f6c25fe7912250669bd7a6efe1f279eb371d4ee5296",
+      "bytes": 21612
+    },
+    {
+      "path": "src/upaw/evaluation.py",
+      "sha256": "d27d82218cfdbe1a9d11b165a9fbe66cedfce5448799129c8ad2c2a0788c3030",
+      "bytes": 9289
+    },
+    {
+      "path": "src/upaw/intent.py",
+      "sha256": "3ab24b328d2ed5961a30d3eb2e85982bab58a8566d7b817cb80e1e145af00a3f",
+      "bytes": 5505
+    },
+    {
+      "path": "src/upaw/orchestration.py",
+      "sha256": "ec7ba499ca5985c7f53a29aefd1e69e628f3b6c3b271e27904be67301e369ea1",
+      "bytes": 8120
+    },
+    {
+      "path": "src/upaw/portable.py",
+      "sha256": "6fbae1f80884bee2ca9e738bae4e17d0b702f40fa4fb94912ceddf646a59d3b5",
+      "bytes": 9349
+    },
+    {
+      "path": "src/upaw/routing.py",
+      "sha256": "d614fe090c1263170df6d0ed3c1bbaa1e46c4d158e1e001748efcc0451328f3b",
+      "bytes": 7277
+    },
+    {
+      "path": "src/upaw/skills.py",
+      "sha256": "05f894c9aa5c7908c1af5e4649213c5c1976ce15f2434e6f37fa3f75531339f3",
+      "bytes": 2235
+    },
+    {
+      "path": "src/upaw/v4.py",
+      "sha256": "cfc7c0a6a203fc4ea7c77334f1029328b56fdbc97fd82b12dd9c2ca574960df9",
+      "bytes": 12657
+    },
+    {
+      "path": "src/upaw/validators.py",
+      "sha256": "79639781bb4ff5a501d3560b343ebf0e49e7e2756324b8d3f3793a2c8fb92035",
+      "bytes": 3240
+    },
+    {
+      "path": "tests/test_cli.py",
+      "sha256": "faca1e687f6ee6763b0f52fd40e148659b32369e68a14fe9d39a988d2fdff247",
+      "bytes": 2991
+    },
+    {
+      "path": "tests/test_engine.py",
+      "sha256": "7c57bf768c6306159346454d741c9640c352efd6c31e8d807f8fb1fd68074625",
+      "bytes": 14027
+    },
+    {
+      "path": "tests/test_merge_regressions.py",
+      "sha256": "b925f58d06c807b043fcf494e65419eb68e6ad611f38a0e05db2131a6d1c2e1b",
+      "bytes": 2348
+    },
+    {
+      "path": "tests/test_v4.py",
+      "sha256": "af0934821a42b7830b7063058d9aaf8966fe9e756a8f6bbadc04376e8e40f4f8",
+      "bytes": 13958
+    },
+    {
+      "path": "tests/test_v41.py",
+      "sha256": "d585fca3952806f6afca3b5a2d34ccb8f30e20e5541a52834f1871ecd9b7991f",
+      "bytes": 12659
+    },
+    {
+      "path": "tests/test_v42_adaptation.py",
+      "sha256": "8201c1bdb0e5731ea0cd4a7d6f6d8eca10cc12da1754f49fe51c2a32f7e49b0f",
+      "bytes": 23273
+    },
+    {
+      "path": "tests/test_v42_backup.py",
+      "sha256": "755b8ee69ed9a56abd99ce192105dfd1e7de72d403e17ade8a1e9de3a9627e60",
+      "bytes": 9454
+    },
+    {
+      "path": "tests/test_v42_distribution.py",
+      "sha256": "5088108ab45325fb179499e414003030eebcdd73fe143c2b0b34035033921de8",
+      "bytes": 20384
+    },
+    {
+      "path": "tests/test_v42_planning_evaluation.py",
+      "sha256": "1761cb4fcbcf4077f9071ce755b0067d7c891535d9066ca5b795da9ef79ce3f0",
+      "bytes": 9637
+    },
+    {
+      "path": "tests/test_v42_runtime_regressions.py",
+      "sha256": "0eeb2c45f9077e1d6546a152712713948f94dbd3b46756333f939f56a9132bc7",
+      "bytes": 17177
+    },
+    {
+      "path": "tests/test_v42_validators.py",
+      "sha256": "2e70aa50383b4256fcd2c4c4a2e234de347c9ba460f467980ee1bd999bb735a0",
+      "bytes": 900
+    }
+  ]
+}

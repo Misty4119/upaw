@@ -1,0 +1,8 @@
+{
+  "decision_id":"DEC-001",
+  "work_id":"WORK-001",
+  "criterion_id":"C-001",
+  "actor":"actual-authorized-acceptor",
+  "verdict":"accept",
+  "reason":"Example only; acceptor identity must be verified by host; not needed for objective-only criterion"
+}

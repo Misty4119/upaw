@@ -1,0 +1,7 @@
+{
+  "work_id":"SCI-001", "goal_id":"GOAL-001", "title":"Evaluate a recorded experiment", "risk":"high", "depends_on":[],
+  "criteria":[
+    {"id":"LOG","description":"Recorded experiment log contains the declared observation key, not a scientific truth guarantee","mode":"objective","validation":{"kind":"json_pointer_equals","pointer":"/observations/recorded","expected":true}},
+    {"id":"METHOD","description":"Independent domain reviewer accepts protocol and methodological limitations","mode":"human"}
+  ]
+}

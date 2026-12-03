@@ -1,0 +1,7 @@
+{
+  "goal_id":"GOAL-001",
+  "title":"Produce a bounded verified deliverable",
+  "objective":"Create and verify a requested artifact within an explicitly authorized workspace.",
+  "success_criteria":["A scoped deliverable exists", "Acceptance evidence and any required review are recorded"],
+  "notes":"Example contract only. Replace with user-authorized objective."
+}

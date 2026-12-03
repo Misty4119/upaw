@@ -1,0 +1,6 @@
+{
+  "pattern": "build", "domain": "engineering", "risk": "standard",
+  "steps": 8, "dependencies": 2, "external_systems": 1,
+  "uncertainty": 1, "verification_demand": 1,
+  "router_mode": "auto"
+}

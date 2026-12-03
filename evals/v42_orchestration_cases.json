@@ -1,0 +1,359 @@
+{
+  "status": "deterministic fixtures, not model evaluations",
+  "as_of": "2026-12-03T00:00:00Z",
+  "cases": [
+    {
+      "id": "direct",
+      "input": {
+        "signals": {
+          "risk": "low",
+          "steps": 1
+        }
+      },
+      "expect": {
+        "topology": "direct",
+        "max_active_workers": 0
+      }
+    },
+    {
+      "id": "small-critical",
+      "input": {
+        "signals": {
+          "risk": "critical",
+          "steps": 1
+        }
+      },
+      "expect": {
+        "topology": "direct",
+        "max_active_workers": 0
+      }
+    },
+    {
+      "id": "read-parallel",
+      "input": {
+        "signals": {
+          "pattern": "research",
+          "risk": "standard",
+          "steps": 5,
+          "uncertainty": 2
+        },
+        "delegation": {
+          "availability": "observed",
+          "evidence_ref": "fixture:host-observation-not-a-real-capability",
+          "observed_at": "2026-12-01T00:00:00Z",
+          "expires_at": "2026-12-04T00:00:00Z"
+        },
+        "structure": {
+          "independent_subtasks": 3,
+          "needs_review": true
+        },
+        "budget": {
+          "max_workers": 3,
+          "max_rounds": 1
+        },
+        "benefit_reason": "Three independent source questions can be checked separately.",
+        "stop_conditions": [
+          "Return supported findings or explicit blockers after one round."
+        ]
+      },
+      "expect": {
+        "topology": "parallel-scouts",
+        "max_active_workers": 3
+      }
+    },
+    {
+      "id": "shared-state",
+      "input": {
+        "signals": {
+          "pattern": "research",
+          "risk": "standard",
+          "steps": 5,
+          "uncertainty": 2
+        },
+        "delegation": {
+          "availability": "observed",
+          "evidence_ref": "fixture:host-observation-not-a-real-capability",
+          "observed_at": "2026-12-01T00:00:00Z",
+          "expires_at": "2026-12-04T00:00:00Z"
+        },
+        "structure": {
+          "independent_subtasks": 3,
+          "needs_review": true,
+          "shared_write_sets": true
+        },
+        "budget": {
+          "max_workers": 3,
+          "max_rounds": 1
+        },
+        "benefit_reason": "Three independent source questions can be checked separately.",
+        "stop_conditions": [
+          "Return supported findings or explicit blockers after one round."
+        ]
+      },
+      "expect": {
+        "topology": "independent-review",
+        "max_active_workers": 1
+      }
+    },
+    {
+      "id": "sequence",
+      "input": {
+        "signals": {
+          "pattern": "research",
+          "risk": "standard",
+          "steps": 5,
+          "uncertainty": 2
+        },
+        "delegation": {
+          "availability": "observed",
+          "evidence_ref": "fixture:host-observation-not-a-real-capability",
+          "observed_at": "2026-12-01T00:00:00Z",
+          "expires_at": "2026-12-04T00:00:00Z"
+        },
+        "structure": {
+          "independent_subtasks": 3,
+          "needs_review": true,
+          "sequential": true
+        },
+        "budget": {
+          "max_workers": 3,
+          "max_rounds": 1
+        },
+        "benefit_reason": "Three independent source questions can be checked separately.",
+        "stop_conditions": [
+          "Return supported findings or explicit blockers after one round."
+        ]
+      },
+      "expect": {
+        "topology": "pipeline",
+        "max_active_workers": 1
+      }
+    },
+    {
+      "id": "contested",
+      "input": {
+        "signals": {
+          "pattern": "research",
+          "risk": "standard",
+          "steps": 5,
+          "uncertainty": 2
+        },
+        "delegation": {
+          "availability": "observed",
+          "evidence_ref": "fixture:host-observation-not-a-real-capability",
+          "observed_at": "2026-12-01T00:00:00Z",
+          "expires_at": "2026-12-04T00:00:00Z"
+        },
+        "structure": {
+          "independent_subtasks": 3,
+          "needs_review": true,
+          "contested_decision": true
+        },
+        "budget": {
+          "max_workers": 3,
+          "max_rounds": 1
+        },
+        "benefit_reason": "Three independent source questions can be checked separately.",
+        "stop_conditions": [
+          "Return supported findings or explicit blockers after one round."
+        ]
+      },
+      "expect": {
+        "topology": "deliberation",
+        "max_active_workers": 2
+      }
+    },
+    {
+      "id": "unknown-host",
+      "input": {
+        "signals": {
+          "pattern": "research",
+          "risk": "standard",
+          "steps": 5,
+          "uncertainty": 2
+        },
+        "delegation": {
+          "availability": "unknown"
+        },
+        "structure": {
+          "independent_subtasks": 3,
+          "needs_review": true
+        },
+        "budget": {
+          "max_workers": 3,
+          "max_rounds": 1
+        },
+        "benefit_reason": "Three independent source questions can be checked separately.",
+        "stop_conditions": [
+          "Return supported findings or explicit blockers after one round."
+        ]
+      },
+      "expect": {
+        "topology": "direct",
+        "max_active_workers": 0
+      }
+    },
+    {
+      "id": "expired-host",
+      "input": {
+        "signals": {
+          "pattern": "research",
+          "risk": "standard",
+          "steps": 5,
+          "uncertainty": 2
+        },
+        "delegation": {
+          "availability": "observed",
+          "evidence_ref": "fixture:host-observation-not-a-real-capability",
+          "observed_at": "2026-12-01T00:00:00Z",
+          "expires_at": "2026-12-02T00:00:00Z"
+        },
+        "structure": {
+          "independent_subtasks": 3,
+          "needs_review": true
+        },
+        "budget": {
+          "max_workers": 3,
+          "max_rounds": 1
+        },
+        "benefit_reason": "Three independent source questions can be checked separately.",
+        "stop_conditions": [
+          "Return supported findings or explicit blockers after one round."
+        ]
+      },
+      "expect": {
+        "topology": "direct",
+        "max_active_workers": 0
+      }
+    },
+    {
+      "id": "no-budget",
+      "input": {
+        "signals": {
+          "pattern": "research",
+          "risk": "standard",
+          "steps": 5,
+          "uncertainty": 2
+        },
+        "delegation": {
+          "availability": "observed",
+          "evidence_ref": "fixture:host-observation-not-a-real-capability",
+          "observed_at": "2026-12-01T00:00:00Z",
+          "expires_at": "2026-12-04T00:00:00Z"
+        },
+        "structure": {
+          "independent_subtasks": 3,
+          "needs_review": true
+        },
+        "budget": {
+          "max_workers": 0
+        },
+        "benefit_reason": "Three independent source questions can be checked separately.",
+        "stop_conditions": [
+          "Return supported findings or explicit blockers after one round."
+        ]
+      },
+      "expect": {
+        "topology": "direct",
+        "max_active_workers": 0
+      }
+    },
+    {
+      "id": "no-benefit",
+      "input": {
+        "signals": {
+          "pattern": "research",
+          "risk": "standard",
+          "steps": 5,
+          "uncertainty": 2
+        },
+        "delegation": {
+          "availability": "observed",
+          "evidence_ref": "fixture:host-observation-not-a-real-capability",
+          "observed_at": "2026-12-01T00:00:00Z",
+          "expires_at": "2026-12-04T00:00:00Z"
+        },
+        "structure": {
+          "independent_subtasks": 3,
+          "needs_review": true
+        },
+        "budget": {
+          "max_workers": 3,
+          "max_rounds": 1
+        },
+        "benefit_reason": "",
+        "stop_conditions": [
+          "Return supported findings or explicit blockers after one round."
+        ]
+      },
+      "expect": {
+        "topology": "direct",
+        "max_active_workers": 0
+      }
+    },
+    {
+      "id": "no-stop",
+      "input": {
+        "signals": {
+          "pattern": "research",
+          "risk": "standard",
+          "steps": 5,
+          "uncertainty": 2
+        },
+        "delegation": {
+          "availability": "observed",
+          "evidence_ref": "fixture:host-observation-not-a-real-capability",
+          "observed_at": "2026-12-01T00:00:00Z",
+          "expires_at": "2026-12-04T00:00:00Z"
+        },
+        "structure": {
+          "independent_subtasks": 3,
+          "needs_review": true
+        },
+        "budget": {
+          "max_workers": 3,
+          "max_rounds": 1
+        },
+        "benefit_reason": "Three independent source questions can be checked separately.",
+        "stop_conditions": []
+      },
+      "expect": {
+        "topology": "direct",
+        "max_active_workers": 0
+      }
+    },
+    {
+      "id": "unknown-risk",
+      "input": {
+        "signals": {
+          "pattern": "research",
+          "risk": "unknown",
+          "steps": 5,
+          "uncertainty": 2
+        },
+        "delegation": {
+          "availability": "observed",
+          "evidence_ref": "fixture:host-observation-not-a-real-capability",
+          "observed_at": "2026-12-01T00:00:00Z",
+          "expires_at": "2026-12-04T00:00:00Z"
+        },
+        "structure": {
+          "independent_subtasks": 3,
+          "needs_review": true
+        },
+        "budget": {
+          "max_workers": 3,
+          "max_rounds": 1
+        },
+        "benefit_reason": "Three independent source questions can be checked separately.",
+        "stop_conditions": [
+          "Return supported findings or explicit blockers after one round."
+        ]
+      },
+      "expect": {
+        "topology": "independent-review",
+        "max_active_workers": 1
+      }
+    }
+  ]
+}

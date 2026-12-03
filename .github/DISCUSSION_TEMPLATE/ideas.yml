@@ -1,0 +1,14 @@
+title: ""
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or opportunity
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Idea
+    validations:
+      required: true

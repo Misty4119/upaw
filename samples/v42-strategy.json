@@ -1,0 +1,55 @@
+{
+  "decision_id": "STRAT-demo",
+  "context": {
+    "project": "sample-project",
+    "model": "sample-policy",
+    "domain": "engineering",
+    "host": "sample-host",
+    "model_version": "declared-version",
+    "harness_version": "4.2.0"
+  },
+  "question": "Which next check can resolve the remaining correctness uncertainty?",
+  "alternatives": [
+    {
+      "option_id": "checksum",
+      "summary": "Calculate file hashes.",
+      "tradeoffs": [
+        "Establishes byte identity only."
+      ],
+      "evidence_refs": [
+        "sample://checksum-spec"
+      ]
+    },
+    {
+      "option_id": "behavior",
+      "summary": "Run a scoped behavioral test.",
+      "tradeoffs": [
+        "Requires an executable fixture and expected result."
+      ],
+      "evidence_refs": [
+        "sample://test-plan"
+      ]
+    }
+  ],
+  "chosen_option": "behavior",
+  "rationale": "Behavioral evidence addresses the unresolved question; this record does not execute it.",
+  "stage": "recommend",
+  "evidence_refs": [
+    "sample://task-criterion"
+  ],
+  "uncertainties": [
+    "The illustrative test has not been executed."
+  ],
+  "next_action": {
+    "description": "Prepare and run an authorized behavioral check.",
+    "done_when": [
+      "Expected and observed outcomes are recorded."
+    ],
+    "stop_conditions": [
+      "No authorized execution environment is available."
+    ],
+    "max_attempts": 2,
+    "max_seconds": 120
+  },
+  "revisit_trigger": "Observed behavior contradicts the expected result."
+}

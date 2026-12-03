@@ -1,0 +1,33 @@
+# Local workflow state and private execution evidence
+.upaw-local/
+.upaw/
+.upaw-install.json
+reports/
+RELEASE-REPORT.zh-TW.md
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.hypothesis/
+build/
+dist/
+
+# Agent-host configuration and local installations
+.agents/
+.claude/
+.codex/
+node_modules/
+
+# Local credentials and private environment values
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12

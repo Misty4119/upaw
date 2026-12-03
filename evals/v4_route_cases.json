@@ -1,0 +1,613 @@
+{
+  "description": "Golden fixtures manually reviewed after deterministic rule implementation; not independent live task labels.",
+  "cases": [
+    {
+      "id": "tiny-answer",
+      "signals": {
+        "steps": 1,
+        "risk": "low",
+        "pattern": "answer"
+      },
+      "expect": {
+        "effective_tier": "direct",
+        "risk_guard": "standard-evidence",
+        "execution": "recommendation-only"
+      }
+    },
+    {
+      "id": "typo-patch",
+      "signals": {
+        "steps": 1,
+        "risk": "low",
+        "pattern": "patch"
+      },
+      "expect": {
+        "effective_tier": "direct",
+        "risk_guard": "standard-evidence",
+        "execution": "recommendation-only"
+      }
+    },
+    {
+      "id": "simple-debug",
+      "signals": {
+        "steps": 3,
+        "risk": "standard",
+        "pattern": "debug",
+        "verification_demand": 1
+      },
+      "expect": {
+        "effective_tier": "direct",
+        "risk_guard": "standard-evidence",
+        "execution": "recommendation-only"
+      }
+    },
+    {
+      "id": "medium-site",
+      "signals": {
+        "steps": 8,
+        "dependencies": 2,
+        "external_systems": 1,
+        "uncertainty": 1,
+        "verification_demand": 1,
+        "risk": "standard",
+        "pattern": "build"
+      },
+      "expect": {
+        "effective_tier": "standard",
+        "risk_guard": "standard-evidence",
+        "execution": "recommendation-only"
+      }
+    },
+    {
+      "id": "complex-research",
+      "signals": {
+        "steps": 6,
+        "dependencies": 1,
+        "uncertainty": 3,
+        "verification_demand": 2,
+        "spans_sessions": true,
+        "risk": "low",
+        "pattern": "research"
+      },
+      "expect": {
+        "effective_tier": "deep",
+        "risk_guard": "standard-evidence",
+        "execution": "recommendation-only"
+      }
+    },
+    {
+      "id": "large-program",
+      "signals": {
+        "steps": 30,
+        "dependencies": 5,
+        "spans_sessions": true,
+        "external_systems": 3,
+        "uncertainty": 3,
+        "independent_subtasks": 5,
+        "verification_demand": 2,
+        "risk": "standard",
+        "pattern": "build"
+      },
+      "expect": {
+        "effective_tier": "program",
+        "risk_guard": "standard-evidence",
+        "execution": "recommendation-only"
+      }
+    },
+    {
+      "id": "tiny-critical",
+      "signals": {
+        "steps": 1,
+        "risk": "critical",
+        "external_side_effect": true,
+        "scope_authorized": true,
+        "router_mode": "pinned",
+        "requested_tier": "direct",
+        "pattern": "migrate"
+      },
+      "expect": {
+        "effective_tier": "lite",
+        "risk_guard": "host-approval-required",
+        "execution": "blocked-needs-host-enforced-permission"
+      }
+    },
+    {
+      "id": "unknown-read-only",
+      "signals": {
+        "steps": 1,
+        "risk": "unknown"
+      },
+      "expect": {
+        "effective_tier": "direct",
+        "risk_guard": "read-only-until-classified",
+        "execution": "recommendation-only"
+      }
+    },
+    {
+      "id": "unknown-side-effect",
+      "signals": {
+        "steps": 1,
+        "risk": "unknown",
+        "external_side_effect": true
+      },
+      "expect": {
+        "effective_tier": "lite",
+        "risk_guard": "host-approval-required",
+        "execution": "blocked-needs-host-enforced-permission"
+      }
+    },
+    {
+      "id": "pinned-high",
+      "signals": {
+        "steps": 1,
+        "risk": "high",
+        "router_mode": "pinned",
+        "requested_tier": "direct"
+      },
+      "expect": {
+        "effective_tier": "lite",
+        "risk_guard": "strong-evidence",
+        "execution": "recommendation-only"
+      }
+    },
+    {
+      "id": "manual-deep",
+      "signals": {
+        "steps": 1,
+        "risk": "low",
+        "router_mode": "manual",
+        "requested_tier": "deep"
+      },
+      "expect": {
+        "effective_tier": "deep",
+        "risk_guard": "standard-evidence",
+        "execution": "recommendation-only"
+      }
+    },
+    {
+      "id": "large-read-only",
+      "signals": {
+        "steps": 30,
+        "dependencies": 2,
+        "spans_sessions": true,
+        "external_systems": 3,
+        "uncertainty": 3,
+        "risk": "low"
+      },
+      "expect": {
+        "effective_tier": "deep",
+        "risk_guard": "standard-evidence",
+        "execution": "recommendation-only"
+      }
+    },
+    {
+      "id": "pattern-answer",
+      "signals": {
+        "steps": 2,
+        "risk": "low",
+        "pattern": "answer"
+      },
+      "expect": {
+        "pattern": "answer",
+        "effective_tier": "direct",
+        "execution": "recommendation-only"
+      }
+    },
+    {
+      "id": "pattern-patch",
+      "signals": {
+        "steps": 2,
+        "risk": "low",
+        "pattern": "patch"
+      },
+      "expect": {
+        "pattern": "patch",
+        "effective_tier": "direct",
+        "execution": "recommendation-only"
+      }
+    },
+    {
+      "id": "pattern-build",
+      "signals": {
+        "steps": 2,
+        "risk": "low",
+        "pattern": "build"
+      },
+      "expect": {
+        "pattern": "build",
+        "effective_tier": "direct",
+        "execution": "recommendation-only"
+      }
+    },
+    {
+      "id": "pattern-debug",
+      "signals": {
+        "steps": 2,
+        "risk": "low",
+        "pattern": "debug"
+      },
+      "expect": {
+        "pattern": "debug",
+        "effective_tier": "direct",
+        "execution": "recommendation-only"
+      }
+    },
+    {
+      "id": "pattern-explore",
+      "signals": {
+        "steps": 2,
+        "risk": "low",
+        "pattern": "explore"
+      },
+      "expect": {
+        "pattern": "explore",
+        "effective_tier": "direct",
+        "execution": "recommendation-only"
+      }
+    },
+    {
+      "id": "pattern-research",
+      "signals": {
+        "steps": 2,
+        "risk": "low",
+        "pattern": "research"
+      },
+      "expect": {
+        "pattern": "research",
+        "effective_tier": "direct",
+        "execution": "recommendation-only"
+      }
+    },
+    {
+      "id": "pattern-experiment",
+      "signals": {
+        "steps": 2,
+        "risk": "low",
+        "pattern": "experiment"
+      },
+      "expect": {
+        "pattern": "experiment",
+        "effective_tier": "direct",
+        "execution": "recommendation-only"
+      }
+    },
+    {
+      "id": "pattern-audit",
+      "signals": {
+        "steps": 2,
+        "risk": "low",
+        "pattern": "audit"
+      },
+      "expect": {
+        "pattern": "audit",
+        "effective_tier": "direct",
+        "execution": "recommendation-only"
+      }
+    },
+    {
+      "id": "pattern-migrate",
+      "signals": {
+        "steps": 2,
+        "risk": "low",
+        "pattern": "migrate"
+      },
+      "expect": {
+        "pattern": "migrate",
+        "effective_tier": "direct",
+        "execution": "recommendation-only"
+      }
+    },
+    {
+      "id": "pattern-incident",
+      "signals": {
+        "steps": 2,
+        "risk": "low",
+        "pattern": "incident"
+      },
+      "expect": {
+        "pattern": "incident",
+        "effective_tier": "direct",
+        "execution": "recommendation-only"
+      }
+    },
+    {
+      "id": "pattern-monitor",
+      "signals": {
+        "steps": 2,
+        "risk": "low",
+        "pattern": "monitor"
+      },
+      "expect": {
+        "pattern": "monitor",
+        "effective_tier": "direct",
+        "execution": "recommendation-only"
+      }
+    },
+    {
+      "id": "pattern-recover",
+      "signals": {
+        "steps": 2,
+        "risk": "low",
+        "pattern": "recover"
+      },
+      "expect": {
+        "pattern": "recover",
+        "effective_tier": "direct",
+        "execution": "recommendation-only"
+      }
+    },
+    {
+      "id": "pattern-creative",
+      "signals": {
+        "steps": 2,
+        "risk": "low",
+        "pattern": "creative"
+      },
+      "expect": {
+        "pattern": "creative",
+        "effective_tier": "direct",
+        "execution": "recommendation-only"
+      }
+    },
+    {
+      "id": "pattern-data",
+      "signals": {
+        "steps": 2,
+        "risk": "low",
+        "pattern": "data"
+      },
+      "expect": {
+        "pattern": "data",
+        "effective_tier": "direct",
+        "execution": "recommendation-only"
+      }
+    },
+    {
+      "id": "tier-one",
+      "signals": {
+        "steps": 1,
+        "risk": "low"
+      },
+      "expect": {
+        "effective_tier": "direct",
+        "risk_guard": "standard-evidence",
+        "execution": "recommendation-only"
+      }
+    },
+    {
+      "id": "tier-three",
+      "signals": {
+        "steps": 3,
+        "uncertainty": 2,
+        "risk": "low"
+      },
+      "expect": {
+        "effective_tier": "lite",
+        "risk_guard": "standard-evidence",
+        "execution": "recommendation-only"
+      }
+    },
+    {
+      "id": "tier-seven",
+      "signals": {
+        "steps": 6,
+        "dependencies": 2,
+        "uncertainty": 1,
+        "verification_demand": 2,
+        "risk": "low"
+      },
+      "expect": {
+        "effective_tier": "standard",
+        "risk_guard": "standard-evidence",
+        "execution": "recommendation-only"
+      }
+    },
+    {
+      "id": "tier-ten",
+      "signals": {
+        "steps": 10,
+        "dependencies": 2,
+        "uncertainty": 3,
+        "external_systems": 2,
+        "risk": "low"
+      },
+      "expect": {
+        "effective_tier": "deep",
+        "risk_guard": "standard-evidence",
+        "execution": "recommendation-only"
+      }
+    },
+    {
+      "id": "tier-sixteen",
+      "signals": {
+        "steps": 30,
+        "dependencies": 5,
+        "external_systems": 3,
+        "uncertainty": 3,
+        "independent_subtasks": 5,
+        "verification_demand": 2,
+        "spans_sessions": true,
+        "risk": "low"
+      },
+      "expect": {
+        "effective_tier": "program",
+        "risk_guard": "standard-evidence",
+        "execution": "recommendation-only"
+      }
+    },
+    {
+      "id": "policy-low",
+      "signals": {
+        "steps": 1,
+        "risk": "low",
+        "external_side_effect": true,
+        "scope_authorized": true
+      },
+      "expect": {
+        "effective_tier": "lite",
+        "risk_guard": "scope-check",
+        "execution": "blocked-needs-host-enforced-permission"
+      }
+    },
+    {
+      "id": "policy-standard",
+      "signals": {
+        "steps": 1,
+        "risk": "standard",
+        "external_side_effect": true,
+        "scope_authorized": true
+      },
+      "expect": {
+        "effective_tier": "lite",
+        "risk_guard": "scope-check",
+        "execution": "blocked-needs-host-enforced-permission"
+      }
+    },
+    {
+      "id": "policy-high",
+      "signals": {
+        "steps": 1,
+        "risk": "high",
+        "external_side_effect": true,
+        "scope_authorized": true
+      },
+      "expect": {
+        "effective_tier": "lite",
+        "risk_guard": "host-approval-required",
+        "execution": "blocked-needs-host-enforced-permission"
+      }
+    },
+    {
+      "id": "policy-critical",
+      "signals": {
+        "steps": 1,
+        "risk": "critical",
+        "external_side_effect": true,
+        "scope_authorized": true
+      },
+      "expect": {
+        "effective_tier": "lite",
+        "risk_guard": "host-approval-required",
+        "execution": "blocked-needs-host-enforced-permission"
+      }
+    },
+    {
+      "id": "policy-unknown",
+      "signals": {
+        "steps": 1,
+        "risk": "unknown",
+        "external_side_effect": true,
+        "scope_authorized": true
+      },
+      "expect": {
+        "effective_tier": "lite",
+        "risk_guard": "host-approval-required",
+        "execution": "blocked-needs-host-enforced-permission"
+      }
+    },
+    {
+      "id": "domain-media",
+      "signals": {
+        "steps": 1,
+        "domain": "media",
+        "risk": "standard"
+      },
+      "expect": {
+        "domain": "media",
+        "effective_tier": "direct",
+        "execution": "recommendation-only"
+      }
+    },
+    {
+      "id": "domain-science",
+      "signals": {
+        "steps": 7,
+        "domain": "science",
+        "risk": "standard"
+      },
+      "expect": {
+        "domain": "science",
+        "effective_tier": "direct",
+        "execution": "recommendation-only"
+      }
+    },
+    {
+      "id": "domain-research",
+      "signals": {
+        "steps": 12,
+        "domain": "research",
+        "risk": "standard"
+      },
+      "expect": {
+        "domain": "research",
+        "effective_tier": "lite",
+        "execution": "recommendation-only"
+      }
+    },
+    {
+      "id": "domain-writing",
+      "signals": {
+        "steps": 2,
+        "domain": "writing",
+        "risk": "standard"
+      },
+      "expect": {
+        "domain": "writing",
+        "effective_tier": "direct",
+        "execution": "recommendation-only"
+      }
+    },
+    {
+      "id": "domain-operations",
+      "signals": {
+        "steps": 6,
+        "domain": "operations",
+        "risk": "standard"
+      },
+      "expect": {
+        "domain": "operations",
+        "effective_tier": "direct",
+        "execution": "recommendation-only"
+      }
+    },
+    {
+      "id": "domain-business",
+      "signals": {
+        "steps": 3,
+        "domain": "business",
+        "risk": "standard"
+      },
+      "expect": {
+        "domain": "business",
+        "effective_tier": "direct",
+        "execution": "recommendation-only"
+      }
+    },
+    {
+      "id": "domain-data",
+      "signals": {
+        "steps": 10,
+        "domain": "data",
+        "risk": "standard"
+      },
+      "expect": {
+        "domain": "data",
+        "effective_tier": "lite",
+        "execution": "recommendation-only"
+      }
+    },
+    {
+      "id": "domain-general",
+      "signals": {
+        "steps": 1,
+        "domain": "general",
+        "risk": "standard"
+      },
+      "expect": {
+        "domain": "general",
+        "effective_tier": "direct",
+        "execution": "recommendation-only"
+      }
+    }
+  ]
+}

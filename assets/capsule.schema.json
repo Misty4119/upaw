@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "UPAW Task Resume Capsule 1.0",
+  "type": "object",
+  "required": ["ok", "capsule_schema", "generated_at", "task_id", "task", "checkpoint", "jobs", "effects", "blockers", "authority", "audit"],
+  "properties": {
+    "ok": {"type": "boolean"},
+    "capsule_schema": {"const": "1.0"},
+    "generated_at": {"type": "string"},
+    "task_id": {"type": "string"},
+    "task": {"type": "object"},
+    "checkpoint": {"type": ["object", "null"]},
+    "jobs": {"type": "array", "items": {"type": "object"}},
+    "effects": {"type": "array", "items": {"type": "object"}},
+    "blockers": {"type": "array", "items": {"type": "string"}},
+    "authority": {"type": "string"},
+    "audit": {"type": "object"}
+  }
+}

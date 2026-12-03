@@ -1,0 +1,4 @@
+interface:
+  display_name: "Universal Persistent Agent Workflow"
+  short_description: "Adaptive work, evidence, recovery and governed improvement"
+  default_prompt: "Use $universal-persistent-agent-workflow to complete the authorized goal with proportionate planning, verified outcomes, real collaboration when useful, and safe continuity."

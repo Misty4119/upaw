@@ -1,0 +1,19 @@
+{
+  "review_id": "REV-demo",
+  "experience_id": "EXP-demo",
+  "experience_digest": "8bbbb79ca806f277b3b591b4b1dc1f0e65cc06c673cbf36427047ad2301ac59a",
+  "expected_revision": 0,
+  "verdict": "refine",
+  "reason": "This is an illustrative hypothesis; collect actual comparative evidence before recalling it as a retained lesson.",
+  "reviewer": "sample-reviewer-not-authenticated",
+  "evidence_refs": [
+    "sample://review-reason-no-experiment"
+  ],
+  "scope": {
+    "project": "sample-project",
+    "model": "sample-policy",
+    "domain": "engineering"
+  },
+  "evaluated_at": "2026-12-03T00:00:00Z",
+  "valid_until": "2027-01-03T00:00:00Z"
+}

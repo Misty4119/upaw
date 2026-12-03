@@ -1,0 +1,11 @@
+title: ""
+body:
+  - type: markdown
+    attributes:
+      value: "Check the [documentation](https://github.com/Misty4119/upaw/tree/main/docs) first. Never share credentials or private task data."
+  - type: textarea
+    id: question
+    attributes:
+      label: Question
+    validations:
+      required: true

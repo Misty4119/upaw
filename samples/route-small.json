@@ -1,0 +1,4 @@
+{
+  "pattern": "patch", "domain": "engineering", "risk": "low", "steps": 1,
+  "dependencies": 0, "verification_demand": 1, "router_mode": "auto"
+}

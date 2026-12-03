@@ -1,0 +1,6 @@
+{
+  "task_id": "TASK-001", "title": "Update one typo", "objective": "Correct a spelling mistake only",
+  "done_when": ["Target typo fixed", "No unrelated changes"],
+  "signals": {"pattern":"patch", "domain":"engineering", "risk":"low", "steps":1,
+              "verification_demand":1, "router_mode":"auto"}
+}

@@ -1,0 +1,105 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "title": "AdaptiveRouteSignalsV4",
+  "type": "object",
+  "required": [],
+  "properties": {
+    "pattern": {
+      "enum": [
+        "answer",
+        "patch",
+        "build",
+        "debug",
+        "explore",
+        "research",
+        "experiment",
+        "audit",
+        "migrate",
+        "incident",
+        "monitor",
+        "recover",
+        "creative",
+        "data"
+      ]
+    },
+    "domain": {
+      "enum": [
+        "general",
+        "engineering",
+        "research",
+        "science",
+        "media",
+        "writing",
+        "business",
+        "data",
+        "operations"
+      ]
+    },
+    "risk": {
+      "enum": [
+        "low",
+        "standard",
+        "high",
+        "critical",
+        "unknown"
+      ]
+    },
+    "router_mode": {
+      "enum": [
+        "auto",
+        "suggest_only",
+        "pinned",
+        "manual",
+        "dry_run"
+      ]
+    },
+    "requested_tier": {
+      "enum": [
+        "direct",
+        "lite",
+        "standard",
+        "deep",
+        "program"
+      ]
+    },
+    "steps": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "dependencies": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "external_systems": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "independent_subtasks": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "uncertainty": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 3
+    },
+    "verification_demand": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 2
+    },
+    "spans_sessions": {
+      "type": "boolean"
+    },
+    "external_side_effect": {
+      "type": "boolean"
+    },
+    "scope_authorized": {
+      "type": "boolean"
+    },
+    "persistent_write_authorized": {
+      "type": "boolean"
+    }
+  }
+}

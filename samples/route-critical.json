@@ -1,0 +1,5 @@
+{
+  "pattern": "migrate", "domain": "operations", "risk": "critical",
+  "steps": 1, "external_side_effect": true, "scope_authorized": true,
+  "router_mode": "pinned", "requested_tier": "direct"
+}

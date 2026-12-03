@@ -1,0 +1,10 @@
+{
+  "effect_id": "EFFECT-001",
+  "task_ref": "TASK-001",
+  "idempotency_key": "effect-001",
+  "principal_ref": "authenticated-host-principal",
+  "action": "example.operation",
+  "resource": "example-resource",
+  "arguments_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "risk": "standard"
+}
