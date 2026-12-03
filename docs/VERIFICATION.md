@@ -33,6 +33,11 @@ another.
 
 ## Distribution checks
 
+- With Node.js 24.19.0, the Skills CLI installed the explicit primary-skill
+  subdirectory from public `main` into isolated Codex and Claude Code projects.
+  Both `skills list --json` results were `tracked`; each installed copy had 19
+  files including `LICENSE` and `NOTICE`, with no runtime package or test tree.
+  This verifies installation and file layout, not agent-host activation.
 - The Complete ZIP builder succeeded twice from identical source and
   environment and produced byte-identical archives. The release's
   `SHA256SUMS` file is authoritative for the final published asset hashes.

@@ -118,13 +118,13 @@
     },
     {
       "path": "README.md",
-      "sha256": "1addd7189b664941843dc99873965193bed8eaa415d458ae1de7e08f1dbc440f",
-      "bytes": 5915
+      "sha256": "4285c05ff217751698126dccb1fe1e69d867b0e5b9c3168723934474e367bc9a",
+      "bytes": 5975
     },
     {
       "path": "README.zh-TW.md",
-      "sha256": "01c3b6768385efe45488770a5c261e6ae3efaa42b64f9490b7a9c8f7423ebf41",
-      "bytes": 5470
+      "sha256": "afecad4f6db6a6b2694eb8da6536159f26bcfadb71336759a34fdfe12a3d9ae1",
+      "bytes": 5530
     },
     {
       "path": "SECURITY.md",
@@ -468,8 +468,8 @@
     },
     {
       "path": "docs/INSTALLATION.md",
-      "sha256": "a2c97e8fb0691cb68ddaa5dc922dc2c106fb49a41030e3cf28f6bed6b9b69b9a",
-      "bytes": 3682
+      "sha256": "263e11cd44095b994b4cdca6ef15e6ad0e2d3ca77e01955eacbddf3fd2590a2b",
+      "bytes": 3944
     },
     {
       "path": "docs/README.md",
@@ -488,8 +488,8 @@
     },
     {
       "path": "docs/VERIFICATION.md",
-      "sha256": "bf2a4233f7f1dd175c7b24b28e5b5b60b40fdbba0556cec5b5a6d4f21f743dff",
-      "bytes": 3965
+      "sha256": "71b9591d25d8c2b5854d7e7bbfbbf5ba59b28f5b13a406aa8dd64d547cf9fca2",
+      "bytes": 4353
     },
     {
       "path": "docs/releases/v4.2.1.md",

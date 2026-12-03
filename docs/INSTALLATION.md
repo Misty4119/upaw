@@ -10,20 +10,24 @@ contained primary UPAW skill into supported agents. It requires Node.js 22.20
 or later as documented by the CLI on 2026-12-04.
 
 ```sh
-npx skills add Misty4119/upaw --skill universal-persistent-agent-workflow -a codex
+npx skills add https://github.com/Misty4119/upaw/tree/v4.2.1/skills/universal-persistent-agent-workflow -a codex
 ```
 
 For Claude Code:
 
 ```sh
-npx skills add Misty4119/upaw --skill universal-persistent-agent-workflow -a claude-code
+npx skills add https://github.com/Misty4119/upaw/tree/v4.2.1/skills/universal-persistent-agent-workflow -a claude-code
 ```
+
+The URL pins the release tag and selects only the self-contained skill
+directory. This avoids treating the repository's root `SKILL.md` as the
+installable source package.
 
 The 26 focused component skills can also be installed individually, for
 example:
 
 ```sh
-npx skills add Misty4119/upaw --skill upaw-engineering -a codex
+npx skills add https://github.com/Misty4119/upaw/tree/v4.2.1/skills/upaw-engineering -a codex
 ```
 
 The primary UPAW skill is the recommended entry when you want the complete

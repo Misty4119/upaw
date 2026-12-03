@@ -14,7 +14,7 @@ UPAW 是具有統一工作流程模型的獨立產品，不是互不相關技能
 
 使用社群 Skills CLI 將主要技能安裝到專案（需要 Node.js 22.20 以上）：
 
-    npx skills add Misty4119/upaw --skill universal-persistent-agent-workflow -a codex
+    npx skills add https://github.com/Misty4119/upaw/tree/v4.2.1/skills/universal-persistent-agent-workflow -a codex
 
 Claude Code 請改用 `-a claude-code`。此 CLI 會安裝可獨立使用的可攜式技能，不會安裝或執行選用的 Python Runtime。其他方式請見[安裝指南](docs/INSTALLATION.md)。
 
@@ -32,7 +32,7 @@ Claude Code 請改用 `-a claude-code`。此 CLI 會安裝可獨立使用的可�
 
 | 需求 | 安裝方式 | 內容 |
 | --- | --- | --- |
-| 將 UPAW 用作 Agent Skill | `npx skills add Misty4119/upaw --skill universal-persistent-agent-workflow -a codex` | 可攜式指令、參考資料、資源、授權與來源標註 |
+| 將 UPAW 用作 Agent Skill | `npx skills add https://github.com/Misty4119/upaw/tree/v4.2.1/skills/universal-persistent-agent-workflow -a codex` | 可攜式指令、參考資料、資源、授權與來源標註 |
 | 從發行版本使用本機 CLI | `uvx --from "git+https://github.com/Misty4119/upaw.git@v4.2.1" upaw --help` | Python CLI 與內含的可攜式資源 |
 | 檢視或開發框架 | 下載 Complete ZIP 或 Clone 本 Repository | 原始碼、文件、測試、Schema、範例與評估案例 |
 | 只使用單一可攜技能 ZIP | 下載 UPAW-v4.2.1-Single-Skill.zip | 單一 Agent Skill、參考資料、資源、授權與來源標註；不含 Runtime |

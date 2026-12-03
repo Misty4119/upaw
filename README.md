@@ -14,7 +14,7 @@ UPAW is an independent product with a single workflow model—not a loose collec
 
 Install the main skill into a project with the community Skills CLI (Node.js 22.20+):
 
-    npx skills add Misty4119/upaw --skill universal-persistent-agent-workflow -a codex
+    npx skills add https://github.com/Misty4119/upaw/tree/v4.2.1/skills/universal-persistent-agent-workflow -a codex
 
 For Claude Code, use `-a claude-code`. The CLI installs the self-contained portable skill; it does not install or run the optional Python runtime. See [all installation choices](docs/INSTALLATION.md).
 
@@ -32,7 +32,7 @@ Then ask your agent to do a real task. UPAW keeps simple work direct and helps s
 
 | Need | Install | Includes |
 | --- | --- | --- |
-| Use UPAW as an agent skill | `npx skills add Misty4119/upaw --skill universal-persistent-agent-workflow -a codex` | Portable instructions, references, assets, license and attribution notice |
+| Use UPAW as an agent skill | `npx skills add https://github.com/Misty4119/upaw/tree/v4.2.1/skills/universal-persistent-agent-workflow -a codex` | Portable instructions, references, assets, license and attribution notice |
 | Use the local CLI from a release | `uvx --from "git+https://github.com/Misty4119/upaw.git@v4.2.1" upaw --help` | Python CLI and bundled portable resources |
 | Inspect or develop the framework | Download the Complete ZIP or clone this repository | Source, docs, tests, schemas, samples, eval fixtures |
 | Use one portable skill ZIP | Download UPAW-v4.2.1-Single-Skill.zip | One Agent Skill entry, references, assets, license and notice; no runtime |
