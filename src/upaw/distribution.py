@@ -124,6 +124,7 @@ def strict_json(text):
 
 
 def manifest_for(root, files):
+    root = no_symlink_chain(root)
     return {"package": PACKAGE, "version": VERSION, "schema_version": 2,
             "optional_runtime_schema": 1, "optional_adaptation_schema": 1,
             "integrity_scope": "File identity only; not a signature, authority, or behavioral certificate.",

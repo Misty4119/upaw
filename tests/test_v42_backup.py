@@ -185,12 +185,13 @@ class BackupTests(unittest.TestCase):
         self.assertEqual(stat.S_IMODE(self.output.stat().st_mode), 0o600)
 
     def test_cli_outputs_json_receipt_for_a_real_backup(self):
-        proc = subprocess.run([sys.executable, str(SCRIPT), "--workspace", str(self.root), "--output", str(self.output)],
+        aliased_output = self.parent / "not-created" / ".." / self.output.name
+        proc = subprocess.run([sys.executable, str(SCRIPT), "--workspace", str(self.root), "--output", str(aliased_output)],
                               text=True, capture_output=True, check=False)
         self.assertEqual(proc.returncode, 0, proc.stderr)
         result = json.loads(proc.stdout)
         self.assertTrue(result["ok"])
-        self.assertEqual(Path(result["backup"]), self.output)
+        self.assertEqual(Path(result["backup"]).resolve(), aliased_output.resolve())
         self.assertEqual(result["sha256"], hashlib.sha256(self.output.read_bytes()).hexdigest())
 
 

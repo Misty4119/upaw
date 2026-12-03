@@ -5,6 +5,7 @@
 - Prepares the v4.2.0 workflow framework for public distribution without changing core, runtime, or adaptation schemas.
 - Publishes the Apache-2.0 owner-confirmed project license, Agent Skills metadata, and an Agent Plugins v1 manifest; retains research citations and records source-owner provenance.
 - Adds reproducible, inventory-gated distributions and an installable self-contained primary skill directory. New source files require an explicit manifest refresh before packaging.
+- Normalizes package roots before deriving manifest paths, including Windows temporary-directory aliases.
 - Excludes local reports, task state, credentials, caches and environment files from public package inputs; preserves prior local smoke-test artifacts outside the release inventory.
 - Adds English-first and Traditional Chinese project guides, contributor and security policies, CI, release automation, and GitHub templates.
 - Validates Python 3.11+ package metadata with PEP 639 SPDX license fields. This is packaging and release maintenance; no model behavior or host activation claim is added.

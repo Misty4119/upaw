@@ -23,6 +23,7 @@ spec.loader.exec_module(builder)
 
 
 def fixture(root):
+    root = Path(root).resolve()
     root.mkdir()
     (root / "references").mkdir()
     (root / "assets").mkdir()
@@ -48,6 +49,13 @@ class DistributionTests(unittest.TestCase):
         self.addCleanup(self.tmp.cleanup)
         self.parent = Path(self.tmp.name)
         self.root = fixture(self.parent / "arbitrary-reconciled-skill-id")
+
+    def test_manifest_normalizes_root_alias_before_deriving_relative_paths(self):
+        files = collect_source(self.root)
+        aliased_root = self.root.parent / "not-created" / ".." / self.root.name
+        manifest = manifest_for(aliased_root, files)
+        paths = {entry["path"] for entry in manifest["files"]}
+        self.assertIn("assets/template.md", paths)
 
     def test_single_export_is_exactly_one_entry_with_selfcontained_links(self):
         result = export_single_skill(self.parent / "single.zip", source=self.root)

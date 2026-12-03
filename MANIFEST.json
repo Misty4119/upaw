@@ -83,8 +83,8 @@
     },
     {
       "path": "CHANGELOG.md",
-      "sha256": "fea132675e77d27f137dcbd2b74977c4c4278646f142df9efd89321a5fbbb3e3",
-      "bytes": 5936
+      "sha256": "2a063bd7325fb71cfb684da4f5334af44326e9ab38bda3b0064cfcc30615b581",
+      "bytes": 6042
     },
     {
       "path": "CODE_OF_CONDUCT.md",
@@ -488,13 +488,13 @@
     },
     {
       "path": "docs/VERIFICATION.md",
-      "sha256": "c1c7dd9dab0f3edb4cd7c97901fa4fc44e69bb438cc0273eb28bd5a8aaa09331",
-      "bytes": 3734
+      "sha256": "bf2a4233f7f1dd175c7b24b28e5b5b60b40fdbba0556cec5b5a6d4f21f743dff",
+      "bytes": 3965
     },
     {
       "path": "docs/releases/v4.2.1.md",
-      "sha256": "e978523ed7f86cec7f1b016cc3776bb1e7cbad3d5035d927283609e7d0020222",
-      "bytes": 1103
+      "sha256": "94466dc0d835b4dd46dfc6af2ecbbbff8ae06bb0d533ed145983e6d01c94a261",
+      "bytes": 1193
     },
     {
       "path": "evals/README.md",
@@ -2533,8 +2533,8 @@
     },
     {
       "path": "src/upaw/distribution.py",
-      "sha256": "3347d4a72535bfa0cdf6bef22a5cb445939707f0a87871d646d568eb606c889b",
-      "bytes": 18805
+      "sha256": "6213c622f16ffbdab5b00c96c6c6509417e6f61c2986d31ca37224b4ccc79c22",
+      "bytes": 18839
     },
     {
       "path": "src/upaw/durable.py",
@@ -2613,13 +2613,13 @@
     },
     {
       "path": "tests/test_v42_backup.py",
-      "sha256": "755b8ee69ed9a56abd99ce192105dfd1e7de72d403e17ade8a1e9de3a9627e60",
-      "bytes": 9454
+      "sha256": "4a46fda9c48c1f99f2e4d35aef6ce1c0005e55b183f94f57be49cabd1ecd515e",
+      "bytes": 9559
     },
     {
       "path": "tests/test_v42_distribution.py",
-      "sha256": "5088108ab45325fb179499e414003030eebcdd73fe143c2b0b34035033921de8",
-      "bytes": 20384
+      "sha256": "3ae18dd38cbce96b57cfa3b60ea9e7bdaa5278c1e30559d1c855a9693f36ebd9",
+      "bytes": 20788
     },
     {
       "path": "tests/test_v42_planning_evaluation.py",

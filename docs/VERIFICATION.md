@@ -6,14 +6,17 @@ another.
 
 ## Local environment
 
-- Windows 11, CPython 3.13.3, SQLite 3.49.1, and uv 0.13.5.
+- Windows 11, CPython 3.11.15 and 3.13.3, SQLite 3.49.1, and uv 0.13.5.
 - The package declares Python 3.11 or later and has no third-party runtime
   dependencies.
 
 ## Local software checks
 
-- `python -X utf8 -B -m unittest discover -s tests -q`: **248 passed**, with
-  **3 platform-conditional skips**.
+- `python -X utf8 -B -m unittest discover -s tests -q`: **249 tests run** on
+  CPython 3.13.3, with **246 passed** and **3 platform-conditional skips**.
+- CPython 3.11.15: **249 tests run**, **246 passed**, and **3
+  platform-conditional skips**. Regression coverage includes Windows paths
+  whose short and canonical forms differ.
 - `python -X utf8 -B scripts/run_v4_evals.py`: **44/44 deterministic routing
   fixtures passed**.
 - `python -X utf8 -B scripts/run_v42_evals.py`: **13/13 deterministic local
