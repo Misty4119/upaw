@@ -99,12 +99,41 @@ def validate():
     codex_plugin = strict_json(members[".codex-plugin/plugin.json"].decode("utf-8"))
     require(codex_plugin.get("name") == "upaw" and codex_plugin.get("version") == VERSION and
             codex_plugin.get("skills") == "./skills/", "OpenAI plugin manifest metadata mismatch")
+    codex_marketplace = strict_json(members[".agents/plugins/marketplace.json"].decode("utf-8"))
+    codex_entries = codex_marketplace.get("plugins")
+    require(codex_marketplace.get("name") == "upaw" and
+            codex_marketplace.get("interface", {}).get("displayName") == "Universal Persistent Agent Workflow" and
+            isinstance(codex_entries, list) and len(codex_entries) == 1,
+            "Codex marketplace identity or plugin inventory mismatch")
+    codex_entry = codex_entries[0]
+    require(codex_entry.get("name") == "upaw" and codex_entry.get("source") == {
+            "source": "url", "url": "https://github.com/Misty4119/upaw.git", "ref": "v" + VERSION} and
+            codex_entry.get("policy") == {"installation": "AVAILABLE", "authentication": "ON_INSTALL"} and
+            codex_entry.get("category") == "Productivity",
+            "Codex marketplace must point at the pinned root plugin with the expected policy")
+    claude_marketplace = strict_json(members[".claude-plugin/marketplace.json"].decode("utf-8"))
+    claude_entries = claude_marketplace.get("plugins")
+    require(claude_marketplace.get("name") == "upaw" and
+            claude_marketplace.get("owner", {}).get("name") == "Misty4119" and
+            isinstance(claude_entries, list) and len(claude_entries) == 1,
+            "Claude marketplace must resolve the upaw plugin from the repository root")
+    claude_entry = claude_entries[0]
+    require(claude_entry.get("name") == "upaw" and claude_entry.get("source") == "./",
+            "Claude marketplace must resolve the upaw plugin from the repository root")
+    claude_plugin = strict_json(members[".claude-plugin/plugin.json"].decode("utf-8"))
+    require(claude_plugin.get("name") == "upaw" and claude_plugin.get("version") == VERSION and
+            claude_plugin.get("license") == "Apache-2.0" and
+            claude_plugin.get("author", {}).get("name") == "Misty4119" and
+            "skills" not in claude_plugin,
+            "Claude plugin manifest metadata mismatch or duplicated default skill path")
     require("LICENSE" in members and "NOTICE" in members, "Public license or provenance notice missing")
     required = ("src/upaw/adaptation.py", "src/upaw/distribution.py", "src/upaw/durable.py", "src/upaw/portable.py",
                 "assets/capability-snapshot.schema.json", "assets/experience.schema.json",
                 "assets/experience-review.schema.json", "assets/strategy-decision.schema.json",
                 "PORTABLE.en.md", "PORTABLE.zh-TW.md", "distributions/" + SINGLE_NAME,
                 primary_path, "research/ecosystem_review.md",
+                ".agents/plugins/marketplace.json", ".claude-plugin/plugin.json",
+                ".claude-plugin/marketplace.json",
                 ".github/workflows/ci.yml", ".github/workflows/release.yml")
     for rel in required:
         require(rel in members, f"Required v4.2 resource missing: {rel}")

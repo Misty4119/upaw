@@ -1,5 +1,5 @@
 {
-  "release": "4.2.1",
+  "release": "4.2.2",
   "inventory_kind": "typed human-review inventory, not a certified SBOM",
   "runtime": [
     {

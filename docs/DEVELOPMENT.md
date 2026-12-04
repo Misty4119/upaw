@@ -63,10 +63,13 @@ confirm the manifest is now exact:
 
 ```sh
 python scripts/build_release.py --output ../UPAW-rebuild.zip
+python scripts/build_openai_plugin.py --output ../UPAW-openai-plugin-review.zip
 ```
 
-The builder refuses unlisted files and excludes private/local state. Do not
-use `--refresh-manifest` as a substitute for reviewing newly included files.
+Both builders refuse unlisted files and exclude private/local state. The
+OpenAI-specific builder creates a root-layout skills-only package; it does not
+include the Python runtime or an MCP server. Do not use `--refresh-manifest` as
+a substitute for reviewing newly included files.
 
 ## Validation boundaries
 

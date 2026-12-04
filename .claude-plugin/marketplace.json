@@ -1,0 +1,15 @@
+{
+  "name": "upaw",
+  "description": "Portable evidence-grounded workflows for persistent AI agents.",
+  "owner": {
+    "name": "Misty4119",
+    "url": "https://github.com/Misty4119"
+  },
+  "plugins": [
+    {
+      "name": "upaw",
+      "source": "./",
+      "description": "Plan proportionately, act within authority, verify outcomes, and continue safely across sessions."
+    }
+  ]
+}

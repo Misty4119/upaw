@@ -3,7 +3,7 @@ name: upaw-pattern-answer
 description: Answer a user question directly with appropriate factual support and no unnecessary orchestration.
 license: Apache-2.0
 metadata:
-  version: "4.2.1"
+  version: "4.2.2"
 ---
 
 # S2 — Answer pattern

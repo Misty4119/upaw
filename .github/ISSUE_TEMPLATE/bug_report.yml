@@ -7,7 +7,7 @@ body:
     id: version
     attributes:
       label: UPAW version
-      placeholder: "4.2.1"
+      placeholder: 'Run `upaw version` or enter the installed release tag'
     validations:
       required: true
   - type: input

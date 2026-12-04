@@ -21,7 +21,7 @@ COMPLETE_NAME = f"Universal-Persistent-Agent-Workflow-v{VERSION}-Complete.zip"
 SINGLE_NAME = f"UPAW-v{VERSION}-Single-Skill.zip"
 FIXED_TIME = (2026, 12, 4, 0, 0, 0)
 IGNORED = {"__pycache__", ".pytest_cache", ".mypy_cache", ".ruff_cache", ".hypothesis",
-           ".git", ".upaw", ".upaw-local", ".agents", ".claude", ".codex", ".venv",
+           ".git", ".upaw", ".upaw-local", ".superpowers", ".worktrees", ".agents", ".claude", ".codex", ".venv",
            "venv", "node_modules", "reports", "dist", "build"}
 IGNORED_FILES = {"RELEASE-REPORT.zh-TW.md"}
 BUNDLE_DIRS = ("skills", "references", "assets", "modes", "patterns", "profiles")
@@ -30,6 +30,7 @@ TEXT_SUFFIXES = {".md", ".py", ".json", ".jsonl", ".toml", ".yaml", ".yml", ".tx
 TEXT_FILENAMES = {"LICENSE", "NOTICE", ".gitignore", ".gitattributes", "CODEOWNERS"}
 MAX_MEMBER_BYTES = 16 * 1024 * 1024
 MAX_ARCHIVE_BYTES = 64 * 1024 * 1024
+PLUGIN_IMAGE_FILES = {"plugin-assets/upaw-logo.png", "plugin-assets/upaw-logo-dark.png"}
 
 
 def safe_relative(value):
@@ -58,6 +59,13 @@ def source_root():
 
 
 def _ignored(path):
+    # This exact path is repository-level Codex marketplace metadata, not a
+    # local skill installation. Keep other .agents contents private.
+    relative = path.as_posix()
+    if relative == ".agents/plugins/marketplace.json":
+        return False
+    if relative == "docs/superpowers/plans" or relative.startswith("docs/superpowers/plans/"):
+        return True
     return (any(part in IGNORED or part.endswith(".egg-info") for part in path.parts)
             or path.suffix in (".pyc", ".pyo") or path.as_posix() == ".upaw-install.json"
             or path.as_posix() in IGNORED_FILES)
@@ -90,7 +98,9 @@ def collect_source(root, *, allow_new_files=False):
         if rel.as_posix() == "MANIFEST.json":
             continue
         allowed_zip = rel.as_posix() == "distributions/" + SINGLE_NAME
-        require(_is_text_path(path) or allowed_zip, f"Unexpected file type in source: {rel}")
+        allowed_image = rel.as_posix() in PLUGIN_IMAGE_FILES
+        require(_is_text_path(path) or allowed_zip or allowed_image,
+                f"Unexpected file type in source: {rel}")
         require(not path.name.startswith(".env") and path.suffix not in (".key", ".pem", ".p12"),
                 f"Sensitive file type refused: {rel}")
         size = path.stat().st_size
@@ -366,7 +376,8 @@ def verify_archive(archive, *, require_manifest=False, single_skill=False):
             require(not info.flag_bits & 1 and not info.is_dir(), "Encrypted/directory archive member not expected")
             require(rel not in seen and info.file_size <= MAX_MEMBER_BYTES, "Duplicate or oversized archive member")
             seen.add(rel)
-            require(_is_text_path(Path(rel)) or rel == "distributions/" + SINGLE_NAME,
+            require(_is_text_path(Path(rel)) or rel == "distributions/" + SINGLE_NAME
+                    or rel in PLUGIN_IMAGE_FILES,
                     "Unexpected archive file type")
         for info in infos:
             rel = info.filename[len(PACKAGE) + 1:]

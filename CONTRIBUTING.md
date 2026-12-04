@@ -26,9 +26,10 @@ as unverified unless you actually tested them on the named systems. Do not add
 private prompts, task records, credentials, user databases, or generated local
 reports.
 
-By submitting a contribution, you agree that it is provided under the
-repository's Apache-2.0 license. Do not submit third-party material unless its
-license permits inclusion and the required notices are supplied.
+Contributors must submit only material they have the right to license under
+Apache-2.0. UPAW does not require a separate contributor license agreement or
+DCO sign-off. Do not submit third-party material unless its license permits
+inclusion and the required notices are supplied.
 
 ## Development help
 

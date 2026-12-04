@@ -11,7 +11,7 @@ from contextlib import contextmanager
 from datetime import datetime, timezone
 from pathlib import Path
 
-VERSION = "4.2.1"
+VERSION = "4.2.2"
 SCHEMA_VERSION = 2
 RISK_REVIEW = {"low": 0, "standard": 1, "high": 2, "critical": 2}
 WORK_STATES = ("planned", "ready", "running", "waiting", "review", "completed", "blocked", "failed", "cancelled")

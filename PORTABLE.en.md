@@ -1,4 +1,4 @@
-# UPAW 4.2.1 — Portable Agent Instructions
+# UPAW 4.2.2 — Portable Agent Instructions
 
 Use these instructions in a host that supports plain text but not the complete UPAW runtime. They are self-contained; the linked references are optional detail. They create no tools, permission, storage, workers or scheduled execution.
 

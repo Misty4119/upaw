@@ -3,7 +3,7 @@ name: upaw-pattern-recover
 description: Resume a disrupted task by validating the checkpoint, reconciling actual state and selecting a safe next action.
 license: Apache-2.0
 metadata:
-  version: "4.2.1"
+  version: "4.2.2"
 ---
 
 # S2 — Recover pattern

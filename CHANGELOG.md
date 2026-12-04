@@ -1,5 +1,14 @@
 # Changelog
 
+## 4.2.2 — 2026-12-04
+
+- Adds repository-hosted Claude Code and Codex/ChatGPT desktop marketplace catalogs that point to the existing 27-skill tree without duplicating skill sources.
+- Documents the native plugin install commands alongside the standalone Skills CLI, manual skill, and Python runtime paths.
+- Excludes local Agent execution state, worktrees, and planning artifacts from source archives while including only the exact repository Codex marketplace file from `.agents/`.
+- Adds a root-layout, skills-only Agent Plugin ZIP, bilingual privacy/terms pages, OpenAI listing metadata, and light/dark icons for the submission draft path.
+- Keeps the workflow, SQLite core schema 2, optional runtime schema 1, optional adaptation schema 1, and Apache-2.0 license unchanged.
+- Adds no MCP server, PyPI publication, or official Anthropic/OpenAI public-directory listing.
+
 ## 4.2.1 — 2026-12-04
 
 - Prepares the v4.2.0 workflow framework for public distribution without changing core, runtime, or adaptation schemas.

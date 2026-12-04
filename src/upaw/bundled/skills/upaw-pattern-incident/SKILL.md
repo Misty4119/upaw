@@ -3,7 +3,7 @@ name: upaw-pattern-incident
 description: Contain and recover an active failure within authorized scope while preserving chronology, evidence and unresolved effects.
 license: Apache-2.0
 metadata:
-  version: "4.2.1"
+  version: "4.2.2"
 ---
 
 # S2 — Incident pattern

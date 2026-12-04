@@ -43,6 +43,7 @@ jobs:
         run: |
           python -B scripts/build_release.py --output "$RUNNER_TEMP/Universal-Persistent-Agent-Workflow-${GITHUB_REF_NAME}-Complete.zip"
           cp "distributions/UPAW-${GITHUB_REF_NAME}-Single-Skill.zip" "$RUNNER_TEMP/"
+          python -B scripts/build_openai_plugin.py --output "$RUNNER_TEMP/UPAW-${GITHUB_REF_NAME}-OpenAI-Plugin.zip"
       - name: Build Python wheel and source distribution with locked tools
         shell: bash
         run: |
@@ -54,6 +55,7 @@ jobs:
           mkdir -p "$RUNNER_TEMP/release-assets"
           cp "$RUNNER_TEMP/Universal-Persistent-Agent-Workflow-${GITHUB_REF_NAME}-Complete.zip" "$RUNNER_TEMP/release-assets/"
           cp "$RUNNER_TEMP/UPAW-${GITHUB_REF_NAME}-Single-Skill.zip" "$RUNNER_TEMP/release-assets/"
+          cp "$RUNNER_TEMP/UPAW-${GITHUB_REF_NAME}-OpenAI-Plugin.zip" "$RUNNER_TEMP/release-assets/"
           cp "$RUNNER_TEMP/python-dist/"* "$RUNNER_TEMP/release-assets/"
           cd "$RUNNER_TEMP/release-assets"
           sha256sum ./* > SHA256SUMS

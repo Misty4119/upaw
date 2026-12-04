@@ -1,0 +1,21 @@
+{
+  "name": "upaw",
+  "interface": {
+    "displayName": "Universal Persistent Agent Workflow"
+  },
+  "plugins": [
+    {
+      "name": "upaw",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/Misty4119/upaw.git",
+        "ref": "v4.2.2"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

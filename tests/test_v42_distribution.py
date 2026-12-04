@@ -219,6 +219,30 @@ class DistributionTests(unittest.TestCase):
             with self.assertRaises(WorkflowError):
                 verify_manifest(self.root)
 
+    def test_local_agent_execution_state_is_excluded_from_source_packages(self):
+        local_files = (
+            self.root / ".superpowers" / "sdd" / "private-progress.md",
+            self.root / ".worktrees" / "other-checkout" / "private-note.md",
+            self.root / ".agents" / "skills" / "private-install" / "SKILL.md",
+            self.root / "docs" / "superpowers" / "plans" / "local-plan.md",
+        )
+        for local in local_files:
+            local.parent.mkdir(parents=True)
+            local.write_text("Private execution state.\n", encoding="utf-8")
+        marketplace = self.root / ".agents" / "plugins" / "marketplace.json"
+        marketplace.parent.mkdir(parents=True)
+        marketplace.write_text('{"name":"fixture-marketplace"}\n', encoding="utf-8")
+
+        collected = {path.relative_to(self.root).as_posix()
+                     for path in collect_source(self.root, allow_new_files=True)}
+
+        self.assertNotIn(".superpowers/sdd/private-progress.md", collected)
+        self.assertNotIn(".worktrees/other-checkout/private-note.md", collected)
+        self.assertNotIn(".agents/skills/private-install/SKILL.md", collected)
+        self.assertNotIn("docs/superpowers/plans/local-plan.md", collected)
+        self.assertIn(".agents/plugins/marketplace.json", collected)
+
+
     def test_source_symlinks_and_unexpected_native_executable_are_rejected(self):
         link = self.root / "untrusted.md"
         link.symlink_to(self.root / "assets" / "template.md")
@@ -345,9 +369,13 @@ class DistributionTests(unittest.TestCase):
                 verify_archive(io.BytesIO(stream.getvalue()))
 
     def test_archive_validator_rejects_ignored_private_paths_even_with_valid_archive_shape(self):
-        payload = zip_bytes({PACKAGE + "/reports/private-task.md": b"private task state"})
-        with self.assertRaisesRegex(WorkflowError, "Ignored local resource"):
-            verify_archive(io.BytesIO(payload))
+        for path in ("reports/private-task.md", ".superpowers/sdd/progress.md",
+                     ".worktrees/other-checkout/notes.md",
+                     "docs/superpowers/plans/private-plan.md"):
+            with self.subTest(path=path):
+                payload = zip_bytes({PACKAGE + "/" + path: b"private task state"})
+                with self.assertRaisesRegex(WorkflowError, "Ignored local resource"):
+                    verify_archive(io.BytesIO(payload))
 
     def test_archive_manifest_detects_corrupt_member(self):
         files = collect_source(self.root)
@@ -370,6 +398,50 @@ class DistributionTests(unittest.TestCase):
         for example in examples:
             with self.subTest(example=example[:8]), self.assertRaises(WorkflowError):
                 check_text_safety({"example.md": example.encode()})
+
+
+class MarketplaceManifestTests(unittest.TestCase):
+    def setUp(self):
+        self.root = ROOT
+
+    def load_json(self, relative):
+        return json.loads((self.root / relative).read_text(encoding="utf-8"))
+
+    def test_codex_marketplace_pins_the_root_plugin_to_this_release(self):
+        marketplace = self.load_json(".agents/plugins/marketplace.json")
+
+        self.assertEqual(marketplace["name"], "upaw")
+        self.assertEqual(marketplace["interface"]["displayName"], "Universal Persistent Agent Workflow")
+        self.assertEqual(len(marketplace["plugins"]), 1)
+        plugin = marketplace["plugins"][0]
+        self.assertEqual(plugin["name"], "upaw")
+        self.assertEqual(plugin["source"], {
+            "source": "url",
+            "url": "https://github.com/Misty4119/upaw.git",
+            "ref": "v" + VERSION,
+        })
+        self.assertEqual(plugin["policy"], {"installation": "AVAILABLE", "authentication": "ON_INSTALL"})
+        self.assertEqual(plugin["category"], "Productivity")
+
+    def test_claude_marketplace_loads_the_root_plugin_and_default_skill_tree(self):
+        marketplace = self.load_json(".claude-plugin/marketplace.json")
+        plugin = self.load_json(".claude-plugin/plugin.json")
+
+        self.assertEqual(marketplace["name"], "upaw")
+        self.assertEqual(marketplace["owner"]["name"], "Misty4119")
+        self.assertEqual(len(marketplace["plugins"]), 1)
+        self.assertEqual(marketplace["plugins"][0]["name"], "upaw")
+        self.assertEqual(marketplace["plugins"][0]["source"], "./")
+        self.assertEqual(plugin["name"], "upaw")
+        self.assertEqual(plugin["version"], VERSION)
+        self.assertNotIn("skills", plugin)
+        self.assertEqual(plugin["icon"], "./plugin-assets/upaw-logo.png")
+        self.assertEqual(plugin["documentationUrl"], "https://github.com/Misty4119/upaw/blob/main/docs/README.md")
+        self.assertEqual(plugin["supportUrl"], "https://github.com/Misty4119/upaw/issues")
+        self.assertEqual(plugin["privacyPolicyUrl"], "https://github.com/Misty4119/upaw/blob/main/PRIVACY.md")
+        self.assertEqual(plugin["termsOfServiceUrl"], "https://github.com/Misty4119/upaw/blob/main/TERMS.md")
+        self.assertTrue((self.root / plugin["icon"][2:]).is_file())
+        self.assertEqual(len(list((self.root / "skills").glob("*/SKILL.md"))), 27)
 
 
 if __name__ == "__main__":

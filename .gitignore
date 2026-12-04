@@ -1,9 +1,12 @@
 # Local workflow state and private execution evidence
 .upaw-local/
 .upaw/
+.superpowers/
 .upaw-install.json
 reports/
 RELEASE-REPORT.zh-TW.md
+.worktrees/
+docs/superpowers/plans/
 
 # Python
 __pycache__/
