@@ -6,6 +6,7 @@
 - Documents one-command project and global installation to Codex and Claude Code through the existing Skills CLI; does not add a redundant npm installer.
 - Groups the 27 installable skills for Skills.sh discovery and validates the grouping against the source catalog.
 - Enables GitHub CodeQL default setup for Python and GitHub Actions; keeps skill, package, authorization and model behavior review as separate responsibilities.
+- Makes each GitHub Pages deployment artifact unique to its workflow attempt so a retry cannot select duplicate site bundles.
 
 ## 4.2.2 — 2026-12-04
 
