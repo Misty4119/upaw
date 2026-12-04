@@ -21,7 +21,7 @@ COMPLETE_NAME = f"Universal-Persistent-Agent-Workflow-v{VERSION}-Complete.zip"
 SINGLE_NAME = f"UPAW-v{VERSION}-Single-Skill.zip"
 FIXED_TIME = (2026, 12, 4, 0, 0, 0)
 IGNORED = {"__pycache__", ".pytest_cache", ".mypy_cache", ".ruff_cache", ".hypothesis",
-           ".git", ".upaw", ".upaw-local", ".agents", ".claude", ".codex", ".venv",
+           ".git", ".upaw", ".upaw-local", ".superpowers", ".worktrees", ".agents", ".claude", ".codex", ".venv",
            "venv", "node_modules", "reports", "dist", "build"}
 IGNORED_FILES = {"RELEASE-REPORT.zh-TW.md"}
 BUNDLE_DIRS = ("skills", "references", "assets", "modes", "patterns", "profiles")
@@ -58,6 +58,13 @@ def source_root():
 
 
 def _ignored(path):
+    # This exact path is repository-level Codex marketplace metadata, not a
+    # local skill installation. Keep other .agents contents private.
+    relative = path.as_posix()
+    if relative == ".agents/plugins/marketplace.json":
+        return False
+    if relative == "docs/superpowers/plans" or relative.startswith("docs/superpowers/plans/"):
+        return True
     return (any(part in IGNORED or part.endswith(".egg-info") for part in path.parts)
             or path.suffix in (".pyc", ".pyo") or path.as_posix() == ".upaw-install.json"
             or path.as_posix() in IGNORED_FILES)

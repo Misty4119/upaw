@@ -7,6 +7,21 @@
   "integrity_scope": "File identity only; not a signature, authority, or behavioral certificate.",
   "files": [
     {
+      "path": ".agents/plugins/marketplace.json",
+      "sha256": "1bb4a7e98c784806db153bb24db916225d3e2a9ce10e7e72f7071f94858492dc",
+      "bytes": 422
+    },
+    {
+      "path": ".claude-plugin/marketplace.json",
+      "sha256": "4643f58ee4229d892fdcc8f07f1ff7d268e5ce3a156d41da66fc1b90b096a664",
+      "bytes": 386
+    },
+    {
+      "path": ".claude-plugin/plugin.json",
+      "sha256": "94b56adc11e25acd95ebd052c9f4bf462a34a272f6fc48dbe54c1168c342d5ac",
+      "bytes": 581
+    },
+    {
       "path": ".codex-plugin/plugin.json",
       "sha256": "1b7acda17d41351062c1b858b5bd839ceb563262d4ebca4be3fea519ac70fb18",
       "bytes": 151
@@ -78,8 +93,8 @@
     },
     {
       "path": ".gitignore",
-      "sha256": "fac0450f88a5f87f19026f14a256165c8df18b52b35b2cd371503fb1ef0d98c4",
-      "bytes": 439
+      "sha256": "0a9040c16db9a6ffd731138009d8838289ca90e826e4bb2ae1419cd04df77f1d",
+      "bytes": 489
     },
     {
       "path": "CHANGELOG.md",
@@ -923,8 +938,8 @@
     },
     {
       "path": "scripts/validate_package.py",
-      "sha256": "00dedc77b646c7f2a08a4972297ed00af386c81d9e51c22790b3fb2e698dbb52",
-      "bytes": 7975
+      "sha256": "b31cd2a9c531513ddeb2bb53d14769d7d2dd0cbdbcfc08c982948ec6e895558a",
+      "bytes": 10167
     },
     {
       "path": "skills/catalog.json",
@@ -2533,8 +2548,8 @@
     },
     {
       "path": "src/upaw/distribution.py",
-      "sha256": "6213c622f16ffbdab5b00c96c6c6509417e6f61c2986d31ca37224b4ccc79c22",
-      "bytes": 18839
+      "sha256": "fa02fffc3d6f8de022eaa0187f7618f912c754cbdf1c6b67934d7d0fcbee7fad",
+      "bytes": 19236
     },
     {
       "path": "src/upaw/durable.py",
@@ -2618,8 +2633,8 @@
     },
     {
       "path": "tests/test_v42_distribution.py",
-      "sha256": "3ae18dd38cbce96b57cfa3b60ea9e7bdaa5278c1e30559d1c855a9693f36ebd9",
-      "bytes": 20788
+      "sha256": "88a452a4f0609d41ac6ac90d516a62af2dbdfa76d4b6fc0293d3e414452d827b",
+      "bytes": 24132
     },
     {
       "path": "tests/test_v42_planning_evaluation.py",

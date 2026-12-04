@@ -1,0 +1,20 @@
+{
+  "name": "upaw",
+  "displayName": "Universal Persistent Agent Workflow",
+  "version": "4.2.1",
+  "description": "A portable workflow framework for persistent AI agents, combining adaptive planning, evidence, recovery and governed improvement.",
+  "author": {
+    "name": "Misty4119",
+    "url": "https://github.com/Misty4119"
+  },
+  "homepage": "https://github.com/Misty4119/upaw",
+  "repository": "https://github.com/Misty4119/upaw",
+  "license": "Apache-2.0",
+  "keywords": [
+    "ai-agents",
+    "agent-skills",
+    "workflow-framework",
+    "evidence",
+    "recovery"
+  ]
+}
