@@ -104,6 +104,8 @@ def _validate_discovery_assets(members):
             parser.description, "Website must declare English language, title and description")
     require(f"tree/v{VERSION}/skills/{PACKAGE}" in page and f"UPAW v{VERSION}" in page,
             "Website install links and version label must match the current package version")
+    require("https://skills.sh/Misty4119/upaw" in page,
+            "Website must link to UPAW's live community skills directory listing")
     require(parser.logo_sources == {"assets/upaw-logo.png", "assets/upaw-logo-dark.png"},
             "Website must include accessible light and dark UPAW logos")
     require("google-analytics" not in page.lower() and "googletagmanager" not in page.lower() and

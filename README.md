@@ -5,6 +5,7 @@
 [Product site](https://misty4119.github.io/upaw/) · [繁體中文](README.zh-TW.md) · [Documentation](docs/README.md) · [Getting started](docs/GETTING_STARTED.md) · [Releases](https://github.com/Misty4119/upaw/releases)
 
 [![CI](https://github.com/Misty4119/upaw/actions/workflows/ci.yml/badge.svg)](https://github.com/Misty4119/upaw/actions/workflows/ci.yml)
+[![Skills.sh](https://skills.sh/b/Misty4119/upaw)](https://skills.sh/Misty4119/upaw)
 [![Latest release](https://img.shields.io/github/v/release/Misty4119/upaw)](https://github.com/Misty4119/upaw/releases)
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
 
