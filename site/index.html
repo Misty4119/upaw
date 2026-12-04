@@ -468,6 +468,7 @@
               </div>
               <div class="copy-status" id="global-status" aria-live="polite"></div>
             </div>
+            <p class="install-note">Requires Node.js 22.20 or later. This installs the primary workflow skill in your user profile; install the Claude Code app to use its Claude target.</p>
             <p class="install-note">Use one UPAW delivery route per host. Installing the standalone skill and full plugin together loads the primary workflow twice.</p>
 
             <details class="host-options">
@@ -481,25 +482,27 @@
                 </li>
                 <li class="host-option">
                   <h3>Claude Code · full plugin</h3>
-                  <p>Installs the repository's 27-skill plugin catalog.</p>
-                  <div class="command-row"><code id="claude-plugin-command">claude plugin install upaw --marketplace Misty4119/upaw</code><button class="copy" type="button" data-copy="claude-plugin-command" data-status="claude-plugin-status" aria-describedby="claude-plugin-status">Copy</button></div>
+                  <p>Installs the 27-skill catalog. Requires Claude Code 2.1.292 or later; this command is pinned to v4.2.3.</p>
+                  <div class="command-row"><code id="claude-plugin-command">claude plugin install upaw --marketplace Misty4119/upaw#v4.2.3</code><button class="copy" type="button" data-copy="claude-plugin-command" data-status="claude-plugin-status" aria-describedby="claude-plugin-status">Copy</button></div>
                   <div class="copy-status" id="claude-plugin-status" aria-live="polite"></div>
                 </li>
                 <li class="host-option">
                   <h3>Codex CLI · full plugin</h3>
-                  <p>Add the repository marketplace, then install its plugin.</p>
-                  <div class="command-row"><code id="codex-marketplace-command">codex plugin marketplace add Misty4119/upaw &amp;&amp; codex plugin add upaw@upaw</code><button class="copy" type="button" data-copy="codex-marketplace-command" data-status="codex-marketplace-status" aria-describedby="codex-marketplace-status">Copy</button></div>
+                  <p>Run these two commands in order. The marketplace is pinned to v4.2.3.</p>
+                  <div class="command-row"><code id="codex-marketplace-command">codex plugin marketplace add Misty4119/upaw@v4.2.3</code><button class="copy" type="button" data-copy="codex-marketplace-command" data-status="codex-marketplace-status" aria-describedby="codex-marketplace-status">Copy</button></div>
                   <div class="copy-status" id="codex-marketplace-status" aria-live="polite"></div>
+                  <div class="command-row"><code id="codex-plugin-command">codex plugin add upaw@upaw</code><button class="copy" type="button" data-copy="codex-plugin-command" data-status="codex-plugin-status" aria-describedby="codex-plugin-status">Copy</button></div>
+                  <div class="copy-status" id="codex-plugin-status" aria-live="polite"></div>
                 </li>
                 <li class="host-option">
                   <h3>Gemini CLI</h3>
-                  <p>Install the primary workflow skill with Gemini's native manager.</p>
+                  <p>Installs the primary skill from the default branch and asks for consent. Run <code>/skills reload</code> in an open session; the <a href="https://github.com/Misty4119/upaw/blob/main/docs/INSTALLATION.md">installation guide</a> has the release-pinned full extension option.</p>
                   <div class="command-row"><code id="gemini-command">gemini skills install https://github.com/Misty4119/upaw --path skills/universal-persistent-agent-workflow --scope user</code><button class="copy" type="button" data-copy="gemini-command" data-status="gemini-status" aria-describedby="gemini-status">Copy</button></div>
                   <div class="copy-status" id="gemini-status" aria-live="polite"></div>
                 </li>
                 <li class="host-option">
                   <h3>GitHub Copilot CLI</h3>
-                  <p>The <code>gh skill</code> installer is currently a preview feature.</p>
+                  <p>The <code>gh skill</code> installer is in public preview and requires GitHub CLI 2.90.0 or later.</p>
                   <div class="command-row"><code id="copilot-command">gh skill install Misty4119/upaw universal-persistent-agent-workflow@v4.2.3 --agent github-copilot --scope user</code><button class="copy" type="button" data-copy="copilot-command" data-status="copilot-status" aria-describedby="copilot-status">Copy</button></div>
                   <div class="copy-status" id="copilot-status" aria-live="polite"></div>
                 </li>
@@ -510,7 +513,7 @@
                 </li>
                 <li class="host-option">
                   <h3>Local Python runtime</h3>
-                  <p>Optional command-line utilities and SQLite workflow records.</p>
+                  <p>Optional command-line utilities and SQLite workflow records. This runs the help command in uv's temporary environment; see the <a href="https://github.com/Misty4119/upaw/blob/main/docs/INSTALLATION.md">installation guide</a> to install the CLI persistently.</p>
                   <div class="command-row"><code id="runtime-command">uvx --from "git+https://github.com/Misty4119/upaw.git@v4.2.3" upaw --help</code><button class="copy" type="button" data-copy="runtime-command" data-status="runtime-status" aria-describedby="runtime-status">Copy</button></div>
                   <div class="copy-status" id="runtime-status" aria-live="polite"></div>
                 </li>

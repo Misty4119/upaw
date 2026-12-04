@@ -503,8 +503,8 @@
     },
     {
       "path": "docs/INSTALLATION.md",
-      "sha256": "cd4c00ad5c6b4b349cfa5737f734ca23ac3c6f656e2091f8dea11b69d80f42f1",
-      "bytes": 10519
+      "sha256": "6b84582a57cb8c2858b22349501bc5449ced2ca584250248fa9863c65cb77f96",
+      "bytes": 11001
     },
     {
       "path": "docs/PROMOTION_CHANNEL_RESEARCH.md",
@@ -1048,8 +1048,8 @@
     },
     {
       "path": "site/index.html",
-      "sha256": "c92b0c959d973c0aff422d09a3e71ea8d89114a08afd51a74133078e86bea5ca",
-      "bytes": 34180
+      "sha256": "17520730a1d9c9067764f6d6c4311fcdc9456733d78498385cbd53b15870e75c",
+      "bytes": 35210
     },
     {
       "path": "site/promo/render_assets.py",
