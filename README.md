@@ -21,7 +21,7 @@ UPAW is an independent workflow framework, not a loose collection of unrelated s
 With Node.js 22.20 or later, install UPAW into the current project:
 
 ```sh
-npx skills add https://github.com/Misty4119/upaw/tree/v4.2.3/skills/universal-persistent-agent-workflow -a codex
+npx skills add https://github.com/Misty4119/upaw/tree/v4.2.4/skills/universal-persistent-agent-workflow -a codex
 ```
 
 For Claude Code, change `-a codex` to `-a claude-code`. This installs the self-contained portable skill; it does not install the optional Python runtime.

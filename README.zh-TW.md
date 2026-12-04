@@ -21,7 +21,7 @@ UPAW 是具有統一工作流程的獨立框架，不是互不相關技能的集
 使用 Node.js 22.20 以上版本，將 UPAW 安裝至目前專案：
 
 ```sh
-npx skills add https://github.com/Misty4119/upaw/tree/v4.2.3/skills/universal-persistent-agent-workflow -a codex
+npx skills add https://github.com/Misty4119/upaw/tree/v4.2.4/skills/universal-persistent-agent-workflow -a codex
 ```
 
 若使用 Claude Code，將 `-a codex` 改為 `-a claude-code`。此方式安裝可獨立使用的主技能，不會安裝選用的 Python Runtime。

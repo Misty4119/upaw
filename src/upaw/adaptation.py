@@ -243,6 +243,7 @@ def _record(s, table, record_id):
 
 
 def _insert(s, table, record_id, data):
+    require(table in TABLES, "Unknown adaptation table")
     hashed = object_digest(data)
     s.conn.execute(f"INSERT INTO {table}(id,data,digest,created_at) VALUES(?,?,?,?)",
                    (record_id, canonical(data), hashed, now()))

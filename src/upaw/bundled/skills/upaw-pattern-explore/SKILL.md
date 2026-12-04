@@ -3,7 +3,7 @@ name: upaw-pattern-explore
 description: Map an unfamiliar problem, discover useful questions and reduce uncertainty within an explicit research boundary.
 license: Apache-2.0
 metadata:
-  version: "4.2.3"
+  version: "4.2.4"
 ---
 
 # S2 — Explore pattern

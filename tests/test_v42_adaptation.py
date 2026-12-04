@@ -14,7 +14,7 @@ from upaw.core import Store, WorkflowError, init, object_digest
 from upaw.adaptation import (INPUT_SCHEMAS, adaptation_init, adaptation_status,
                             capability_add, capability_show, experience_add, experience_show,
                             experience_list, experience_search, experience_review,
-                            strategy_add, strategy_show)
+                            strategy_add, strategy_show, _insert)
 
 
 STAMP = datetime(2026, 12, 3, 12, 0, tzinfo=timezone.utc)
@@ -101,6 +101,12 @@ class AdaptationTests(unittest.TestCase):
         experience_add(self.s, data)
         experience_review(self.s, review(data, review_id="R-" + data["experience_id"]))
         return data
+
+    def test_insert_rejects_unapproved_sql_table_identifier(self):
+        malicious_table = "adaptation_experiences; DROP TABLE adaptation_experiences; --"
+        with self.assertRaises(WorkflowError):
+            _insert(self.s, malicious_table, "EXP-1", {})
+        self.assertEqual(self.s.conn.execute("SELECT COUNT(*) FROM adaptation_experiences").fetchone()[0], 0)
 
     def filters(self):
         return {"project": "project-A", "model": "policy-A", "domain": "engineering"}
