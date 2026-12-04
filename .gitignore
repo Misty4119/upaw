@@ -4,6 +4,7 @@
 .upaw-install.json
 reports/
 RELEASE-REPORT.zh-TW.md
+.worktrees/
 
 # Python
 __pycache__/
