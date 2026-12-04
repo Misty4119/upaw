@@ -57,6 +57,7 @@ class _SiteInventory(HTMLParser):
         self.title = False
         self.description = False
         self.logo_sources = set()
+        self.accessible_images = set()
         self.meta = {}
 
     def handle_startendtag(self, tag, attrs):
@@ -75,10 +76,12 @@ class _SiteInventory(HTMLParser):
                 self.meta[key.lower()] = values.get("content", "")
         if tag == "meta" and values.get("name", "").lower() == "description":
             self.description = bool(values.get("content", "").strip())
-        if tag == "img" and values.get("alt", "").strip():
+        if tag == "img":
             source = values.get("src", "")
-            if source.startswith("assets/"):
+            if source in {"assets/upaw-logo.png", "assets/upaw-logo-dark.png"}:
                 self.logo_sources.add(source)
+            elif source.startswith("assets/") and values.get("alt", "").strip():
+                self.accessible_images.add(source)
         if tag == "source":
             source = values.get("srcset", "").split(",", 1)[0].strip().split(" ", 1)[0]
             if source.startswith("assets/"):
@@ -131,17 +134,45 @@ def _validate_discovery_assets(members):
     require(parser.meta.get("og:image") == "https://misty4119.github.io/upaw/assets/upaw-social-card.png" and
             parser.meta.get("twitter:image") == parser.meta.get("og:image") and
             parser.meta.get("twitter:card") == "summary_large_image" and
-            parser.meta.get("og:image:width") == "1200" and parser.meta.get("og:image:height") == "630",
+            parser.meta.get("og:image:width") == "1280" and parser.meta.get("og:image:height") == "640",
             "Website must advertise a standard-size social preview image")
     social_image = members.get("site/assets/upaw-social-card.png", b"")
     require(social_image.startswith(b"\x89PNG\r\n\x1a\n") and
-            int.from_bytes(social_image[16:20], "big") == 1200 and
-            int.from_bytes(social_image[20:24], "big") == 630,
-            "Social preview image must be a valid 1200x630 PNG")
+            int.from_bytes(social_image[16:20], "big") == 1280 and
+            int.from_bytes(social_image[20:24], "big") == 640 and
+            len(social_image) < 1024 * 1024,
+            "Social preview image must be a valid sub-1-MiB 1280x640 PNG")
+    media_assets = {
+        "site/assets/upaw-workflow-art.png": (1672, 941),
+        "site/assets/upaw-workflow-diagram.png": (1280, 640),
+        "site/assets/upaw-workflow-diagram.zh-TW.png": (1280, 640),
+        "site/assets/upaw-overview-poster.png": (1280, 720),
+    }
+    for name, (width, height) in media_assets.items():
+        image = members.get(name, b"")
+        require(image.startswith(b"\x89PNG\r\n\x1a\n") and
+                int.from_bytes(image[16:20], "big") == width and
+                int.from_bytes(image[20:24], "big") == height,
+                f"Promotion image must be a valid {width}x{height} PNG: {name}")
+    video = members.get("site/assets/upaw-overview-15s.mp4", b"")
+    require(len(video) < 2 * 1024 * 1024 and len(video) >= 12 and video[4:8] == b"ftyp",
+            "Workflow overview must be a compact MP4 file")
+    require("assets/upaw-workflow-art.png" in page and
+            'id="overview"' in page and
+            "assets/upaw-overview-15s.mp4" in page and
+            "assets/upaw-overview.en.vtt" in page and
+            "assets/upaw-overview.zh-TW.vtt" in page,
+            "Website must include the overview artwork, video, and both subtitle tracks")
+    for name in ("site/assets/upaw-overview.en.vtt", "site/assets/upaw-overview.zh-TW.vtt"):
+        subtitles = members.get(name, b"").decode("utf-8")
+        require(subtitles.startswith("WEBVTT\n") and subtitles.count(" --> ") == 5,
+                f"Overview subtitle track must contain five cues: {name}")
     require('width="1254" height="1254"' in page,
             "Website logo images must declare intrinsic dimensions")
-    require(parser.logo_sources == {"assets/upaw-logo.png", "assets/upaw-logo-dark.png"},
+    require({"assets/upaw-logo.png", "assets/upaw-logo-dark.png"}.issubset(parser.logo_sources),
             "Website must include accessible light and dark UPAW logos")
+    require("assets/upaw-workflow-art.png" in parser.accessible_images,
+            "Website hero artwork must include alternative text")
     require("google-analytics" not in page.lower() and "googletagmanager" not in page.lower() and
             "plausible.io" not in page.lower(), "Website must not include analytics trackers")
 
