@@ -2,7 +2,7 @@
 
 **One coherent workflow framework for AI agents that need to plan proportionately, act within authority, verify outcomes, and continue safely across sessions.**
 
-[繁體中文](README.zh-TW.md) · [Documentation](docs/README.md) · [Getting started](docs/GETTING_STARTED.md) · [Releases](https://github.com/Misty4119/upaw/releases)
+[Product site](https://misty4119.github.io/upaw/) · [繁體中文](README.zh-TW.md) · [Documentation](docs/README.md) · [Getting started](docs/GETTING_STARTED.md) · [Releases](https://github.com/Misty4119/upaw/releases)
 
 [![CI](https://github.com/Misty4119/upaw/actions/workflows/ci.yml/badge.svg)](https://github.com/Misty4119/upaw/actions/workflows/ci.yml)
 [![Latest release](https://img.shields.io/github/v/release/Misty4119/upaw)](https://github.com/Misty4119/upaw/releases)
@@ -17,6 +17,8 @@ Install the main skill into a project with the community Skills CLI (Node.js 22.
     npx skills add https://github.com/Misty4119/upaw/tree/v4.2.2/skills/universal-persistent-agent-workflow -a codex
 
 For Claude Code, use `-a claude-code`. The CLI installs the self-contained portable skill; it does not install or run the optional Python runtime. See [all installation choices](docs/INSTALLATION.md).
+
+To make it available across projects in both Codex and Claude Code, add `--global --agent codex --agent claude-code` to the command. The Skills CLI selects each host's global skill directory and provides update commands.
 
 To install the full 27-skill plugin in Claude Code (2.1.292+), run:
 
@@ -44,6 +46,7 @@ Then ask your agent to do a real task. UPAW keeps simple work direct and helps s
 | Need | Install | Includes |
 | --- | --- | --- |
 | Use UPAW as an agent skill | `npx skills add https://github.com/Misty4119/upaw/tree/v4.2.2/skills/universal-persistent-agent-workflow -a codex` | Portable instructions, references, assets, license and attribution notice |
+| Install for Codex and Claude Code across projects | `npx skills add https://github.com/Misty4119/upaw/tree/v4.2.2/skills/universal-persistent-agent-workflow --global --agent codex --agent claude-code` | One global install routed to each host's skill directory |
 | Install the full plugin in Claude Code | `claude plugin install upaw --marketplace Misty4119/upaw` | All 27 skills from the repository marketplace; Claude Code 2.1.292+ |
 | Install the full plugin in Codex CLI | `codex plugin marketplace add Misty4119/upaw` then `codex plugin add upaw@upaw` | All 27 skills from the repository marketplace |
 | Use the local CLI from a release | `uvx --from "git+https://github.com/Misty4119/upaw.git@v4.2.2" upaw --help` | Python CLI and bundled portable resources |

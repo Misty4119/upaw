@@ -10,7 +10,8 @@ are reconstructed.
 1. Choose the version from the actual compatibility and behavior changes.
 2. Update version metadata in the Python package, root skill, portable docs,
    component skills, catalog, plugin manifest, and changelog.
-3. Add release notes under `docs/releases/` and update user-facing docs.
+3. Add release notes under `docs/releases/` and update user-facing docs,
+   including the version-pinned install commands in `site/index.html`.
 4. Run unit tests, routing/evaluation fixtures, validator, and platform CI.
 5. Build with `--refresh-manifest`; review every path added or removed from the
    inventory and inspect `MANIFEST.json`.

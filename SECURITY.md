@@ -25,3 +25,12 @@ authenticate host identity, create an operating-system sandbox, authorize
 external effects, or provide a remote service. Review the host's permissions
 and the [security and authority model](docs/05-security-authority.md) before
 enabling local command execution or integrating an external executor.
+
+## Automated code analysis
+
+GitHub CodeQL default setup analyzes the repository's Python and GitHub Actions
+code. Review current findings in
+[GitHub code scanning](https://github.com/Misty4119/upaw/security/code-scanning).
+CodeQL does not evaluate skill instructions, model behavior, licensing,
+package provenance, or the host's permissions; those require separate review
+and verification.

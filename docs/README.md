@@ -1,5 +1,8 @@
 # Documentation
 
+The [UPAW product site](https://misty4119.github.io/upaw/) is the short public
+overview. This index links to the full technical and maintainer documentation.
+
 ## Start here
 
 - [Installation](INSTALLATION.md) — choose portable skill, Python runtime, or

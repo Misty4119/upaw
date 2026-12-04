@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- Adds a bilingual-linked, static GitHub Pages product site with direct project/global install commands and no external analytics scripts.
+- Documents one-command project and global installation to Codex and Claude Code through the existing Skills CLI; does not add a redundant npm installer.
+- Groups the 27 installable skills for Skills.sh discovery and validates the grouping against the source catalog.
+- Enables GitHub CodeQL default setup for Python and GitHub Actions; keeps skill, package, authorization and model behavior review as separate responsibilities.
+
 ## 4.2.2 — 2026-12-04
 
 - Adds repository-hosted Claude Code and Codex/ChatGPT desktop marketplace catalogs that point to the existing 27-skill tree without duplicating skill sources.

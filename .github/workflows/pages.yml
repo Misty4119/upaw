@@ -1,0 +1,45 @@
+name: Deploy product site
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "site/**"
+      - "plugin-assets/upaw-logo*.png"
+      - ".github/workflows/pages.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Assemble the static site
+        shell: bash
+        run: |
+          site_dir="$RUNNER_TEMP/upaw-site"
+          mkdir -p "$site_dir/assets"
+          cp site/index.html site/robots.txt site/sitemap.xml "$site_dir/"
+          cp plugin-assets/upaw-logo.png "$site_dir/assets/upaw-logo.png"
+          cp plugin-assets/upaw-logo-dark.png "$site_dir/assets/upaw-logo-dark.png"
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: ${{ runner.temp }}/upaw-site
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4.0.5

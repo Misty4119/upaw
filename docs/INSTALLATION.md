@@ -25,6 +25,28 @@ The URL pins the release tag and selects only the self-contained skill
 directory. This avoids treating the repository's root `SKILL.md` as the
 installable source package.
 
+To install into both Codex and Claude Code for the current project, pass both
+agent names:
+
+```sh
+npx skills add https://github.com/Misty4119/upaw/tree/v4.2.2/skills/universal-persistent-agent-workflow -a codex -a claude-code
+```
+
+Add `--global` to make the skill available across your projects instead of
+installing it under the current project:
+
+```sh
+npx skills add https://github.com/Misty4119/upaw/tree/v4.2.2/skills/universal-persistent-agent-workflow --global -a codex -a claude-code
+```
+
+The Skills CLI currently maps Codex's global skill directory to
+`~/.agents/skills/` and Claude Code's to `~/.claude/skills/`. Let the CLI
+manage those host-specific paths rather than copying the files by hand. Use
+`npx skills update --global` to update global installs. See the CLI's current
+[supported-agent path table](https://github.com/vercel-labs/skills/blob/main/docs/agents.md)
+and [command reference](https://github.com/vercel-labs/skills/blob/main/docs/commands.md)
+for options and any changes to host mappings.
+
 The 26 focused component skills can also be installed individually, for
 example:
 

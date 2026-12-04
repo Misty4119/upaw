@@ -87,6 +87,11 @@
       "bytes": 3377
     },
     {
+      "path": ".github/workflows/pages.yml",
+      "sha256": "e5c97309537014baf2a0f1b2d6699710b49b399402b3d5087e351b266b4c79cc",
+      "bytes": 1357
+    },
+    {
       "path": ".github/workflows/release.yml",
       "sha256": "4815ccd3ef398b7ff30fc071c7a8a76df339f45357a6937e4d264adb10ffe646",
       "bytes": 4213
@@ -98,8 +103,8 @@
     },
     {
       "path": "CHANGELOG.md",
-      "sha256": "8a18ad64fe2bc2813c1d7152f3530c15593c885135272a3e248b70a5d43d3bac",
-      "bytes": 6919
+      "sha256": "444a587fb0521c561aabe0fb648b5219b950d3535a0cb9b956e5be7cc8c1147b",
+      "bytes": 7503
     },
     {
       "path": "CODE_OF_CONDUCT.md",
@@ -108,8 +113,8 @@
     },
     {
       "path": "CONTRIBUTING.md",
-      "sha256": "41069067cd29d6622cb0be411b61fafbaa4febef706d9efab545bbc6c18083cd",
-      "bytes": 1768
+      "sha256": "5d13c0158de70df967fb2db38c25fec5b3e823e3a2623b711f482e6e123d379e",
+      "bytes": 2001
     },
     {
       "path": "LICENSE",
@@ -138,18 +143,18 @@
     },
     {
       "path": "README.md",
-      "sha256": "da5d24dfb39ecfde1c3b29afe3682ac8f9458ef26dc4d49bc2f588d52dcba608",
-      "bytes": 7140
+      "sha256": "2cfd5922b62969f05f934a9a223851e5d02f16645afc6cc740ccb5b421bf7812",
+      "bytes": 7679
     },
     {
       "path": "README.zh-TW.md",
-      "sha256": "cbd456bcdd634eb75532c8cd9e03ec5531eaeaadd41ceb3cd37b73e4e700610e",
-      "bytes": 6736
+      "sha256": "2d06b3c2a8c36c495297598d3d6e1403818d915b8a749483ebcb349035b142b6",
+      "bytes": 7267
     },
     {
       "path": "SECURITY.md",
-      "sha256": "b5547748282ed2398404c0b4f0c36481df49b9d1a00b9dd700e8589f7a1e0b0f",
-      "bytes": 1108
+      "sha256": "9933e502dd3b17849551832cbce4eb2ab18303a93922687d9d9d1634ce0242fa",
+      "bytes": 1499
     },
     {
       "path": "SKILL.md",
@@ -493,23 +498,23 @@
     },
     {
       "path": "docs/INSTALLATION.md",
-      "sha256": "4074abae108f83d592ff58286685a56e993a352eddf72007900b1fa0301f8dc8",
-      "bytes": 6182
+      "sha256": "46d20fd1222e9c7edb41c31d0825d0117288e8749ba2eb281139d1a956fe0fec",
+      "bytes": 7200
     },
     {
       "path": "docs/README.md",
-      "sha256": "998ea6f7640f28890412c14a4c028f1a1cff1b687372c6300e168b8065e17183",
-      "bytes": 1451
+      "sha256": "94e3b8f485c37f591b9ac079a0805c2bb2487205f3b27ac3cff357e31f1b9f9d",
+      "bytes": 1610
     },
     {
       "path": "docs/RELEASING.md",
-      "sha256": "a8159772e67b0855b8f0d1b8feb41b66e52245422bf58c01f3f8de1638e37158",
-      "bytes": 1425
+      "sha256": "8cd6238bce1ce10a3d95b25dea1cbc265b3dd8431697674ad96800db0fdc2bae",
+      "bytes": 1496
     },
     {
       "path": "docs/RESEARCH_AND_COMPATIBILITY.md",
-      "sha256": "1e8b6b659bbab5fe81631fa8241e85479254cbded2d9be7314e4231a2a0db157",
-      "bytes": 5456
+      "sha256": "c8dfb7f5986e563d1ff5098d71add50f10a9acffbba6306ae3016b1640aa4e09",
+      "bytes": 6255
     },
     {
       "path": "docs/VERIFICATION.md",
@@ -767,6 +772,11 @@
       "bytes": 2231
     },
     {
+      "path": "research/distribution_ecosystem_review_2026-12-04.md",
+      "sha256": "5562e0dae7df8329fafcca114f484a62eb711ba0e479786c01b2df604b5a059e",
+      "bytes": 4235
+    },
+    {
       "path": "research/ecosystem_review.md",
       "sha256": "1850219806d8ade410ee2af634a5905c9053b08993562db034fdb7728dc95275",
       "bytes": 7481
@@ -968,8 +978,28 @@
     },
     {
       "path": "scripts/validate_package.py",
-      "sha256": "b31cd2a9c531513ddeb2bb53d14769d7d2dd0cbdbcfc08c982948ec6e895558a",
-      "bytes": 10167
+      "sha256": "08cafed7c1f7cebf6c340b5f38b6cf24d90904cb4538d72dffe7fffdc7004704",
+      "bytes": 13333
+    },
+    {
+      "path": "site/index.html",
+      "sha256": "1a41ceb72ad9f093392348de69fa204166bcb2ffe71db0229dc1530526120469",
+      "bytes": 18714
+    },
+    {
+      "path": "site/robots.txt",
+      "sha256": "d19942e6d46fcaf3a00dffdb8a2d6681402bc36eb5173cca9a5b02b6aca3d598",
+      "bytes": 77
+    },
+    {
+      "path": "site/sitemap.xml",
+      "sha256": "e2c6ebc41c21e8d62b586a19ac6ada002f887700c3a478824e9eb7294c5463eb",
+      "bytes": 176
+    },
+    {
+      "path": "skills.sh.json",
+      "sha256": "93847a78449f91e278df1e99525f6e11d4f047a41b86a4f260f070c5fab0582d",
+      "bytes": 1908
     },
     {
       "path": "skills/catalog.json",
@@ -2578,8 +2608,8 @@
     },
     {
       "path": "src/upaw/distribution.py",
-      "sha256": "f451df7f11c9e2547ddcd95abcc94bc5428da518c0a01f5b214b5344bbd776b3",
-      "bytes": 19468
+      "sha256": "c4f34ee30b028c337c5b040def52cf879130327b031522e1545e2d44264cb9d2",
+      "bytes": 19485
     },
     {
       "path": "src/upaw/durable.py",

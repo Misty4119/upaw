@@ -10,9 +10,17 @@ linked official documentation for current behavior.
   The spec recommends keeping the entry under 500 lines and loading supporting
   files progressively. See the [Agent Skills specification](https://agentskills.io/specification).
 - **Skills CLI:** `npx skills add` is a practical GitHub-based distribution
-  path for supported agents such as Codex and Claude Code. UPAW documents the
-  CLI's own Node.js requirement and telemetry controls. See the
-  [Skills CLI repository](https://github.com/vercel-labs/skills).
+  path for supported agents such as Codex and Claude Code. It supports both
+  project and global scope; UPAW documents the CLI's own Node.js requirement,
+  host mappings and telemetry controls. See the
+  [Skills CLI repository](https://github.com/vercel-labs/skills), its
+  [agent paths](https://github.com/vercel-labs/skills/blob/main/docs/agents.md)
+  and the dated
+  [distribution ecosystem review](../research/distribution_ecosystem_review_2026-12-04.md).
+- **Skills.sh:** the root `skills.sh.json` groups UPAW's 27 installable entries
+  by workflow area. This only affects the directory page if the repository is
+  indexed; it does not change installation behavior. See the
+  [customization guide](https://www.skills.sh/docs/customize).
 - **Agent Plugins:** UPAW includes a v1.0.0 `plugin.json` and fixed `skills/`
   location, plus repository-hosted Claude Code and Codex marketplace catalogs.
   These self-managed catalogs are not official Anthropic/OpenAI directory
@@ -56,6 +64,7 @@ linked official documentation for current behavior.
 | Provide Python wheel/sdist as release assets, not PyPI | The CLI remains installable from a version tag; publishing to PyPI adds account and supply-chain operations with no current need. |
 | Keep marketplace catalogs in the repository; do not add an MCP server | UPAW has no live remote service. Repository marketplaces provide native installs; no official vendor-directory listing is claimed. |
 | Require an explicit manifest refresh for new files | Prevents local reports or notes from silently entering a release when a package is rebuilt. |
+| Use a small static GitHub Pages site and CodeQL default setup | A clear product entry point and low-maintenance Python/Actions scanning add value without a site generator or custom CodeQL workflow. Neither guarantees search traffic or validates skill behavior. |
 
 ## Verified compatibility scope
 
