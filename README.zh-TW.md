@@ -2,7 +2,7 @@
 
 **為 AI Agent 提供一套一致的工作流程框架：依比例規劃、在授權範圍內執行、驗證結果，並安全地跨工作階段延續。**
 
-[English](README.md) · [文件索引](docs/README.md) · [快速入門](docs/GETTING_STARTED.md) · [發行版本](https://github.com/Misty4119/upaw/releases)
+[產品網站](https://misty4119.github.io/upaw/) · [English](README.md) · [文件索引](docs/README.md) · [快速入門](docs/GETTING_STARTED.md) · [發行版本](https://github.com/Misty4119/upaw/releases)
 
 [![CI](https://github.com/Misty4119/upaw/actions/workflows/ci.yml/badge.svg)](https://github.com/Misty4119/upaw/actions/workflows/ci.yml)
 [![Latest release](https://img.shields.io/github/v/release/Misty4119/upaw)](https://github.com/Misty4119/upaw/releases)
@@ -17,6 +17,8 @@ UPAW 是具有統一工作流程模型的獨立產品，不是互不相關技能
     npx skills add https://github.com/Misty4119/upaw/tree/v4.2.2/skills/universal-persistent-agent-workflow -a codex
 
 Claude Code 請改用 `-a claude-code`。此 CLI 會安裝可獨立使用的可攜式技能，不會安裝或執行選用的 Python Runtime。其他方式請見[安裝指南](docs/INSTALLATION.md)。
+
+若要讓 Codex 與 Claude Code 在所有專案都能使用，可在指令加入 `--global --agent codex --agent claude-code`。Skills CLI 會選擇各 Host 的全域技能目錄，並提供更新指令。
 
 若要在 Claude Code 安裝完整 27 技能 Plugin（需 Claude Code 2.1.292 以上），請執行：
 
@@ -44,6 +46,7 @@ Codex CLI 請先新增 Repository Marketplace，再安裝 Plugin：
 | 需求 | 安裝方式 | 內容 |
 | --- | --- | --- |
 | 將 UPAW 用作 Agent Skill | `npx skills add https://github.com/Misty4119/upaw/tree/v4.2.2/skills/universal-persistent-agent-workflow -a codex` | 可攜式指令、參考資料、資源、授權與來源標註 |
+| 讓 Codex 與 Claude Code 在所有專案都能使用 | `npx skills add https://github.com/Misty4119/upaw/tree/v4.2.2/skills/universal-persistent-agent-workflow --global --agent codex --agent claude-code` | 一次全域安裝，由 CLI 寫入各 Host 的技能目錄 |
 | 在 Claude Code 安裝完整 Plugin | `claude plugin install upaw --marketplace Misty4119/upaw` | Repository Marketplace 提供 27 個技能；需 Claude Code 2.1.292 以上 |
 | 在 Codex CLI 安裝完整 Plugin | `codex plugin marketplace add Misty4119/upaw`，再執行 `codex plugin add upaw@upaw` | Repository Marketplace 提供 27 個技能 |
 | 從發行版本使用本機 CLI | `uvx --from "git+https://github.com/Misty4119/upaw.git@v4.2.2" upaw --help` | Python CLI 與內含的可攜式資源 |

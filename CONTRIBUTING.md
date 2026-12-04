@@ -12,10 +12,14 @@ evidence-grounded behavior.
    Chinese documentation when the user-facing contract changes.
 4. Update `CHANGELOG.md` for user-visible behavior, compatibility, or packaging
    changes.
-5. If adding a file intended for a release, rebuild the reviewed file inventory
+5. If adding or renaming a skill, update `skills.sh.json` and keep every
+   installable skill in exactly one grouping.
+6. If changing the product page, keep its copy commands version-pinned and
+   update them when cutting a release.
+7. If adding a file intended for a release, rebuild the reviewed file inventory
    with `python scripts/build_release.py --refresh-manifest --output <new-zip>`.
    Review `MANIFEST.json` before building again without the refresh flag.
-6. Run the tests, evaluation fixtures, and package validator described in
+8. Run the tests, evaluation fixtures, and package validator described in
    [Development](docs/DEVELOPMENT.md).
 
 ## Pull request expectations

@@ -1,0 +1,63 @@
+{
+  "$schema": "https://skills.sh/schemas/skills.sh.schema.json",
+  "notGrouped": "bottom",
+  "groupings": [
+    {
+      "title": "Core workflow",
+      "description": "The universal entry point and the rules that keep the workflow proportionate and authorized.",
+      "skills": [
+        "universal-persistent-agent-workflow",
+        "upaw-adaptive-routing",
+        "upaw-constitution",
+        "upaw-planning"
+      ]
+    },
+    {
+      "title": "Research and evidence",
+      "description": "Investigate questions, work with data and test whether important outcomes are supported.",
+      "skills": [
+        "upaw-deep-research",
+        "upaw-evidence",
+        "upaw-pattern-audit",
+        "upaw-pattern-data",
+        "upaw-pattern-experiment",
+        "upaw-pattern-research",
+        "upaw-scientific-research"
+      ]
+    },
+    {
+      "title": "Build and debug",
+      "description": "Design and deliver bounded software changes, diagnose failures and migrate safely.",
+      "skills": [
+        "upaw-engineering",
+        "upaw-pattern-build",
+        "upaw-pattern-debug",
+        "upaw-pattern-migrate",
+        "upaw-pattern-patch"
+      ]
+    },
+    {
+      "title": "Continuity and operations",
+      "description": "Carry authorized work across sessions and operate tools, monitors and incident response deliberately.",
+      "skills": [
+        "upaw-project-context",
+        "upaw-recovery",
+        "upaw-pattern-recover",
+        "upaw-pattern-monitor",
+        "upaw-pattern-incident",
+        "upaw-tool-bridge"
+      ]
+    },
+    {
+      "title": "Creative and specialized work",
+      "description": "Answer, explore and create with the right amount of process for the task.",
+      "skills": [
+        "upaw-pattern-answer",
+        "upaw-pattern-creative",
+        "upaw-pattern-explore",
+        "upaw-media-production",
+        "upaw-skill-evolution"
+      ]
+    }
+  ]
+}

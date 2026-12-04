@@ -10,6 +10,7 @@ from pathlib import Path
 import re
 import sys
 import tomllib
+from html.parser import HTMLParser
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
@@ -50,9 +51,69 @@ def _bundle_parity(members):
     return len(expected)
 
 
+class _SiteInventory(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.title = False
+        self.description = False
+        self.logo_sources = set()
+
+    def handle_startendtag(self, tag, attrs):
+        self.handle_starttag(tag, attrs)
+
+    def handle_data(self, data):
+        if data.strip() and self._tag == "title":
+            self.title = True
+
+    def handle_starttag(self, tag, attrs):
+        self._tag = tag
+        values = dict(attrs)
+        if tag == "meta" and values.get("name", "").lower() == "description":
+            self.description = bool(values.get("content", "").strip())
+        if tag == "img" and values.get("alt", "").strip():
+            source = values.get("src", "")
+            if source.startswith("assets/"):
+                self.logo_sources.add(source)
+        if tag == "source":
+            source = values.get("srcset", "").split(",", 1)[0].strip().split(" ", 1)[0]
+            if source.startswith("assets/"):
+                self.logo_sources.add(source)
+
+
+def _validate_discovery_assets(members):
+    config = strict_json(members["skills.sh.json"].decode("utf-8"))
+    require(isinstance(config, dict) and
+            config.get("$schema") == "https://skills.sh/schemas/skills.sh.schema.json" and
+            config.get("notGrouped") == "bottom" and isinstance(config.get("groupings"), list),
+            "Invalid skills.sh grouping configuration")
+    grouped = []
+    for grouping in config["groupings"]:
+        require(isinstance(grouping, dict) and isinstance(grouping.get("title"), str) and
+                grouping["title"].strip() and isinstance(grouping.get("skills"), list) and
+                bool(grouping["skills"]), "Invalid skills.sh grouping entry")
+        grouped.extend(grouping["skills"])
+    expected = {Path(entry["path"]).parent.name for entry in catalog()["skills"]}
+    expected.add(PACKAGE)
+    require(len(grouped) == len(set(grouped)) and set(grouped) == expected,
+            "skills.sh groupings must cover each installable skill exactly once")
+
+    page = members["site/index.html"].decode("utf-8")
+    parser = _SiteInventory()
+    parser.feed(page)
+    require("<html lang=\"en\">" in page and "<title>" in page and parser.title and
+            parser.description, "Website must declare English language, title and description")
+    require(f"tree/v{VERSION}/skills/{PACKAGE}" in page and f"UPAW v{VERSION}" in page,
+            "Website install links and version label must match the current package version")
+    require(parser.logo_sources == {"assets/upaw-logo.png", "assets/upaw-logo-dark.png"},
+            "Website must include accessible light and dark UPAW logos")
+    require("google-analytics" not in page.lower() and "googletagmanager" not in page.lower() and
+            "plausible.io" not in page.lower(), "Website must not include analytics trackers")
+
+
 def validate():
     count = verify_manifest(ROOT)
     members = {path.relative_to(ROOT).as_posix(): path.read_bytes() for path in collect_source(ROOT)}
+    _validate_discovery_assets(members)
     root_name = _frontmatter((ROOT / "SKILL.md").read_text(encoding="utf-8"), "SKILL.md", root=True)
     names = {root_name}
     skills = catalog()["skills"]
@@ -134,7 +195,9 @@ def validate():
                 primary_path, "research/ecosystem_review.md",
                 ".agents/plugins/marketplace.json", ".claude-plugin/plugin.json",
                 ".claude-plugin/marketplace.json",
-                ".github/workflows/ci.yml", ".github/workflows/release.yml")
+                ".github/workflows/ci.yml", ".github/workflows/release.yml",
+                ".github/workflows/pages.yml", "site/index.html", "site/robots.txt", "site/sitemap.xml",
+                "skills.sh.json", "research/distribution_ecosystem_review_2026-12-04.md")
     for rel in required:
         require(rel in members, f"Required v4.2 resource missing: {rel}")
     bundled_count = _bundle_parity(members)
