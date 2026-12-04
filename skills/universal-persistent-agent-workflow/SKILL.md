@@ -3,10 +3,10 @@ name: universal-persistent-agent-workflow
 description: Coordinate complex, uncertain or continuing agent work with proportionate planning, evidence, recovery and governed improvement. Use simple direct execution for small requests. Portable edition without a runtime.
 license: Apache-2.0
 metadata:
-  version: "4.2.2"
+  version: "4.2.3"
 ---
 
-# UPAW 4.2.2 — Portable Agent Instructions
+# UPAW 4.2.3 — Portable Agent Instructions
 
 Use these instructions in a host that supports plain text but not the complete UPAW runtime. They are self-contained; the linked references are optional detail. They create no tools, permission, storage, workers or scheduled execution.
 

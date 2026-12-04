@@ -3,7 +3,7 @@ name: upaw-media-production
 description: Coordinate scripts, visuals, audio, timelines and rendered media with source lineage, technical checks and scoped creative acceptance.
 license: Apache-2.0
 metadata:
-  version: "4.2.2"
+  version: "4.2.3"
 ---
 
 # S3 — Media production

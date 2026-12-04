@@ -1,7 +1,7 @@
 {
   "name": "upaw",
   "displayName": "Universal Persistent Agent Workflow",
-  "version": "4.2.2",
+  "version": "4.2.3",
   "description": "A portable workflow framework for persistent AI agents, combining adaptive planning, evidence, recovery and governed improvement.",
   "icon": "./plugin-assets/upaw-logo.png",
   "documentationUrl": "https://github.com/Misty4119/upaw/blob/main/docs/README.md",

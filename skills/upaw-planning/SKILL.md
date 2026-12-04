@@ -3,7 +3,7 @@ name: upaw-planning
 description: Plan substantial or continuing work as bounded outcomes, dependencies, uncertainty-reducing actions and acceptance contracts.
 license: Apache-2.0
 metadata:
-  version: "4.2.2"
+  version: "4.2.3"
 ---
 
 # S1 — Planning and strategic choice

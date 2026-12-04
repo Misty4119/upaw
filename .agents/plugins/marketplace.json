@@ -9,7 +9,7 @@
       "source": {
         "source": "url",
         "url": "https://github.com/Misty4119/upaw.git",
-        "ref": "v4.2.2"
+        "ref": "v4.2.3"
       },
       "policy": {
         "installation": "AVAILABLE",

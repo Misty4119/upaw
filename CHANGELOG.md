@@ -2,12 +2,26 @@
 
 ## Unreleased
 
-- Adds a bilingual-linked, static GitHub Pages product site with direct project/global install commands and no external analytics scripts.
-- Documents one-command project and global installation to Codex and Claude Code through the existing Skills CLI; does not add a redundant npm installer.
-- Groups the 27 installable skills for Skills.sh discovery and validates the grouping against the source catalog.
-- Enables GitHub CodeQL default setup for Python and GitHub Actions; keeps skill, package, authorization and model behavior review as separate responsibilities.
-- Makes each GitHub Pages deployment artifact unique to its workflow attempt so a retry cannot select duplicate site bundles.
-- Links the verified UPAW Skills.sh community page and its live install-count badge; updates the Pages deploy action to its Node.js 24 release.
+No unreleased changes.
+
+## 4.2.3 — 2026-12-04
+
+- Adds a root Gemini CLI extension manifest so Gemini can install UPAW's existing 27-skill tree from a pinned Git tag; Gallery indexing remains crawler-dependent.
+- Documents and validates native GitHub Copilot CLI installation with version-pinned `gh skill` commands, and adds a consent-gated VS Code plugin deep link.
+- Expands the bilingual product site with native host install options, copy controls and clearer preview/indexing status; adds keyboard skip navigation and visible focus states.
+- Adds a branded 1200×630 social preview image for Open Graph and large-image link cards, with release validation of its dimensions and deployment path.
+- Adds a bilingual static GitHub Pages product site with direct project/global install commands and no external analytics scripts.
+- Documents one-command project and global installation to Codex and Claude Code through the existing Skills CLI; avoids a redundant npm wrapper.
+- Groups the 27 installable skills for Skills.sh discovery and validates each grouping against the source catalog.
+- Enables GitHub CodeQL default setup for Python and GitHub Actions; keeps skill, package, authorization, and model behavior review as separate responsibilities.
+- Makes Pages deployment artifacts unique to each workflow attempt so retries cannot select duplicate site bundles.
+- Links the verified UPAW Skills.sh community listing and install-count badge; updates the Pages deploy action to its Node.js 24 release.
+- Adds release-level packaging checks for the Gemini extension manifest and advertised installer commands; the workflow model and runtime schema stay unchanged.
+- Requires local-command claims from both built-in and external worker paths to receive one exact `--job-id` together with `--allow-local-commands`; this narrows the selected target but does not provide sandboxing or authenticated authorization.
+- Directs local command stdout and stderr to the null device, avoiding unbounded in-memory capture and accidental output persistence; results still require independent verification.
+- Applies per-file and aggregate size limits to managed source installs before hashing or copying, reducing disk exhaustion risk from oversized package trees.
+- Clarifies that optional Skills CLI installation may transmit anonymous third-party telemetry and documents its opt-out settings.
+- Does not publish to PyPI, submit to third-party directories with additional contribution terms, or claim a completed OpenAI/Anthropic directory listing.
 
 ## 4.2.2 — 2026-12-04
 

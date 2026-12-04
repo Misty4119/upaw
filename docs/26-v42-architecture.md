@@ -84,9 +84,16 @@ is cancelled are not executed, and a claimed job is checked again before executi
 Cancellation is not rollback: a local command or provider request that already
 started may still have effects. Preserve uncertain state and reconcile it. Leases
 and epochs prevent stale local commits, not duplicate provider effects. Local command
-execution still lacks OS sandboxing, descendant containment and bounded stdout/stderr
-capture; run untrusted workloads only inside a host-supplied sandbox with resource
-limits. The command executor is optional and disabled unless explicitly selected.
+execution still lacks OS sandboxing and descendant containment; stdout/stderr are
+directed to the null device to avoid buffering potentially sensitive or unlimited
+output. Run untrusted workloads only inside a host-supplied sandbox with resource
+limits. In v4.2.3, the built-in `worker-once` path also requires the operator to
+inspect a job and select its exact `--job-id` together with
+`--allow-local-commands`; a broad opt-in no longer selects an arbitrary queued
+command. `worker-claim` applies the same exact-ID requirement when an external
+worker is allowed to claim commands. This is target selection, not authenticated
+authorization or a sandbox. The command executor is optional and disabled unless
+explicitly selected.
 
 ## Compatibility
 

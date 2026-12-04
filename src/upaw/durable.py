@@ -114,11 +114,14 @@ def _expire(s):
         s.event('runtime.job.expired',r['id'],{'from':'leased','to':target,'epoch':r['epoch']})
 
 
-def claim_job(s, owner, *, allow_commands=False, ttl_seconds=900):
+def claim_job(s, owner, *, allow_commands=False, ttl_seconds=900, job_id=None):
     ensure_runtime(s)
     require(isinstance(owner,str) and 1 <= len(owner) <= 100 and all(c.isascii() and (c.isalnum() or c in '._-') for c in owner),'Invalid owner')
     require(type(ttl_seconds) is int and 1 <= ttl_seconds <= 3600,'Invalid lease TTL')
     require(type(allow_commands) is bool, 'Command opt-in must be a boolean')
+    require(job_id is None or (isinstance(job_id, str) and 1 <= len(job_id) <= 100), 'Invalid job ID')
+    require(not allow_commands or job_id is not None,
+            'Select one exact job ID before claiming local-command work')
     with s.tx():
         _expire(s)
         cancelled = s.conn.execute("SELECT j.id FROM runtime_jobs j JOIN tasks t ON t.id=j.task_id WHERE j.state='queued' AND t.state IN ('completed','cancelled')").fetchall()
@@ -126,7 +129,8 @@ def claim_job(s, owner, *, allow_commands=False, ttl_seconds=900):
             s.conn.execute("UPDATE runtime_jobs SET state='cancelled',error=?,updated_at=? WHERE id=? AND state='queued'",
                            ('Parent task is terminal; job was not executed', now(), stopped['id']))
             s.event('runtime.job.cancelled', stopped['id'], {'reason':'Parent task is terminal; no execution'})
-        row = s.conn.execute("SELECT j.* FROM runtime_jobs j JOIN tasks t ON t.id=j.task_id WHERE j.state='queued' AND t.state NOT IN ('completed','cancelled') AND (?=1 OR j.kind='file-sha256') ORDER BY j.created_at,j.id LIMIT 1",(int(allow_commands),)).fetchone()
+        row = s.conn.execute("SELECT j.* FROM runtime_jobs j JOIN tasks t ON t.id=j.task_id WHERE j.state='queued' AND t.state NOT IN ('completed','cancelled') AND (?=1 OR j.kind='file-sha256') AND (? IS NULL OR j.id=?) ORDER BY j.created_at,j.id LIMIT 1",
+                             (int(allow_commands),job_id,job_id)).fetchone()
         if row is None: return {'ok':True,'claimed':False,'note':'No eligible job; commands require operator execution opt-in'}
         if row['attempts'] >= row['max_attempts']:
             s.conn.execute('UPDATE runtime_jobs SET state=?,updated_at=? WHERE id=?',('failed',now(),row['id']))
@@ -173,10 +177,14 @@ def finish_claim(s, jid, owner, epoch, state, payload):
     return {'ok':state in ('checked','awaiting_review'),'job_id':jid,'state':state,'result':payload}
 
 
-def run_once(s, *, owner='local-operator', allow_commands=False):
-    """Execute one eligible job locally. Command mode is an explicit non-sandboxed operator opt-in."""
+def run_once(s, *, owner='local-operator', allow_commands=False, job_id=None):
+    """Execute one eligible job. Local commands require an explicit job ID and non-sandboxed opt-in."""
     ensure_runtime(s)
-    claim=claim_job(s,owner,allow_commands=allow_commands,ttl_seconds=900)
+    if allow_commands and job_id is None:
+        return {'ok':True,'claimed':False,
+                'note':'Local commands remain queued; inspect one with job-show, then select its exact ID with --job-id and --allow-local-commands'}
+    claim=claim_job(s,owner,allow_commands=allow_commands and job_id is not None,
+                    ttl_seconds=900,job_id=job_id)
     if not claim['claimed']:return claim
     job=claim['job'];spec=job['spec'];jid=job['id'];epoch=job['epoch']
     # Cancellation after claim but before execution is still actionable. Once a
@@ -202,11 +210,10 @@ def run_once(s, *, owner='local-operator', allow_commands=False):
             # No arbitrary per-job environment overrides; no shell parsing.
             env={k:os.environ[k] for k in ('PATH','SYSTEMROOT','WINDIR','TMPDIR','TEMP','LANG','LC_ALL') if k in os.environ}
             result=subprocess.run(spec['argv'], cwd=s.root, env=env, shell=False, stdin=subprocess.DEVNULL,
-                                  capture_output=True, timeout=spec['timeout_seconds'], check=False)
-            payload={'returncode':result.returncode,'stdout_sha256':digest(result.stdout),
-                     'stderr_sha256':digest(result.stderr), 'stdout_bytes':len(result.stdout),
-                     'stderr_bytes':len(result.stderr),
-                     'note':'Output deliberately omitted to avoid persisting secret values; independently verify acceptance'}
+                                  stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+                                  timeout=spec['timeout_seconds'], check=False)
+            payload={'returncode':result.returncode,
+                     'note':'stdout and stderr were discarded; independently verify acceptance'}
             state='awaiting_review' if result.returncode==0 else 'failed'
             if result.returncode:payload['error']=f'Command exit code {result.returncode}'
     except subprocess.TimeoutExpired:

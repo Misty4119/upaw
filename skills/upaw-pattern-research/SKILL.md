@@ -3,7 +3,7 @@ name: upaw-pattern-research
 description: Answer a research question with source-grounded claims, contradiction handling and an explicit decision or bounded synthesis.
 license: Apache-2.0
 metadata:
-  version: "4.2.2"
+  version: "4.2.3"
 ---
 
 # S2 — Research pattern

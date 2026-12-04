@@ -3,7 +3,7 @@ name: upaw-pattern-data
 description: Transform or analyze data with source lineage, explicit assumptions, reconciliation and appropriate uncertainty.
 license: Apache-2.0
 metadata:
-  version: "4.2.2"
+  version: "4.2.3"
 ---
 
 # S2 — Data pattern

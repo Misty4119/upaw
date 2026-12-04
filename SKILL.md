@@ -4,11 +4,11 @@ description: Adaptive workflow control for complex, uncertain, multi-step or con
 license: Apache-2.0
 metadata:
   short-description: Adaptive work, evidence, recovery and governed improvement
-  release: "4.2.2"
-  version: "4.2.2"
+  release: "4.2.3"
+  version: "4.2.3"
 ---
 
-# UPAW 4.2.2 — Adaptive, Evidence-Grounded Work
+# UPAW 4.2.3 — Adaptive, Evidence-Grounded Work
 
 Use as portable Markdown, with optional Python 3.11+ standard-library CLI and local SQLite. No model, network, scheduler, sandbox or remote privileges are bundled.
 

@@ -15,7 +15,8 @@ import re
 from datetime import datetime, timezone
 from pathlib import Path
 from .core import WorkflowError, require, canonical, file_digest, json_object, VERSION
-from .distribution import IGNORED
+from .distribution import (IGNORED, MAX_ARCHIVE_BYTES, MAX_MEMBER_BYTES,
+                           _is_historical_single_skill_archive)
 
 SKILL_NAME='universal-persistent-agent-workflow'
 MARKETPLACE_METADATA='.agents/plugins/marketplace.json'
@@ -108,6 +109,9 @@ def _copy_source(source:Path,stage:Path):
             return [n for n in names if n!='marketplace.json']
         if relative=='docs/superpowers':
             return [n for n in names if n=='plans']
+        if relative=='distributions':
+            return [n for n in names if _is_historical_single_skill_archive(Path(relative)/n)
+                    or n in omit or n.endswith('.egg-info') or n.endswith('.pyc') or n.endswith('.pyo')]
         return [n for n in names if n in omit or n.endswith('.egg-info') or n.endswith('.pyc') or n.endswith('.pyo')]
     shutil.copytree(source,stage,ignore=ignore,symlinks=False)
 
@@ -123,6 +127,8 @@ def verify_source_package(source:Path):
     entries=m.get('files')
     require(isinstance(entries,list) and 1 <= len(entries) <= 10000,'Manifest must contain a bounded nonempty file list')
     expected=set()
+    checked_members=[]
+    total_bytes=0
     for entry in entries:
         require(isinstance(entry,dict) and set(entry)=={'path','sha256','bytes'},'Invalid manifest member record')
         rel=entry.get('path')
@@ -131,12 +137,23 @@ def verify_source_package(source:Path):
         require(rel not in expected,'Repeated manifest path')
         require(isinstance(entry.get('sha256'),str) and re.fullmatch('[a-f0-9]{64}',entry['sha256']), 'Invalid manifest digest')
         require(type(entry.get('bytes')) is int and entry['bytes'] >= 0,'Invalid manifest byte count')
+        require(entry['bytes'] <= MAX_MEMBER_BYTES,f'Source member too large: {rel}')
         expected.add(rel)
         candidate=source/rel
         _assert_no_symlink_chain(candidate)
         require(candidate.resolve().is_relative_to(source.resolve()),'Manifest path escapes source')
         require(candidate.is_file() and not candidate.is_symlink(),f'Missing/unsafe package member: {rel}')
-        h,size=file_digest(candidate)
+        size=candidate.stat().st_size
+        require(size <= MAX_MEMBER_BYTES,f'Source member too large: {rel}')
+        total_bytes+=size
+        require(total_bytes <= MAX_ARCHIVE_BYTES,'Source package total size exceeds the installation budget')
+        checked_members.append((rel,candidate,entry,size))
+    # Complete the bounded size preflight for every member before reading any
+    # contents. This prevents a late oversized file from following unnecessary
+    # hashing (and before install starts copying the source tree).
+    for rel,candidate,entry,size in checked_members:
+        h,verified_size=file_digest(candidate)
+        require(verified_size==size,'Package member changed while hashing: ' + rel)
         require(h==entry.get('sha256') and size==entry.get('bytes'),f'Package member altered: {rel}')
     ignore=set(IGNORED)|{'.upaw-local','__pycache__','.pytest_cache','.mypy_cache','.ruff_cache',
                          '.hypothesis','venv'}
@@ -147,6 +164,7 @@ def verify_source_package(source:Path):
         if relative=='docs/superpowers/plans' or relative.startswith('docs/superpowers/plans/'):
             return True
         return (any(part in ignore or part.endswith('.egg-info') for part in path.parts)
+                or _is_historical_single_skill_archive(path)
                 or path.suffix in ('.pyc','.pyo'))
     for p in source.rglob('*'):
         if not ignored_member(p.relative_to(source)):

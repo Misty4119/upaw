@@ -3,7 +3,7 @@ name: upaw-pattern-monitor
 description: Define an authorized recurring observation with freshness, deduplication and stop conditions on a real host scheduler.
 license: Apache-2.0
 metadata:
-  version: "4.2.2"
+  version: "4.2.3"
 ---
 
 # S2 — Monitor pattern

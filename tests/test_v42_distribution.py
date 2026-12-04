@@ -258,6 +258,32 @@ class DistributionTests(unittest.TestCase):
         with self.assertRaises(WorkflowError):
             collect_source(self.root)
 
+    def test_only_the_declared_social_preview_png_is_allowed(self):
+        social = self.root / "site" / "assets" / "upaw-social-card.png"
+        social.parent.mkdir(parents=True)
+        social.write_bytes(b"\x89PNG\r\n\x1a\nfixture")
+        collected = {path.relative_to(self.root).as_posix()
+                     for path in collect_source(self.root, allow_new_files=True)}
+        self.assertIn("site/assets/upaw-social-card.png", collected)
+
+        unexpected = social.with_name("extra-image.png")
+        unexpected.write_bytes(b"not a release image")
+        with self.assertRaises(WorkflowError):
+            collect_source(self.root, allow_new_files=True)
+
+    def test_historical_single_skill_archives_stay_out_of_new_complete_packages(self):
+        old_archive = self.root / "distributions" / "UPAW-v4.2.2-Single-Skill.zip"
+        old_archive.parent.mkdir()
+        old_archive.write_bytes(b"historical published artifact")
+        files = {path.relative_to(self.root).as_posix()
+                 for path in collect_source(self.root, allow_new_files=True)}
+        self.assertNotIn("distributions/UPAW-v4.2.2-Single-Skill.zip", files)
+
+        unexpected = old_archive.with_name("unrelated.zip")
+        unexpected.write_bytes(b"not an approved historical artifact")
+        with self.assertRaises(WorkflowError):
+            collect_source(self.root, allow_new_files=True)
+
     def test_runtime_state_and_python_caches_are_excluded(self):
         (self.root / ".upaw").mkdir()
         (self.root / ".upaw" / "state.sqlite").write_bytes(b"private")

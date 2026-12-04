@@ -35,9 +35,13 @@ privacy policies. UPAW does not control those services.
 Downloading this repository or a release involves GitHub, which may process
 request and account information under [GitHub's Privacy Statement](https://docs.github.com/en/site-policy/privacy-policies/github-privacy-statement).
 The optional Vercel Skills CLI may send anonymous installation telemetry to
-its own service. This telemetry is not operated by UPAW; the CLI documents
-`DISABLE_TELEMETRY=1` and `DO_NOT_TRACK=1` as opt-out settings. See the
-[Skills CLI documentation](https://www.skills.sh/docs).
+its own service. The CLI documentation says telemetry can include the skill
+name, skill files, and a timestamp, and says it does not collect personal or
+device information. This telemetry is not operated by UPAW. The CLI documents
+`DISABLE_TELEMETRY=1` and `DO_NOT_TRACK=1` as opt-out settings; these affect the
+third-party CLI's telemetry behavior, which may change independently of UPAW.
+See the [telemetry details](https://www.skills.sh/docs/cli) and
+[environment settings](https://github.com/vercel-labs/skills/blob/main/docs/troubleshooting.md).
 
 UPAW itself does not sell products, process payments, or collect payment data.
 
@@ -82,8 +86,11 @@ UPAW 技能是由另外選擇的 Agent 宿主載入的指令。宿主、模型�
 
 下載 GitHub 專案或發行檔時，GitHub 可能依其[隱私聲明](https://docs.github.com/en/site-policy/privacy-policies/github-privacy-statement)
 處理請求及帳號資訊。可選的 Vercel Skills CLI 可能將匿名安裝遙測傳送至
-其自有服務；此遙測並非由 UPAW 營運。CLI 文件列出 `DISABLE_TELEMETRY=1`
-及 `DO_NOT_TRACK=1` 停用方式，詳見 [Skills CLI 文件](https://www.skills.sh/docs)。
+其自有服務。CLI 文件指出，遙測可能包含技能名稱、技能檔案及時間戳記，並
+聲明不收集個人或裝置資訊；此遙測並非由 UPAW 營運。CLI 文件列出
+`DISABLE_TELEMETRY=1` 及 `DO_NOT_TRACK=1` 停用方式。此設定控制第三方 CLI
+的遙測行為，可能獨立於 UPAW 而變更。詳見[遙測說明](https://www.skills.sh/docs/cli)
+及[環境設定](https://github.com/vercel-labs/skills/blob/main/docs/troubleshooting.md)。
 
 UPAW 本身不銷售產品、不處理付款，也不收集付款資料。
 

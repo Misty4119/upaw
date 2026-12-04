@@ -3,7 +3,7 @@ name: upaw-pattern-debug
 description: Diagnose a concrete failure, test competing explanations and verify a minimal corrective change.
 license: Apache-2.0
 metadata:
-  version: "4.2.2"
+  version: "4.2.3"
 ---
 
 # S2 — Debug pattern

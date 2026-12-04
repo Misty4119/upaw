@@ -3,7 +3,7 @@ name: upaw-recovery
 description: Recover interrupted, failed or multi-session work by reconciling live state and preserving concise, safe next actions.
 license: Apache-2.0
 metadata:
-  version: "4.2.2"
+  version: "4.2.3"
 ---
 
 # S1 — Recovery and continuity
