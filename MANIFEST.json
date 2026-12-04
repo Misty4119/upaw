@@ -88,8 +88,8 @@
     },
     {
       "path": ".github/workflows/pages.yml",
-      "sha256": "9c53c0e6780eed882dd1f45fc8a8c50fd81fbb6ee2c36ed1d1ef28148e9b16aa",
-      "bytes": 1576
+      "sha256": "a001f9b59d061d916a7350ca34b8ba547d01deab9e5ab7e9c018f8fe49a52263",
+      "bytes": 1772
     },
     {
       "path": ".github/workflows/release.yml",
@@ -143,13 +143,13 @@
     },
     {
       "path": "README.md",
-      "sha256": "1ef8fda557f2fd019a2b888d172d747ff8670406ce21009bca7f0a30b0a858f3",
-      "bytes": 9862
+      "sha256": "08767480d8e58bcd119f795c79d2a47c0c203e65b80a85bbe4b4db663871f908",
+      "bytes": 5499
     },
     {
       "path": "README.zh-TW.md",
-      "sha256": "f15e1bfe5ccba45f213c4a5f87ae70208635d2ca0e1b57bdfcdd25c6579d1d98",
-      "bytes": 9291
+      "sha256": "c1a84fc15f98d7512142697b0025629f08269c33910bb361671476a82cd8999f",
+      "bytes": 5198
     },
     {
       "path": "SECURITY.md",
@@ -507,9 +507,19 @@
       "bytes": 10519
     },
     {
+      "path": "docs/PROMOTION_CHANNEL_RESEARCH.md",
+      "sha256": "1835abbcab12ffc413a1873446a020b5635014a3abff11def24e7248e3f628a6",
+      "bytes": 10315
+    },
+    {
+      "path": "docs/PROMOTION_KIT.md",
+      "sha256": "043b688849fbbf1ca14d2d624bf50ba5a7678b560dd7f895c1be5a24f949a697",
+      "bytes": 10729
+    },
+    {
       "path": "docs/README.md",
-      "sha256": "94e3b8f485c37f591b9ac079a0805c2bb2487205f3b27ac3cff357e31f1b9f9d",
-      "bytes": 1610
+      "sha256": "a2bf95ede0a25f6ad3544d9d33cbeace5c1582d244c3fd592a66ef1d943e8a88",
+      "bytes": 1867
     },
     {
       "path": "docs/RELEASING.md",
@@ -993,18 +1003,58 @@
     },
     {
       "path": "scripts/validate_package.py",
-      "sha256": "b70ff2c211d625b58c9274741daba610b608076f3cd1102b0d6d39623bd04c2a",
-      "bytes": 15889
+      "sha256": "700062135fd9cbb593d6182d4688d1674e2c1f0d275d105c22ba082f5707a7e6",
+      "bytes": 17776
+    },
+    {
+      "path": "site/assets/upaw-overview-15s.mp4",
+      "sha256": "2526b438b8d402d84625bb6a45bcea57b296cbdd2b49076bca69cfcc79b0840c",
+      "bytes": 599183
+    },
+    {
+      "path": "site/assets/upaw-overview-poster.png",
+      "sha256": "98e17f225c3fa928a29eacbc41f5dbab39ec97de57182722dcc44d7cd38ee200",
+      "bytes": 749733
+    },
+    {
+      "path": "site/assets/upaw-overview.en.vtt",
+      "sha256": "f291b205cb23c085245129a9edcdb0dd30e67d40c26660a4d0e16ef87724fe2c",
+      "bytes": 310
+    },
+    {
+      "path": "site/assets/upaw-overview.zh-TW.vtt",
+      "sha256": "258635c1aa466384cfb9e204fa9da64f875df6b814ffad2f894f248dc1239248",
+      "bytes": 333
     },
     {
       "path": "site/assets/upaw-social-card.png",
-      "sha256": "f2a4622a49610cdf83d661c17472ff9985aaf3c559e0a14a0b72c5f68483ac75",
-      "bytes": 340666
+      "sha256": "9170260a9b2bcfde007de163bf94ff51897a9320ef8dc890f762d8208f8805b5",
+      "bytes": 666739
+    },
+    {
+      "path": "site/assets/upaw-workflow-art.png",
+      "sha256": "df71eb29ee937188c91b25b0bf5a33e132116eee057305b9ee56d624504287c7",
+      "bytes": 1583158
+    },
+    {
+      "path": "site/assets/upaw-workflow-diagram.png",
+      "sha256": "62e4de5485f5c683a6cd66fe53d13af9b32403ad9278fd0042ef1958619ccba1",
+      "bytes": 51915
+    },
+    {
+      "path": "site/assets/upaw-workflow-diagram.zh-TW.png",
+      "sha256": "6fa47cfeb9a7cf115d8b69c1419c03dc266ba6e535d9c577f714cbcccad6673f",
+      "bytes": 75606
     },
     {
       "path": "site/index.html",
-      "sha256": "ebb7d85f45c749a5f6f26aa594c0535e9035909aa835b5a3ef7173dd85afa0e9",
-      "bytes": 23061
+      "sha256": "c92b0c959d973c0aff422d09a3e71ea8d89114a08afd51a74133078e86bea5ca",
+      "bytes": 34180
+    },
+    {
+      "path": "site/promo/render_assets.py",
+      "sha256": "c19f72721aeafd5f1aea7498baea9d7aff659ac9f4beacea080a0ba15ebc9126",
+      "bytes": 18810
     },
     {
       "path": "site/robots.txt",
@@ -2628,8 +2678,8 @@
     },
     {
       "path": "src/upaw/distribution.py",
-      "sha256": "6bcff6b772fd0d04ac7493807784293869ed343da6e4e19bcbe745a19ef2241e",
-      "bytes": 20057
+      "sha256": "6ba9d8bb25bad9b41ef1c4bf600a25e62c0e491fe505b50b7b581da4c86453c7",
+      "bytes": 20343
     },
     {
       "path": "src/upaw/durable.py",
@@ -2723,8 +2773,8 @@
     },
     {
       "path": "tests/test_v42_distribution.py",
-      "sha256": "35fd29f1925938087522468940aedae25e05ffd341dd652419e9a9ca403d12d6",
-      "bytes": 26094
+      "sha256": "734f15cc85e8095a02ace1ceb9f926254798a8413fc7b58fb8ee863f3032207a",
+      "bytes": 26655
     },
     {
       "path": "tests/test_v42_planning_evaluation.py",

@@ -26,13 +26,20 @@ IGNORED = {"__pycache__", ".pytest_cache", ".mypy_cache", ".ruff_cache", ".hypot
 IGNORED_FILES = {"RELEASE-REPORT.zh-TW.md"}
 BUNDLE_DIRS = ("skills", "references", "assets", "modes", "patterns", "profiles")
 BUNDLE_FILES = ("PORTABLE.en.md", "PORTABLE.zh-TW.md", "LICENSE", "NOTICE")
-TEXT_SUFFIXES = {".md", ".py", ".html", ".json", ".jsonl", ".toml", ".yaml", ".yml", ".txt", ".csv", ".in", ".xml"}
+TEXT_SUFFIXES = {".md", ".py", ".html", ".json", ".jsonl", ".toml", ".yaml", ".yml", ".txt", ".csv", ".in", ".xml", ".vtt"}
 TEXT_FILENAMES = {"LICENSE", "NOTICE", ".gitignore", ".gitattributes", "CODEOWNERS"}
 MAX_MEMBER_BYTES = 16 * 1024 * 1024
 MAX_ARCHIVE_BYTES = 64 * 1024 * 1024
 PLUGIN_IMAGE_FILES = {"plugin-assets/upaw-logo.png", "plugin-assets/upaw-logo-dark.png"}
-SITE_IMAGE_FILES = {"site/assets/upaw-social-card.png"}
-PUBLISHABLE_IMAGE_FILES = PLUGIN_IMAGE_FILES | SITE_IMAGE_FILES
+SITE_IMAGE_FILES = {
+    "site/assets/upaw-social-card.png",
+    "site/assets/upaw-workflow-art.png",
+    "site/assets/upaw-workflow-diagram.png",
+    "site/assets/upaw-workflow-diagram.zh-TW.png",
+    "site/assets/upaw-overview-poster.png",
+}
+PUBLISHABLE_VIDEO_FILES = {"site/assets/upaw-overview-15s.mp4"}
+PUBLISHABLE_MEDIA_FILES = PLUGIN_IMAGE_FILES | SITE_IMAGE_FILES | PUBLISHABLE_VIDEO_FILES
 
 
 def safe_relative(value):
@@ -110,8 +117,8 @@ def collect_source(root, *, allow_new_files=False):
         if rel.as_posix() == "MANIFEST.json":
             continue
         allowed_zip = rel.as_posix() == "distributions/" + SINGLE_NAME
-        allowed_image = rel.as_posix() in PUBLISHABLE_IMAGE_FILES
-        require(_is_text_path(path) or allowed_zip or allowed_image,
+        allowed_media = rel.as_posix() in PUBLISHABLE_MEDIA_FILES
+        require(_is_text_path(path) or allowed_zip or allowed_media,
                 f"Unexpected file type in source: {rel}")
         require(not path.name.startswith(".env") and path.suffix not in (".key", ".pem", ".p12"),
                 f"Sensitive file type refused: {rel}")
@@ -389,7 +396,7 @@ def verify_archive(archive, *, require_manifest=False, single_skill=False):
             require(rel not in seen and info.file_size <= MAX_MEMBER_BYTES, "Duplicate or oversized archive member")
             seen.add(rel)
             require(_is_text_path(Path(rel)) or rel == "distributions/" + SINGLE_NAME
-                    or rel in PUBLISHABLE_IMAGE_FILES,
+                    or rel in PUBLISHABLE_MEDIA_FILES,
                     "Unexpected archive file type")
         for info in infos:
             rel = info.filename[len(PACKAGE) + 1:]

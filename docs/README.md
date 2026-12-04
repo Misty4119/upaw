@@ -8,6 +8,8 @@ overview. This index links to the full technical and maintainer documentation.
 - [Installation](INSTALLATION.md) — choose portable skill, Python runtime, or
   full source distribution.
 - [Getting started](GETTING_STARTED.md) — first workflow and CLI examples.
+- [UPAW workflow overview](PROMOTION_KIT.md) — concise product story, accessible
+  visuals, and platform-specific launch guidance.
 - [Architecture](ARCHITECTURE.md) — product layers, core concepts, and host
   boundaries.
 - [Research and compatibility](RESEARCH_AND_COMPATIBILITY.md) — standards,
@@ -23,6 +25,9 @@ overview. This index links to the full technical and maintainer documentation.
 - [Security policy](../SECURITY.md) and [contribution guide](../CONTRIBUTING.md).
 
 ## Technical references
+
+- [Promotion channel research](PROMOTION_CHANNEL_RESEARCH.md) — platform
+  rules and source links checked on 2026-12-04.
 
 The versioned architecture and runtime documents are retained for detail:
 

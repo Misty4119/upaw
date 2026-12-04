@@ -258,15 +258,27 @@ class DistributionTests(unittest.TestCase):
         with self.assertRaises(WorkflowError):
             collect_source(self.root)
 
-    def test_only_the_declared_social_preview_png_is_allowed(self):
-        social = self.root / "site" / "assets" / "upaw-social-card.png"
-        social.parent.mkdir(parents=True)
-        social.write_bytes(b"\x89PNG\r\n\x1a\nfixture")
+    def test_only_declared_promotion_media_is_allowed(self):
+        assets = self.root / "site" / "assets"
+        assets.mkdir(parents=True)
+        allowed = {
+            "upaw-social-card.png": b"\x89PNG\r\n\x1a\nfixture",
+            "upaw-workflow-art.png": b"\x89PNG\r\n\x1a\nfixture",
+            "upaw-workflow-diagram.png": b"\x89PNG\r\n\x1a\nfixture",
+            "upaw-workflow-diagram.zh-TW.png": b"\x89PNG\r\n\x1a\nfixture",
+            "upaw-overview-poster.png": b"\x89PNG\r\n\x1a\nfixture",
+            "upaw-overview-15s.mp4": b"\x00\x00\x00\x18ftypisomfixture",
+            "upaw-overview.en.vtt": b"WEBVTT\n",
+            "upaw-overview.zh-TW.vtt": b"WEBVTT\n",
+        }
+        for name, content in allowed.items():
+            (assets / name).write_bytes(content)
         collected = {path.relative_to(self.root).as_posix()
                      for path in collect_source(self.root, allow_new_files=True)}
-        self.assertIn("site/assets/upaw-social-card.png", collected)
+        for name in allowed:
+            self.assertIn(f"site/assets/{name}", collected)
 
-        unexpected = social.with_name("extra-image.png")
+        unexpected = assets / "extra-image.png"
         unexpected.write_bytes(b"not a release image")
         with self.assertRaises(WorkflowError):
             collect_source(self.root, allow_new_files=True)
