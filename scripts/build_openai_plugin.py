@@ -114,10 +114,6 @@ def _source_members(root):
     review = openai.get("review", {})
     require(review.get("commerce") is False and bool(review.get("commerce_description")),
             "OpenAI commerce declaration must explicitly state that commerce is disabled")
-    prompts = review.get("prompts", [])
-    require(isinstance(prompts, list) and 2 <= len(prompts) <= 20
-            and all(isinstance(prompt, str) and prompt.strip() and len(prompt) <= 4000 for prompt in prompts),
-            "OpenAI review prompts are missing or invalid")
     require("mcp.json" not in members and not openai.get("apps"),
             "Skills-only plugin archive must not declare an MCP server or app mapping")
     publication = openai.get("publication", {})

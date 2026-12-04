@@ -15,8 +15,10 @@ database at `.upaw/state.sqlite` inside the workspace selected by the user.
 Records may contain user-supplied goals, task descriptions, summaries, evidence,
 file paths, timestamps, and other workflow metadata. The database and related
 backups remain under local filesystem control. UPAW has no central retention,
-access, or deletion service; the user or workspace operator controls local
-storage and deletion.
+access, or deletion service and does not automatically expire or delete these
+local records. The database remains in the workspace until the user or
+workspace operator deletes it; separately copied backups remain until each copy
+is deleted. Users may delete `.upaw/state.sqlite` and local backups at any time.
 
 Optional local command workers run only when configured and invoked. A child
 program may have its own network or data practices and runs with the operating
@@ -63,8 +65,10 @@ UPAW 不會將使用者提示、專案檔案或工作狀態收集、接收或傳
 可選的 Python Runtime 可在使用者選定的工作區中，將工作流程紀錄寫入
 `.upaw/state.sqlite` 本機 SQLite 資料庫。紀錄可能包含使用者提供的目標、
 任務描述、摘要、證據、檔案路徑、時間戳記及其他工作流程中繼資料。資料庫
-及相關備份由本機檔案系統管理。UPAW 沒有中央資料保留、存取或刪除服務；
-本機資料由使用者或工作區管理者控制。
+及相關備份由本機檔案系統管理。UPAW 沒有中央資料保留、存取或刪除服務，
+也不會自動設定本機紀錄的到期日或執行刪除。資料庫會保留在工作區，直到
+使用者或工作區管理者刪除；另行複製的備份則會保留到各自被刪除為止。使用者
+可隨時刪除 `.upaw/state.sqlite` 及本機備份。
 
 只有在設定並呼叫時，可選的本機命令工作者才會執行。子程序可能有自己的
 網路或資料處理方式，並以目前程序的作業系統權限執行。UPAW 不提供作業

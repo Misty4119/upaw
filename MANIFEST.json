@@ -133,8 +133,8 @@
     },
     {
       "path": "PRIVACY.md",
-      "sha256": "47febe9f3d735daed8192e247228f7fdbb8de1cab7818da61f7637d8ca710892",
-      "bytes": 4625
+      "sha256": "9d3cfba04c775ac0cd4f908157d3a3d2d933475b34435022ddb701cb60d6c3cb",
+      "bytes": 5051
     },
     {
       "path": "README.md",
@@ -663,8 +663,8 @@
     },
     {
       "path": "plugin.json",
-      "sha256": "074c80d3f62559bd1079b090e0dc098f9de137b0cfb8f364f050d95db5aaf8af",
-      "bytes": 4387
+      "sha256": "d77bb4f49472be2885788784973c2ec6e6b8a01aeef494eed6aa026e992f5e1f",
+      "bytes": 4029
     },
     {
       "path": "profiles/business.md",
@@ -933,8 +933,8 @@
     },
     {
       "path": "scripts/build_openai_plugin.py",
-      "sha256": "fc64d19a61868db39136d23796ab9ea32a62f29fd4965e0d8bcedd5b17c19728",
-      "bytes": 9074
+      "sha256": "2839e21c669f6c22fc518c6bd695feac814d423468bf31e7f7913565ddfd195f",
+      "bytes": 8797
     },
     {
       "path": "scripts/build_release.py",
@@ -2643,8 +2643,8 @@
     },
     {
       "path": "tests/test_plugin_listing.py",
-      "sha256": "a1cd357dd92ef0338d4b65c25837ff717c02569758609b09a2c047aa441deae2",
-      "bytes": 5685
+      "sha256": "f162f8b7d0f5e675afa69a8578de92f9ee7801978cbae2d658c54f35f323524e",
+      "bytes": 5670
     },
     {
       "path": "tests/test_v4.py",

@@ -42,11 +42,6 @@
         "composerIconDark": "./plugin-assets/upaw-logo-dark.png"
       },
       "review": {
-        "prompts": [
-          "Help me plan a complex task with milestones, dependencies, risks, and verification criteria.",
-          "Audit this draft against the criteria I provide and list evidence gaps and safe follow-ups.",
-          "Help me recover an interrupted work item by reconciling its checkpoint with the current project state."
-        ],
         "commerce": false,
         "commerce_description": "UPAW does not sell products or process payments; any agent host or provider charges are outside this plugin."
       },

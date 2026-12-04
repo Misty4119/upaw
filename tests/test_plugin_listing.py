@@ -62,7 +62,7 @@ class OpenAIPluginListingTests(unittest.TestCase):
         self.assertLessEqual(len(translation["description"]), 4000)
         self.assertIs(self.openai["review"]["commerce"], False)
         self.assertTrue(self.openai["review"]["commerce_description"])
-        self.assertGreaterEqual(len(self.openai["review"]["prompts"]), 2)
+        self.assertNotIn("prompts", self.openai["review"])
 
     def test_listing_icons_are_real_square_pngs_at_submission_dimensions(self):
         for field, minimum in (("logo", 256), ("composerIcon", 48),
