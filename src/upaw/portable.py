@@ -15,8 +15,10 @@ import re
 from datetime import datetime, timezone
 from pathlib import Path
 from .core import WorkflowError, require, canonical, file_digest, json_object, VERSION
+from .distribution import IGNORED
 
 SKILL_NAME='universal-persistent-agent-workflow'
+MARKETPLACE_METADATA='.agents/plugins/marketplace.json'
 # Paths are candidate installation surfaces, not compatibility certification.
 PATHS={
  'generic':None,
@@ -89,9 +91,23 @@ def destination(target:Path,profile:str):
 
 
 def _copy_source(source:Path,stage:Path):
-    omit={'__pycache__','.pytest_cache','.git','.upaw','.upaw-local','.agents','.claude','.codex',
-          '.venv','venv','node_modules','reports','dist','build'}
+    manifest=json_object(source/'MANIFEST.json')
+    include_marketplace=any(isinstance(entry,dict) and entry.get('path')==MARKETPLACE_METADATA
+                            for entry in manifest.get('files',[]))
+    omit=set(IGNORED)|{'.upaw-local','__pycache__','.pytest_cache','.mypy_cache','.ruff_cache',
+                       '.hypothesis','venv','*.egg-info'}
     def ignore(path,names):
+        current=Path(path).resolve()
+        relative=current.relative_to(source.resolve()).as_posix()
+        if include_marketplace and relative=='.':
+            return [n for n in names if n!='.agents' and
+                    (n in omit or n.endswith('.egg-info') or n.endswith('.pyc') or n.endswith('.pyo'))]
+        if include_marketplace and relative=='.agents':
+            return [n for n in names if n!='plugins']
+        if include_marketplace and relative=='.agents/plugins':
+            return [n for n in names if n!='marketplace.json']
+        if relative=='docs/superpowers':
+            return [n for n in names if n=='plans']
         return [n for n in names if n in omit or n.endswith('.egg-info') or n.endswith('.pyc') or n.endswith('.pyo')]
     shutil.copytree(source,stage,ignore=ignore,symlinks=False)
 
@@ -122,15 +138,22 @@ def verify_source_package(source:Path):
         require(candidate.is_file() and not candidate.is_symlink(),f'Missing/unsafe package member: {rel}')
         h,size=file_digest(candidate)
         require(h==entry.get('sha256') and size==entry.get('bytes'),f'Package member altered: {rel}')
-    ignore={'__pycache__','.pytest_cache','.git','.upaw','.upaw-local','.agents','.claude','.codex',
-            '.venv','venv','node_modules','reports','dist','build'}
+    ignore=set(IGNORED)|{'.upaw-local','__pycache__','.pytest_cache','.mypy_cache','.ruff_cache',
+                         '.hypothesis','venv'}
+    def ignored_member(path:Path):
+        relative=path.as_posix()
+        if relative==MARKETPLACE_METADATA:
+            return False
+        if relative=='docs/superpowers/plans' or relative.startswith('docs/superpowers/plans/'):
+            return True
+        return (any(part in ignore or part.endswith('.egg-info') for part in path.parts)
+                or path.suffix in ('.pyc','.pyo'))
     for p in source.rglob('*'):
-        if not any(x in ignore or x.endswith('.egg-info') for x in p.relative_to(source).parts):
+        if not ignored_member(p.relative_to(source)):
             require(not p.is_symlink(), 'Symlink in source distribution')
     current={p.relative_to(source).as_posix() for p in source.rglob('*') if p.is_file()
              and p.name not in ('MANIFEST.json','.upaw-install.json')
-             and p.suffix not in ('.pyc','.pyo')
-             and not any(x in ignore or x.endswith('.egg-info') for x in p.relative_to(source).parts)}
+             and not ignored_member(p.relative_to(source))}
     require(current==expected, 'Unexpected/missing files in source package')
     require({'SKILL.md','scripts/upaw.py','src/upaw/core.py'} <= expected,'Incomplete source distribution')
     return len(expected)

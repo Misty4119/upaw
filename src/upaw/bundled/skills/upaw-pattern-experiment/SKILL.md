@@ -3,7 +3,7 @@ name: upaw-pattern-experiment
 description: Test a falsifiable hypothesis with a fixed comparison, bounded execution and honest treatment of negative or missing outcomes.
 license: Apache-2.0
 metadata:
-  version: "4.2.1"
+  version: "4.2.2"
 ---
 
 # S2 — Experiment pattern

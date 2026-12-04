@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "upaw",
-  "version": "4.2.1",
+  "version": "4.2.2",
   "description": "A portable workflow framework for persistent AI agents, combining adaptive planning, evidence, recovery and governed improvement.",
   "author": {
     "name": "Misty4119",
@@ -10,5 +10,56 @@
   "homepage": "https://github.com/Misty4119/upaw",
   "repository": "https://github.com/Misty4119/upaw",
   "license": "Apache-2.0",
-  "keywords": ["ai-agents", "agent-skills", "workflow-framework", "evidence", "recovery"]
+  "keywords": ["ai-agents", "agent-skills", "workflow-framework", "evidence", "recovery"],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "UPAW Agent Workflow",
+        "shortDescription": "Reliable workflows for agents",
+        "longDescription": "Universal Persistent Agent Workflow (UPAW) is a portable workflow framework for persistent AI agents. Its primary skill routes complex work to proportionate patterns for planning, exploration, research, building, debugging, data work, incident response, recovery, and evidence-led review; 26 focused skills can also be used independently. UPAW supplies workflow instructions, not model capability: behavior, tool access, persistence, and safety controls depend on the agent host and user-authorized tools. This skills-only plugin has no MCP server, hosted backend, account system, or remote executor. The optional Python runtime is distributed separately and stores workflow records in a user-selected local workspace.",
+        "developerName": "Misty4119",
+        "category": "Productivity",
+        "capabilities": [
+          "Adaptive planning for complex tasks",
+          "Evidence-grounded verification",
+          "Checkpoint-based recovery",
+          "Governed workflow improvement"
+        ],
+        "websiteURL": "https://github.com/Misty4119/upaw",
+        "supportURL": "https://github.com/Misty4119/upaw/issues",
+        "privacyPolicyURL": "https://github.com/Misty4119/upaw/blob/main/PRIVACY.md",
+        "termsOfServiceURL": "https://github.com/Misty4119/upaw/blob/main/TERMS.md",
+        "defaultPrompt": [
+          "Help me plan a complex task with milestones, dependencies, risks, and verification criteria.",
+          "Review this deliverable against its success criteria and identify evidence gaps.",
+          "Help me recover interrupted work by checking the checkpoint against current state."
+        ],
+        "brandColor": "#28227D",
+        "brandColorDark": "#5EEAD4",
+        "logo": "./plugin-assets/upaw-logo.png",
+        "logoDark": "./plugin-assets/upaw-logo-dark.png",
+        "composerIcon": "./plugin-assets/upaw-logo.png",
+        "composerIconDark": "./plugin-assets/upaw-logo-dark.png"
+      },
+      "review": {
+        "prompts": [
+          "Help me plan a complex task with milestones, dependencies, risks, and verification criteria.",
+          "Audit this draft against the criteria I provide and list evidence gaps and safe follow-ups.",
+          "Help me recover an interrupted work item by reconciling its checkpoint with the current project state."
+        ],
+        "commerce": false,
+        "commerce_description": "UPAW does not sell products or process payments; any agent host or provider charges are outside this plugin."
+      },
+      "publication": {
+        "countries": [],
+        "release_notes": "Adds repository marketplaces for Claude Code and Codex, documents version-pinned installation, and excludes local agent workflow state from source archives. The workflow and runtime contracts are unchanged.",
+        "translations": {
+          "zh-TW": {
+            "subtitle": "為 AI Agent 提供持續工作流程",
+            "description": "Universal Persistent Agent Workflow（UPAW）是為持續型 AI Agent 設計的可攜式工作流程框架。主技能會依任務複雜度，選擇規劃、探索、研究、建置、除錯、資料處理、事件應變、復原及證據查核等模式；另有 26 個可獨立使用的專注技能。UPAW 提供工作流程指令，不提供模型能力；實際行為、工具權限、狀態保存與安全控制取決於 Agent 宿主及使用者授權的工具。此技能套件沒有 MCP 伺服器、雲端後端、帳號系統或遠端執行器。可選 Python Runtime 另行散布，並將工作紀錄保存在使用者選定的本機工作區。"
+          }
+        }
+      }
+    }
+  }
 }

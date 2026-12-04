@@ -14,9 +14,20 @@ UPAW is an independent product with a single workflow model—not a loose collec
 
 Install the main skill into a project with the community Skills CLI (Node.js 22.20+):
 
-    npx skills add https://github.com/Misty4119/upaw/tree/v4.2.1/skills/universal-persistent-agent-workflow -a codex
+    npx skills add https://github.com/Misty4119/upaw/tree/v4.2.2/skills/universal-persistent-agent-workflow -a codex
 
 For Claude Code, use `-a claude-code`. The CLI installs the self-contained portable skill; it does not install or run the optional Python runtime. See [all installation choices](docs/INSTALLATION.md).
+
+To install the full 27-skill plugin in Claude Code (2.1.292+), run:
+
+    claude plugin install upaw --marketplace Misty4119/upaw
+
+For Codex CLI, add the repository marketplace and install its plugin:
+
+    codex plugin marketplace add Misty4119/upaw
+    codex plugin add upaw@upaw
+
+Use one UPAW delivery route per host; installing both the standalone primary skill and full plugin loads the primary workflow twice.
 
 Then ask your agent to do a real task. UPAW keeps simple work direct and helps structure larger work around a clear outcome, bounded actions, evidence, and an appropriate stopping point.
 
@@ -32,12 +43,15 @@ Then ask your agent to do a real task. UPAW keeps simple work direct and helps s
 
 | Need | Install | Includes |
 | --- | --- | --- |
-| Use UPAW as an agent skill | `npx skills add https://github.com/Misty4119/upaw/tree/v4.2.1/skills/universal-persistent-agent-workflow -a codex` | Portable instructions, references, assets, license and attribution notice |
-| Use the local CLI from a release | `uvx --from "git+https://github.com/Misty4119/upaw.git@v4.2.1" upaw --help` | Python CLI and bundled portable resources |
+| Use UPAW as an agent skill | `npx skills add https://github.com/Misty4119/upaw/tree/v4.2.2/skills/universal-persistent-agent-workflow -a codex` | Portable instructions, references, assets, license and attribution notice |
+| Install the full plugin in Claude Code | `claude plugin install upaw --marketplace Misty4119/upaw` | All 27 skills from the repository marketplace; Claude Code 2.1.292+ |
+| Install the full plugin in Codex CLI | `codex plugin marketplace add Misty4119/upaw` then `codex plugin add upaw@upaw` | All 27 skills from the repository marketplace |
+| Use the local CLI from a release | `uvx --from "git+https://github.com/Misty4119/upaw.git@v4.2.2" upaw --help` | Python CLI and bundled portable resources |
 | Inspect or develop the framework | Download the Complete ZIP or clone this repository | Source, docs, tests, schemas, samples, eval fixtures |
-| Use one portable skill ZIP | Download UPAW-v4.2.1-Single-Skill.zip | One Agent Skill entry, references, assets, license and notice; no runtime |
+| Use one portable skill ZIP | Download UPAW-v4.2.2-Single-Skill.zip | One Agent Skill entry, references, assets, license and notice; no runtime |
+| Prepare an OpenAI skills-only plugin draft | [Download the OpenAI Plugin ZIP](https://github.com/Misty4119/upaw/releases/download/v4.2.2/UPAW-v4.2.2-OpenAI-Plugin.zip) | Root-layout package with 27 skills, metadata, icons, privacy and terms; no runtime or MCP server |
 
-The Python package is available from GitHub source and release artifacts. It is **not published to PyPI**. The repository contains an Agent Plugins 1.0.0 manifest, but has not been submitted to a plugin marketplace. No MCP server is bundled.
+The Python package is available from GitHub source and release artifacts. It is **not published to PyPI**. Claude Code and Codex repository marketplaces are self-managed GitHub catalogs, not official vendor-directory listings. UPAW has not been listed in Anthropic's or OpenAI's public directories. No MCP server is bundled.
 
 ## Example: inspect the routing recommendation
 
@@ -72,6 +86,7 @@ The host supplies models, tools, identity, authorization, isolation, and schedul
 - [Release process](docs/RELEASING.md)
 - [Changelog](CHANGELOG.md)
 - [Security policy](SECURITY.md)
+- [Privacy notice](PRIVACY.md) · [Terms](TERMS.md)
 - [Contributing](CONTRIBUTING.md)
 
 ## Verify a release

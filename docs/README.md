@@ -9,6 +9,8 @@
   boundaries.
 - [Research and compatibility](RESEARCH_AND_COMPATIBILITY.md) — standards,
   integrations, verified scope, and design choices.
+- [Privacy notice](../PRIVACY.md) and [terms](../TERMS.md) — UPAW's local-data
+  boundary and Apache-2.0 terms.
 
 ## Build and maintain
 

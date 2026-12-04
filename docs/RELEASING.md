@@ -15,8 +15,9 @@ are reconstructed.
 5. Build with `--refresh-manifest`; review every path added or removed from the
    inventory and inspect `MANIFEST.json`.
 6. Rebuild without refreshing and confirm generated resources are clean.
-7. Build wheel, source archive, full source ZIP, and single-skill ZIP. Inspect
-   archive contents, license metadata, and SHA-256 values.
+7. Build wheel, source archive, full source ZIP, single-skill ZIP, and the
+   root-layout skills-only Agent Plugin ZIP. Inspect each archive, its license
+   metadata and its SHA-256 values.
 8. Push the reviewed commit and tag. The tag workflow creates a **draft** release
    with `SHA256SUMS`; review its assets and notes before publishing.
 9. Verify the published release, install examples, and CI on the remote repo.

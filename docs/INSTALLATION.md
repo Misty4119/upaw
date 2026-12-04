@@ -1,7 +1,9 @@
 # Installation
 
 UPAW has a portable Agent Skill and an optional Python runtime. Install only
-the layer you need.
+the layer you need. Choose one UPAW delivery route per host: the Skills CLI
+installs the standalone primary workflow; the native plugin installs the full
+27-skill tree.
 
 ## Install the primary skill with `npx skills`
 
@@ -10,13 +12,13 @@ contained primary UPAW skill into supported agents. It requires Node.js 22.20
 or later as documented by the CLI on 2026-12-04.
 
 ```sh
-npx skills add https://github.com/Misty4119/upaw/tree/v4.2.1/skills/universal-persistent-agent-workflow -a codex
+npx skills add https://github.com/Misty4119/upaw/tree/v4.2.2/skills/universal-persistent-agent-workflow -a codex
 ```
 
 For Claude Code:
 
 ```sh
-npx skills add https://github.com/Misty4119/upaw/tree/v4.2.1/skills/universal-persistent-agent-workflow -a claude-code
+npx skills add https://github.com/Misty4119/upaw/tree/v4.2.2/skills/universal-persistent-agent-workflow -a claude-code
 ```
 
 The URL pins the release tag and selects only the self-contained skill
@@ -27,7 +29,7 @@ The 26 focused component skills can also be installed individually, for
 example:
 
 ```sh
-npx skills add https://github.com/Misty4119/upaw/tree/v4.2.1/skills/upaw-engineering -a codex
+npx skills add https://github.com/Misty4119/upaw/tree/v4.2.2/skills/upaw-engineering -a codex
 ```
 
 The primary UPAW skill is the recommended entry when you want the complete
@@ -38,6 +40,54 @@ Run the command from the project where the skill should be installed. To inspect
 the CLI's current options, run `npx skills add --help`. The CLI collects
 anonymous usage data by default; set `DISABLE_TELEMETRY=1` or `DO_NOT_TRACK=1`
 to disable it, as documented by the Skills CLI.
+
+## Install the complete plugin
+
+UPAW includes GitHub-hosted repository marketplaces for Claude Code and Codex.
+These are self-managed catalogs; they are separate from Anthropic's and OpenAI's
+official public plugin directories. The plugin loads the 27 skills under
+`skills/` from the same versioned source tree.
+
+### Claude Code
+
+Claude Code 2.1.292 or later supports a single shell command:
+
+```sh
+claude plugin install upaw --marketplace Misty4119/upaw
+```
+
+For earlier Claude Code releases that support plugins, add the marketplace and
+install the plugin separately:
+
+```sh
+claude plugin marketplace add Misty4119/upaw
+claude plugin install upaw@upaw
+```
+
+Repository-marketplace auto-updates are off by default. To update the plugin
+after a new release, run:
+
+```sh
+claude plugin update upaw@upaw
+```
+
+### Codex CLI
+
+Add the repository marketplace and install the plugin:
+
+```sh
+codex plugin marketplace add Misty4119/upaw
+codex plugin add upaw@upaw
+```
+
+The marketplace entry points at the current versioned release tag. Codex CLI
+marketplace commands can also be inspected with
+`codex plugin marketplace --help`; plugin enablement and cache behavior depend on the installed Codex
+client. The ChatGPT desktop app can also discover repository marketplaces from
+`.agents/plugins/marketplace.json` in a trusted project.
+
+Use one delivery route per host. Installing the standalone primary skill and
+the full plugin together loads the primary UPAW workflow twice.
 
 ## Install manually
 
@@ -60,13 +110,13 @@ Python 3.11 or later is required. No third-party runtime dependencies are
 declared. With [uv](https://docs.astral.sh/uv/):
 
 ```sh
-uvx --from "git+https://github.com/Misty4119/upaw.git@v4.2.1" upaw --help
+uvx --from "git+https://github.com/Misty4119/upaw.git@v4.2.2" upaw --help
 ```
 
 Or install a persistent tool:
 
 ```sh
-uv tool install --from "git+https://github.com/Misty4119/upaw.git@v4.2.1" upaw
+uv tool install --from "git+https://github.com/Misty4119/upaw.git@v4.2.2" upaw
 upaw --help
 ```
 
@@ -94,15 +144,24 @@ process; UPAW is not a sandbox.
 Download assets from the [GitHub Releases page](https://github.com/Misty4119/upaw/releases).
 Verify a downloaded artifact against `SHA256SUMS` from the same release.
 
+The [OpenAI Agent Plugin ZIP](https://github.com/Misty4119/upaw/releases/download/v4.2.2/UPAW-v4.2.2-OpenAI-Plugin.zip)
+is a root-layout skills-only package with 27 skills, listing metadata, icons,
+license, privacy notice, and terms. It has no Python runtime or MCP server.
+Uploading it in the OpenAI developer portal creates a submission draft; it does
+not publish or list the plugin. OpenAI review and the publisher's own policy
+attestations are separate steps.
+
 ## Plugin format
 
 The root `plugin.json` and `skills/` layout follow Agent Plugins 1.0.0. The
 `.codex-plugin/plugin.json` file follows OpenAI's plugin manifest layout and
-points to the same skill tree. For an Agents API self-hosted sandbox, make the
+points to the same skill tree. `.agents/plugins/marketplace.json` and
+`.claude-plugin/marketplace.json` provide repository-hosted marketplace
+catalogs. These self-managed catalogs do not imply acceptance into the vendors'
+official public directories. For an Agents API self-hosted sandbox, make the
 UPAW plugin root available and register its path in
 `environment.capability_directories`, as described in the
 [OpenAI plugin guide](https://developers.openai.com/api/docs/guides/agents-api/tools/plugins).
 
-These manifests are package-format integrations; they do not mean UPAW has
-been submitted to or listed in a plugin marketplace. No OpenAI-hosted skill was
-uploaded. See [Research and compatibility](RESEARCH_AND_COMPATIBILITY.md).
+No OpenAI-hosted skill has been uploaded, and no official Anthropic/OpenAI
+directory listing is claimed. See [Research and compatibility](RESEARCH_AND_COMPATIBILITY.md).

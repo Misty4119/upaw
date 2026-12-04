@@ -14,14 +14,27 @@ linked official documentation for current behavior.
   CLI's own Node.js requirement and telemetry controls. See the
   [Skills CLI repository](https://github.com/vercel-labs/skills).
 - **Agent Plugins:** UPAW includes a v1.0.0 `plugin.json` and fixed `skills/`
-  location. This is a package-format integration; there is no claim of
-  marketplace listing or host-specific plugin validation. See the
+  location, plus repository-hosted Claude Code and Codex marketplace catalogs.
+  These self-managed catalogs are not official Anthropic/OpenAI directory
+  listings. See the
   [Agent Plugins specification](https://agent-plugins.org/specification) and
   [compatible clients](https://agent-plugins.org/compatible-clients).
-- **OpenAI plugin packaging:** `.codex-plugin/plugin.json` points to UPAW's
-  existing skill tree using the current OpenAI plugin manifest shape. The
-  optional hosted Skills API is a separate versioned upload service and was not
-  used for this release. See the [official plugin guide](https://developers.openai.com/api/docs/guides/agents-api/tools/plugins)
+- **Claude Code:** the GitHub-hosted marketplace points at the repository root;
+  Claude Code discovers the existing `skills/` tree by default. The plugin
+  manifest also carries Anthropic directory metadata and policy links, but an
+  official directory listing requires a paid claude.ai account and a separate
+  portal submission. Marketplace auto-updates are off by default. See
+  [publishing a plugin](https://code.claude.com/docs/en/plugins/publish) and the
+  [manifest reference](https://code.claude.com/docs/en/plugins/manifest-reference).
+- **OpenAI plugin packaging:** the portable root `plugin.json` carries current
+  listing metadata and references to the existing `skills/` tree and icons; the
+  release builds a root-layout skills-only ZIP for the developer portal. The
+  `.agents/plugins/marketplace.json` file separately supports Codex CLI and the
+  ChatGPT desktop app as a repository marketplace. Uploading a ZIP creates a
+  draft and does not publish a directory listing. The optional hosted Skills
+  API is a separate versioned upload service and is not used here. See the
+  [official plugin guide](https://developers.openai.com/plugins/build/plugins),
+  [directory submission guide](https://developers.openai.com/plugins/deploy/submission),
   and [Skills API guide](https://developers.openai.com/api/docs/guides/tools-skills).
 - **MCP:** UPAW does not ship an MCP server. MCP standardizes context and tool
   exchange, while UPAW describes workflow decisions and evidence. A bundled
@@ -39,9 +52,9 @@ linked official documentation for current behavior.
 | --- | --- |
 | Keep one UPAW entry and workflow model | ELO and Self-Improving Orchestration inform the design but remain integrated into one product, not parallel controllers. |
 | Keep the portable skill usable without Python | The core value is workflow guidance; local persistence and deterministic utilities are optional. |
-| Publish via GitHub releases and `npx skills` | Git tags, inspectable source and bundled assets work without maintaining a separate package registry. |
+| Publish via GitHub releases, `npx skills`, and repository marketplaces | Git tags and inspectable sources provide simple, versioned installs without maintaining a separate package registry. |
 | Provide Python wheel/sdist as release assets, not PyPI | The CLI remains installable from a version tag; publishing to PyPI adds account and supply-chain operations with no current need. |
-| Do not add an MCP server or marketplace submission | No live remote service is required; no unverified directory listing is claimed. |
+| Keep marketplace catalogs in the repository; do not add an MCP server | UPAW has no live remote service. Repository marketplaces provide native installs; no official vendor-directory listing is claimed. |
 | Require an explicit manifest refresh for new files | Prevents local reports or notes from silently entering a release when a package is rebuilt. |
 
 ## Verified compatibility scope

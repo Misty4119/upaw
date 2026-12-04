@@ -173,6 +173,7 @@ class PortableTests(unittest.TestCase):
         self.assertFalse(install(target=self.root)['applied']);self.assertFalse(target.exists())
         r=install(target=self.root,apply=True)
         self.assertTrue(r['applied']);self.assertTrue((target/'SKILL.md').is_file())
+        self.assertTrue((target/'.agents/plugins/marketplace.json').is_file())
         self.assertTrue(uninstall(target=self.root)['ok']);self.assertTrue(target.is_dir())
         d=uninstall(target=self.root,apply=True)
         self.assertTrue(Path(d['quarantine']).is_dir());self.assertFalse(target.exists())

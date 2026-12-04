@@ -3,7 +3,7 @@ name: upaw-pattern-audit
 description: Inspect a defined target against explicit claims and criteria, preserving independent findings and coverage limits.
 license: Apache-2.0
 metadata:
-  version: "4.2.1"
+  version: "4.2.2"
 ---
 
 # S2 — Audit pattern

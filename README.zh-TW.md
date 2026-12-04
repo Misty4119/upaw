@@ -14,9 +14,20 @@ UPAW 是具有統一工作流程模型的獨立產品，不是互不相關技能
 
 使用社群 Skills CLI 將主要技能安裝到專案（需要 Node.js 22.20 以上）：
 
-    npx skills add https://github.com/Misty4119/upaw/tree/v4.2.1/skills/universal-persistent-agent-workflow -a codex
+    npx skills add https://github.com/Misty4119/upaw/tree/v4.2.2/skills/universal-persistent-agent-workflow -a codex
 
 Claude Code 請改用 `-a claude-code`。此 CLI 會安裝可獨立使用的可攜式技能，不會安裝或執行選用的 Python Runtime。其他方式請見[安裝指南](docs/INSTALLATION.md)。
+
+若要在 Claude Code 安裝完整 27 技能 Plugin（需 Claude Code 2.1.292 以上），請執行：
+
+    claude plugin install upaw --marketplace Misty4119/upaw
+
+Codex CLI 請先新增 Repository Marketplace，再安裝 Plugin：
+
+    codex plugin marketplace add Misty4119/upaw
+    codex plugin add upaw@upaw
+
+每個 Agent Host 請選用一種 UPAW 發行方式；同時安裝獨立主技能和完整 Plugin 會重複載入主流程。
 
 接著直接提出實際任務。簡單工作維持直接處理；較大的工作則會明確整理成果、有限範圍內的行動、證據與適當的停止條件。
 
@@ -32,12 +43,15 @@ Claude Code 請改用 `-a claude-code`。此 CLI 會安裝可獨立使用的可�
 
 | 需求 | 安裝方式 | 內容 |
 | --- | --- | --- |
-| 將 UPAW 用作 Agent Skill | `npx skills add https://github.com/Misty4119/upaw/tree/v4.2.1/skills/universal-persistent-agent-workflow -a codex` | 可攜式指令、參考資料、資源、授權與來源標註 |
-| 從發行版本使用本機 CLI | `uvx --from "git+https://github.com/Misty4119/upaw.git@v4.2.1" upaw --help` | Python CLI 與內含的可攜式資源 |
+| 將 UPAW 用作 Agent Skill | `npx skills add https://github.com/Misty4119/upaw/tree/v4.2.2/skills/universal-persistent-agent-workflow -a codex` | 可攜式指令、參考資料、資源、授權與來源標註 |
+| 在 Claude Code 安裝完整 Plugin | `claude plugin install upaw --marketplace Misty4119/upaw` | Repository Marketplace 提供 27 個技能；需 Claude Code 2.1.292 以上 |
+| 在 Codex CLI 安裝完整 Plugin | `codex plugin marketplace add Misty4119/upaw`，再執行 `codex plugin add upaw@upaw` | Repository Marketplace 提供 27 個技能 |
+| 從發行版本使用本機 CLI | `uvx --from "git+https://github.com/Misty4119/upaw.git@v4.2.2" upaw --help` | Python CLI 與內含的可攜式資源 |
 | 檢視或開發框架 | 下載 Complete ZIP 或 Clone 本 Repository | 原始碼、文件、測試、Schema、範例與評估案例 |
-| 只使用單一可攜技能 ZIP | 下載 UPAW-v4.2.1-Single-Skill.zip | 單一 Agent Skill、參考資料、資源、授權與來源標註；不含 Runtime |
+| 只使用單一可攜技能 ZIP | 下載 UPAW-v4.2.2-Single-Skill.zip | 單一 Agent Skill、參考資料、資源、授權與來源標註；不含 Runtime |
+| 準備 OpenAI 技能套件草稿 | [下載 OpenAI Plugin ZIP](https://github.com/Misty4119/upaw/releases/download/v4.2.2/UPAW-v4.2.2-OpenAI-Plugin.zip) | 根目錄格式，含 27 個技能、清單資料、圖示、隱私及條款；不含 Runtime 或 MCP 伺服器 |
 
-Python 套件可由 GitHub 原始碼與 Release 下載，**目前未發布至 PyPI**。Repository 含有 Agent Plugins 1.0.0 格式的 manifest，但尚未提交至 Plugin Marketplace。沒有隨附 MCP Server。
+Python 套件可由 GitHub 原始碼與 Release 下載，**目前未發布至 PyPI**。Claude Code 與 Codex Repository Marketplace 是由 GitHub Repository 提供的自有目錄，並非 Anthropic 或 OpenAI 官方公開目錄；UPAW 尚未刊登於兩者的官方目錄。沒有隨附 MCP Server。
 
 ## 範例：查看路由建議
 
@@ -72,6 +86,7 @@ Python 套件可由 GitHub 原始碼與 Release 下載，**目前未發布至 Py
 - [發布流程](docs/RELEASING.md)
 - [變更紀錄](CHANGELOG.md)
 - [安全政策](SECURITY.md)
+- [隱私聲明](PRIVACY.md) · [使用條款](TERMS.md)
 - [貢獻指南](CONTRIBUTING.md)
 
 ## 驗證 Release

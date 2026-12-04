@@ -435,6 +435,12 @@ class MarketplaceManifestTests(unittest.TestCase):
         self.assertEqual(plugin["name"], "upaw")
         self.assertEqual(plugin["version"], VERSION)
         self.assertNotIn("skills", plugin)
+        self.assertEqual(plugin["icon"], "./plugin-assets/upaw-logo.png")
+        self.assertEqual(plugin["documentationUrl"], "https://github.com/Misty4119/upaw/blob/main/docs/README.md")
+        self.assertEqual(plugin["supportUrl"], "https://github.com/Misty4119/upaw/issues")
+        self.assertEqual(plugin["privacyPolicyUrl"], "https://github.com/Misty4119/upaw/blob/main/PRIVACY.md")
+        self.assertEqual(plugin["termsOfServiceUrl"], "https://github.com/Misty4119/upaw/blob/main/TERMS.md")
+        self.assertTrue((self.root / plugin["icon"][2:]).is_file())
         self.assertEqual(len(list((self.root / "skills").glob("*/SKILL.md"))), 27)
 
 

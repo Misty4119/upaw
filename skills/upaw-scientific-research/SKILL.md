@@ -3,7 +3,7 @@ name: upaw-scientific-research
 description: Plan and interpret scientific investigations with explicit hypotheses, controls, reproducibility, uncertainty and qualified boundaries.
 license: Apache-2.0
 metadata:
-  version: "4.2.1"
+  version: "4.2.2"
 ---
 
 # S3 — Scientific research

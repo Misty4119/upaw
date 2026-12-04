@@ -3,7 +3,7 @@ name: upaw-skill-evolution
 description: Propose and evaluate scoped skill or harness improvements from recurring experience without automatic activation or authority changes.
 license: Apache-2.0
 metadata:
-  version: "4.2.1"
+  version: "4.2.2"
 ---
 
 # S6 — Governed adaptation

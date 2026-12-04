@@ -3,7 +3,7 @@ name: upaw-pattern-patch
 description: Make a small bounded change with focused inspection, preservation of unrelated work and fit-for-purpose verification.
 license: Apache-2.0
 metadata:
-  version: "4.2.1"
+  version: "4.2.2"
 ---
 
 # S2 — Patch pattern
