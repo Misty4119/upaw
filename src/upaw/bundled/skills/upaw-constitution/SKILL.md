@@ -3,7 +3,7 @@ name: upaw-constitution
 description: Core authority, evidence, provenance and stopping constraints for UPAW work; apply throughout the selected workflow.
 license: Apache-2.0
 metadata:
-  version: "4.2.3"
+  version: "4.2.4"
 ---
 
 # S0 — Core constraints

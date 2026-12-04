@@ -3,7 +3,7 @@ name: upaw-pattern-build
 description: Create and deliver a bounded artifact with explicit requirements, appropriate iteration and verified outcome.
 license: Apache-2.0
 metadata:
-  version: "4.2.3"
+  version: "4.2.4"
 ---
 
 # S2 — Build pattern

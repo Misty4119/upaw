@@ -3,7 +3,7 @@ name: upaw-pattern-migrate
 description: Move data or behavior between contracts with explicit invariants, backups, cutover conditions and rollback.
 license: Apache-2.0
 metadata:
-  version: "4.2.3"
+  version: "4.2.4"
 ---
 
 # S2 — Migrate pattern

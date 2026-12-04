@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "universal-persistent-agent-workflow"
-version = "4.2.3"
+version = "4.2.4"
 description = "A portable, evidence-grounded workflow framework for persistent AI agents"
 readme = "README.md"
 requires-python = ">=3.11"

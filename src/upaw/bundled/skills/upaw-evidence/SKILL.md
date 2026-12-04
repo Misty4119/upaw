@@ -3,7 +3,7 @@ name: upaw-evidence
 description: Verify material outcomes with criterion-linked evidence, exact artifacts, meaningful checks and appropriately independent acceptance.
 license: Apache-2.0
 metadata:
-  version: "4.2.3"
+  version: "4.2.4"
 ---
 
 # S1 — Evidence and acceptance

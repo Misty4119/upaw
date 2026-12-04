@@ -3,7 +3,7 @@ name: upaw-project-context
 description: Bind an authorized project’s outcomes, constraints, terminology and scoped knowledge without importing private data or weakening host rules.
 license: Apache-2.0
 metadata:
-  version: "4.2.3"
+  version: "4.2.4"
 ---
 
 # S5 — Project context

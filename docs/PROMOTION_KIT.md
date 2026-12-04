@@ -91,7 +91,7 @@ requirements, and limits checked on 2026-12-04.
 
 **Follow-up**
 
-> Start with the main skill: `npx skills add https://github.com/Misty4119/upaw/tree/v4.2.3/skills/universal-persistent-agent-workflow -a codex` — the full plugin and optional local Python tools are separate. What would make this easier to adopt in your agent setup?
+> Start with the main skill: `npx skills add https://github.com/Misty4119/upaw/tree/v4.2.4/skills/universal-persistent-agent-workflow -a codex` — the full plugin and optional local Python tools are separate. What would make this easier to adopt in your agent setup?
 
 **繁體中文短版**
 

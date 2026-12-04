@@ -3,7 +3,7 @@ name: upaw-pattern-creative
 description: Produce creative work matched to an audience and brief while distinguishing technical constraints from subjective judgment.
 license: Apache-2.0
 metadata:
-  version: "4.2.3"
+  version: "4.2.4"
 ---
 
 # S2 — Creative pattern

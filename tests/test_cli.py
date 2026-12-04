@@ -17,7 +17,7 @@ class CliTests(unittest.TestCase):
     def test_version(self):
         p=run('version')
         self.assertEqual(p.returncode,0)
-        self.assertEqual(json.loads(p.stdout)['version'],'4.2.3')
+        self.assertEqual(json.loads(p.stdout)['version'],'4.2.4')
 
     def test_skills_resolve_without_workspace(self):
         p=run('skills-resolve','--tags','media,recovery')

@@ -12,13 +12,13 @@ contained primary UPAW skill into supported agents. It requires Node.js 22.20
 or later as documented by the CLI on 2026-12-04.
 
 ```sh
-npx skills add https://github.com/Misty4119/upaw/tree/v4.2.3/skills/universal-persistent-agent-workflow -a codex
+npx skills add https://github.com/Misty4119/upaw/tree/v4.2.4/skills/universal-persistent-agent-workflow -a codex
 ```
 
 For Claude Code:
 
 ```sh
-npx skills add https://github.com/Misty4119/upaw/tree/v4.2.3/skills/universal-persistent-agent-workflow -a claude-code
+npx skills add https://github.com/Misty4119/upaw/tree/v4.2.4/skills/universal-persistent-agent-workflow -a claude-code
 ```
 
 The URL pins the release tag and selects only the self-contained skill
@@ -29,14 +29,14 @@ To install into both Codex and Claude Code for the current project, pass both
 agent names:
 
 ```sh
-npx skills add https://github.com/Misty4119/upaw/tree/v4.2.3/skills/universal-persistent-agent-workflow -a codex -a claude-code
+npx skills add https://github.com/Misty4119/upaw/tree/v4.2.4/skills/universal-persistent-agent-workflow -a codex -a claude-code
 ```
 
 Add `--global` to make the skill available across your projects instead of
 installing it under the current project:
 
 ```sh
-npx skills add https://github.com/Misty4119/upaw/tree/v4.2.3/skills/universal-persistent-agent-workflow --global -a codex -a claude-code
+npx skills add https://github.com/Misty4119/upaw/tree/v4.2.4/skills/universal-persistent-agent-workflow --global -a codex -a claude-code
 ```
 
 The Skills CLI currently maps Codex's global skill directory to
@@ -51,7 +51,7 @@ The 26 focused component skills can also be installed individually, for
 example:
 
 ```sh
-npx skills add https://github.com/Misty4119/upaw/tree/v4.2.3/skills/upaw-engineering -a codex
+npx skills add https://github.com/Misty4119/upaw/tree/v4.2.4/skills/upaw-engineering -a codex
 ```
 
 The primary UPAW skill is the recommended entry when you want the complete
@@ -79,7 +79,7 @@ official public plugin directories. The plugin loads the 27 skills under
 Claude Code 2.1.292 or later supports a single shell command. Pin the marketplace source to the release you want:
 
 ```sh
-claude plugin install upaw --marketplace Misty4119/upaw#v4.2.3
+claude plugin install upaw --marketplace Misty4119/upaw#v4.2.4
 ```
 
 For earlier Claude Code releases that support plugins, add the marketplace and
@@ -102,7 +102,7 @@ claude plugin update upaw@upaw
 Add the release-pinned repository marketplace and install the plugin:
 
 ```sh
-codex plugin marketplace add Misty4119/upaw@v4.2.3
+codex plugin marketplace add Misty4119/upaw@v4.2.4
 codex plugin add upaw@upaw
 ```
 
@@ -124,7 +124,7 @@ This fetches the skill from the repository's default branch. To install a
 specific release with all 27 skills, use the extension route:
 
 ```sh
-gemini extensions install https://github.com/Misty4119/upaw --ref v4.2.3
+gemini extensions install https://github.com/Misty4119/upaw --ref v4.2.4
 ```
 
 The skill install asks you to confirm the source. In an already-open Gemini
@@ -157,7 +157,7 @@ GitHub CLI 2.90.0 or later's preview `gh skill` feature can install the
 primary skill into the GitHub Copilot user profile:
 
 ```sh
-gh skill install Misty4119/upaw universal-persistent-agent-workflow@v4.2.3 --agent github-copilot --scope user
+gh skill install Misty4119/upaw universal-persistent-agent-workflow@v4.2.4 --agent github-copilot --scope user
 ```
 
 The command pins the version and installs only the primary workflow skill.
@@ -171,7 +171,7 @@ VS Code can install the full plugin from UPAW's GitHub-hosted marketplace. The
 web link opens VS Code and asks before adding the marketplace and installing
 the plugin:
 
-[Install UPAW in VS Code](https://vscode.dev/redirect?url=vscode%3A%2F%2Fchat-plugin%2Finstall%3Fsource%3DMisty4119%252Fupaw%2523v4.2.3%26plugin%3Dupaw)
+[Install UPAW in VS Code](https://vscode.dev/redirect?url=vscode%3A%2F%2Fchat-plugin%2Finstall%3Fsource%3DMisty4119%252Fupaw%2523v4.2.4%26plugin%3Dupaw)
 
 This route requires Copilot Agent Host support and the `chat.plugins.enabled`
 setting. Availability may depend on VS Code preview features and organization
@@ -201,14 +201,14 @@ Python 3.11 or later is required. No third-party runtime dependencies are
 declared. With [uv](https://docs.astral.sh/uv/):
 
 ```sh
-uvx --from "git+https://github.com/Misty4119/upaw.git@v4.2.3" upaw --help
+uvx --from "git+https://github.com/Misty4119/upaw.git@v4.2.4" upaw --help
 ```
 
 This runs the help command in uv's temporary tool environment; it does not
 install a persistent `upaw` executable. To install a persistent tool, run:
 
 ```sh
-uv tool install --from "git+https://github.com/Misty4119/upaw.git@v4.2.3" universal-persistent-agent-workflow
+uv tool install --from "git+https://github.com/Misty4119/upaw.git@v4.2.4" universal-persistent-agent-workflow
 upaw --help
 ```
 
@@ -238,7 +238,7 @@ for the inspect-before-run sequence and verification limits.
 Download assets from the [GitHub Releases page](https://github.com/Misty4119/upaw/releases).
 Verify a downloaded artifact against `SHA256SUMS` from the same release.
 
-The [OpenAI Agent Plugin ZIP](https://github.com/Misty4119/upaw/releases/download/v4.2.3/UPAW-v4.2.3-OpenAI-Plugin.zip)
+The [OpenAI Agent Plugin ZIP](https://github.com/Misty4119/upaw/releases/download/v4.2.4/UPAW-v4.2.4-OpenAI-Plugin.zip)
 is a root-layout skills-only package with 27 skills, listing metadata, icons,
 license, privacy notice, and terms. It has no Python runtime or MCP server.
 Uploading it in the OpenAI developer portal creates a submission draft; it does

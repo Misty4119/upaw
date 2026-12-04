@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "upaw",
-  "version": "4.2.3",
+  "version": "4.2.4",
   "description": "A portable workflow framework for persistent AI agents, combining adaptive planning, evidence, recovery and governed improvement.",
   "author": {
     "name": "Misty4119",

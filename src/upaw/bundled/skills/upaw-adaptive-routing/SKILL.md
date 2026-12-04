@@ -3,7 +3,7 @@ name: upaw-adaptive-routing
 description: Choose proportionate UPAW effort, pattern, risk guards, persistence and collaboration when task complexity or host capability changes.
 license: Apache-2.0
 metadata:
-  version: "4.2.3"
+  version: "4.2.4"
 ---
 
 # Adaptive routing

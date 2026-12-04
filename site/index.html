@@ -375,7 +375,7 @@
           <div class="hero-command" aria-label="Install UPAW's primary skill with the Skills CLI">
             <div class="command-label"><span>Codex · project install</span><span>Node.js 22.20+</span></div>
             <div class="command-row">
-              <code id="hero-command">npx skills add https://github.com/Misty4119/upaw/tree/v4.2.3/skills/universal-persistent-agent-workflow -a codex</code>
+              <code id="hero-command">npx skills add https://github.com/Misty4119/upaw/tree/v4.2.4/skills/universal-persistent-agent-workflow -a codex</code>
               <button class="copy" type="button" data-copy="hero-command" data-status="hero-status" aria-describedby="hero-status">Copy</button>
             </div>
             <div class="copy-status" id="hero-status" aria-live="polite"></div>
@@ -463,7 +463,7 @@
             <div class="hero-command" aria-label="Install UPAW for Codex and Claude Code across projects">
               <div class="command-label"><span>Across your projects · Codex + Claude Code</span></div>
               <div class="command-row">
-                <code id="global-command">npx skills add https://github.com/Misty4119/upaw/tree/v4.2.3/skills/universal-persistent-agent-workflow --global --agent codex --agent claude-code</code>
+                <code id="global-command">npx skills add https://github.com/Misty4119/upaw/tree/v4.2.4/skills/universal-persistent-agent-workflow --global --agent codex --agent claude-code</code>
                 <button class="copy" type="button" data-copy="global-command" data-status="global-status" aria-describedby="global-status">Copy</button>
               </div>
               <div class="copy-status" id="global-status" aria-live="polite"></div>
@@ -477,19 +477,19 @@
                 <li class="host-option">
                   <h3>Claude Code · portable skill</h3>
                   <p>For a project-local install through the Skills CLI.</p>
-                  <div class="command-row"><code id="claude-command">npx skills add https://github.com/Misty4119/upaw/tree/v4.2.3/skills/universal-persistent-agent-workflow -a claude-code</code><button class="copy" type="button" data-copy="claude-command" data-status="claude-status" aria-describedby="claude-status">Copy</button></div>
+                  <div class="command-row"><code id="claude-command">npx skills add https://github.com/Misty4119/upaw/tree/v4.2.4/skills/universal-persistent-agent-workflow -a claude-code</code><button class="copy" type="button" data-copy="claude-command" data-status="claude-status" aria-describedby="claude-status">Copy</button></div>
                   <div class="copy-status" id="claude-status" aria-live="polite"></div>
                 </li>
                 <li class="host-option">
                   <h3>Claude Code · full plugin</h3>
-                  <p>Installs the 27-skill catalog. Requires Claude Code 2.1.292 or later; this command is pinned to v4.2.3.</p>
-                  <div class="command-row"><code id="claude-plugin-command">claude plugin install upaw --marketplace Misty4119/upaw#v4.2.3</code><button class="copy" type="button" data-copy="claude-plugin-command" data-status="claude-plugin-status" aria-describedby="claude-plugin-status">Copy</button></div>
+                  <p>Installs the 27-skill catalog. Requires Claude Code 2.1.292 or later; this command is pinned to v4.2.4.</p>
+                  <div class="command-row"><code id="claude-plugin-command">claude plugin install upaw --marketplace Misty4119/upaw#v4.2.4</code><button class="copy" type="button" data-copy="claude-plugin-command" data-status="claude-plugin-status" aria-describedby="claude-plugin-status">Copy</button></div>
                   <div class="copy-status" id="claude-plugin-status" aria-live="polite"></div>
                 </li>
                 <li class="host-option">
                   <h3>Codex CLI · full plugin</h3>
-                  <p>Run these two commands in order. The marketplace is pinned to v4.2.3.</p>
-                  <div class="command-row"><code id="codex-marketplace-command">codex plugin marketplace add Misty4119/upaw@v4.2.3</code><button class="copy" type="button" data-copy="codex-marketplace-command" data-status="codex-marketplace-status" aria-describedby="codex-marketplace-status">Copy</button></div>
+                  <p>Run these two commands in order. The marketplace is pinned to v4.2.4.</p>
+                  <div class="command-row"><code id="codex-marketplace-command">codex plugin marketplace add Misty4119/upaw@v4.2.4</code><button class="copy" type="button" data-copy="codex-marketplace-command" data-status="codex-marketplace-status" aria-describedby="codex-marketplace-status">Copy</button></div>
                   <div class="copy-status" id="codex-marketplace-status" aria-live="polite"></div>
                   <div class="command-row"><code id="codex-plugin-command">codex plugin add upaw@upaw</code><button class="copy" type="button" data-copy="codex-plugin-command" data-status="codex-plugin-status" aria-describedby="codex-plugin-status">Copy</button></div>
                   <div class="copy-status" id="codex-plugin-status" aria-live="polite"></div>
@@ -503,18 +503,18 @@
                 <li class="host-option">
                   <h3>GitHub Copilot CLI</h3>
                   <p>The <code>gh skill</code> installer is in public preview and requires GitHub CLI 2.90.0 or later.</p>
-                  <div class="command-row"><code id="copilot-command">gh skill install Misty4119/upaw universal-persistent-agent-workflow@v4.2.3 --agent github-copilot --scope user</code><button class="copy" type="button" data-copy="copilot-command" data-status="copilot-status" aria-describedby="copilot-status">Copy</button></div>
+                  <div class="command-row"><code id="copilot-command">gh skill install Misty4119/upaw universal-persistent-agent-workflow@v4.2.4 --agent github-copilot --scope user</code><button class="copy" type="button" data-copy="copilot-command" data-status="copilot-status" aria-describedby="copilot-status">Copy</button></div>
                   <div class="copy-status" id="copilot-status" aria-live="polite"></div>
                 </li>
                 <li class="host-option">
                   <h3>VS Code · repository plugin</h3>
                   <p>VS Code will ask before installing. Copilot Agent Host support and organization policy may affect availability.</p>
-                  <a class="text-link" href="https://vscode.dev/redirect?url=vscode%3A%2F%2Fchat-plugin%2Finstall%3Fsource%3DMisty4119%252Fupaw%2523v4.2.3%26plugin%3Dupaw">Open the UPAW marketplace install link ↗</a>
+                  <a class="text-link" href="https://vscode.dev/redirect?url=vscode%3A%2F%2Fchat-plugin%2Finstall%3Fsource%3DMisty4119%252Fupaw%2523v4.2.4%26plugin%3Dupaw">Open the UPAW marketplace install link ↗</a>
                 </li>
                 <li class="host-option">
                   <h3>Local Python runtime</h3>
                   <p>Optional command-line utilities and SQLite workflow records. This runs the help command in uv's temporary environment; see the <a href="https://github.com/Misty4119/upaw/blob/main/docs/INSTALLATION.md">installation guide</a> to install the CLI persistently.</p>
-                  <div class="command-row"><code id="runtime-command">uvx --from "git+https://github.com/Misty4119/upaw.git@v4.2.3" upaw --help</code><button class="copy" type="button" data-copy="runtime-command" data-status="runtime-status" aria-describedby="runtime-status">Copy</button></div>
+                  <div class="command-row"><code id="runtime-command">uvx --from "git+https://github.com/Misty4119/upaw.git@v4.2.4" upaw --help</code><button class="copy" type="button" data-copy="runtime-command" data-status="runtime-status" aria-describedby="runtime-status">Copy</button></div>
                   <div class="copy-status" id="runtime-status" aria-live="polite"></div>
                 </li>
               </ul>
@@ -544,7 +544,7 @@
     </main>
 
     <footer class="wrap">
-      <span>UPAW v4.2.3 · Apache-2.0 · A portable workflow for AI agents.</span>
+      <span>UPAW v4.2.4 · Apache-2.0 · A portable workflow for AI agents.</span>
       <nav aria-label="Project links">
         <a href="https://github.com/Misty4119/upaw/blob/main/docs/GETTING_STARTED.md">Getting started</a>
         <a href="https://github.com/Misty4119/upaw/blob/main/docs/ARCHITECTURE.md">Architecture</a>

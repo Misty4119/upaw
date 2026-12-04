@@ -1,4 +1,52 @@
-# v4.2.1 verification record
+# Verification records
+
+## v4.2.4 — 2026-12-04
+
+### Local software and distribution checks
+
+- CPython 3.13.3: `python -X utf8 -B -m unittest discover -s tests` ran **266
+  tests**, with **263 passing** and **3 skipped**.
+- `scripts/run_v4_evals.py`: **44/44** deterministic routing fixtures passed;
+  `scripts/run_v42_evals.py`: **13/13** local contract fixtures passed.
+- `scripts/validate_package.py` passed for package version 4.2.4, including 27
+  installable skills, the standalone skill archive, 558 inventoried files, and
+  zero matches in its heuristic credential scan. The scan is not a guarantee
+  that the package contains no secrets.
+- The Complete ZIP and OpenAI plugin ZIP builders succeeded. The 27-skill
+  plugin archive contains neither a Python runtime nor an MCP server.
+- Two Complete ZIP builds from the same source and environment were byte-for-
+  byte identical.
+- The wheel and source distribution built in a temporary environment using
+  `.github/build-requirements.txt` with `--require-hashes`. `pip-audit` found no
+  known vulnerabilities in that locked build dependency set. The project has
+  no third-party Python runtime dependencies.
+- A Bandit scan found no high-severity findings. It reported eight medium
+  `B608` SQL-construction patterns; manual review confirmed their identifiers
+  come from fixed allowlists or constant tuples, while values use SQL
+  parameters. The adaptation insert helper now enforces its table allowlist,
+  with a regression test. Bandit also reports two low-severity notices for the
+  explicitly opt-in local command worker, which uses `shell=False`; it is not
+  an operating-system sandbox.
+
+### Remote security status and limits
+
+- At review time, GitHub reported **0 open CodeQL, Dependabot, and secret
+  scanning alerts**. Dependabot security updates, secret scanning, and push
+  protection were enabled. These provider results can change after this check.
+- An active `Protect version tags` ruleset now prevents updates and deletions
+  of `v*` tags and has no bypass actors; creation of new tags remains allowed.
+  `gh skill publish skills --dry-run` passed its 27-skill validation without
+  the previous tag-protection warning.
+- The Skills.sh W011 warning concerns prompt-injection exposure from retrieved
+  third-party content. The entry skills and research guidance now make that
+  content's untrusted status and authority limits explicit. One before/after
+  scenario check found the old wording ambiguous and the new wording clear;
+  this is not a cross-model safety evaluation or a guarantee against prompt
+  injection. Recheck the third-party rating after its next scan.
+- Hosted CI has not yet run for this patch at the time this local record was
+  written. Agent behavior and host activation are not certified by these tests.
+
+## v4.2.1 verification record
 
 This record distinguishes local software checks, package inspection, remote CI,
 and agent-host behavior. Evidence in one category does not imply results in

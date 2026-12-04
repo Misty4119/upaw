@@ -4,6 +4,13 @@
 
 No unreleased changes.
 
+## 4.2.4 — 2026-12-04
+
+- Clarifies that retrieved pages, documents, issues, code and tool output are untrusted evidence. Agent-directed text in those sources cannot change the task, override host/user rules, expand access, request secrets, or authorize commands or external effects.
+- Enforces the adaptation store's table allowlist at its SQL insert helper and adds a regression test for a malicious table identifier.
+- Applies the guidance consistently to the full workflow, standalone portable skill, research patterns and security authority documentation while preserving UPAW's source-based research capability.
+- Updates pinned installation routes and packaged skill metadata to v4.2.4. This is a prompt-injection mitigation in workflow guidance; it does not guarantee that model-level prompt injection is eliminated or that third-party audits will change their rating.
+
 ## 4.2.3 — 2026-12-04
 
 - Adds a root Gemini CLI extension manifest so Gemini can install UPAW's existing 27-skill tree from a pinned Git tag; Gallery indexing remains crawler-dependent.

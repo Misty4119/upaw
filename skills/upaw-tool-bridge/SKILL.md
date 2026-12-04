@@ -3,7 +3,7 @@ name: upaw-tool-bridge
 description: Bind available native tools or workers to explicit input, side-effect, authority, retry and observation contracts.
 license: Apache-2.0
 metadata:
-  version: "4.2.3"
+  version: "4.2.4"
 ---
 
 # S4 — Native tool and host contract

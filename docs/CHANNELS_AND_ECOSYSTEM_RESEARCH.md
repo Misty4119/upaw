@@ -1,7 +1,8 @@
 # Additional distribution and ecosystem opportunities
 
-**Checked:** 2026-12-04. This is a dated snapshot; marketplace policies,
-supported client versions, and review queues can change.
+**Checked:** 2026-12-04 after v4.2.3 and before v4.2.4. This is a dated
+snapshot; marketplace policies, supported client versions, and review queues
+can change.
 
 ## Existing baseline
 
