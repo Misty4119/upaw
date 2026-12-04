@@ -48,11 +48,18 @@ maintainer reviewed the cited public platform documentation on this date.
 
 The Skills CLI documents anonymous install telemetry by default and provides
 opt-out controls. This belongs to the CLI provider, not UPAW; UPAW does not add
-its own installer telemetry. The Skills.sh grouping may not show until its
-directory has indexed UPAW. GitHub Pages can improve the product's share and
+its own installer telemetry. UPAW's Skills.sh page is indexed, but the custom
+grouping may not show until a CLI install with telemetry enabled follows the
+grouping configuration. GitHub Pages can improve the product's share and
 onboarding experience, but the amount of resulting traffic is unknown. Vendor
 directory submissions remain unpublished until reviewed and explicitly
 published by an eligible account.
+
+The UPAW page at [skills.sh/Misty4119/upaw](https://skills.sh/Misty4119/upaw)
+and its badge both returned HTTP 200 on this date; the badge reported one
+install. The custom categories were not visible on the rendered page. The
+maintainer did not trigger another CLI install with telemetry enabled to
+force an update; the grouping can be picked up during an ordinary install.
 
 The initial CodeQL setup completed successfully for `actions` and `python` on
 the existing `main` commit; both analyses reported zero results, warnings and

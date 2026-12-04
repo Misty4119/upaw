@@ -17,10 +17,12 @@ linked official documentation for current behavior.
   [agent paths](https://github.com/vercel-labs/skills/blob/main/docs/agents.md)
   and the dated
   [distribution ecosystem review](../research/distribution_ecosystem_review_2026-12-04.md).
-- **Skills.sh:** the root `skills.sh.json` groups UPAW's 27 installable entries
-  by workflow area. This only affects the directory page if the repository is
-  indexed; it does not change installation behavior. See the
-  [customization guide](https://www.skills.sh/docs/customize).
+- **Skills.sh:** UPAW has a live community directory page and the root
+  `skills.sh.json` groups its 27 installable entries by workflow area. The
+  grouping only affects the directory page after the CLI reports an install
+  with telemetry enabled; it does not change installation behavior. The
+  listing is confirmed, but the custom grouping was not yet visible when last
+  checked. See the [customization guide](https://www.skills.sh/docs/customize).
 - **Agent Plugins:** UPAW includes a v1.0.0 `plugin.json` and fixed `skills/`
   location, plus repository-hosted Claude Code and Codex marketplace catalogs.
   These self-managed catalogs are not official Anthropic/OpenAI directory

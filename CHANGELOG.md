@@ -7,6 +7,7 @@
 - Groups the 27 installable skills for Skills.sh discovery and validates the grouping against the source catalog.
 - Enables GitHub CodeQL default setup for Python and GitHub Actions; keeps skill, package, authorization and model behavior review as separate responsibilities.
 - Makes each GitHub Pages deployment artifact unique to its workflow attempt so a retry cannot select duplicate site bundles.
+- Links the verified UPAW Skills.sh community page and its live install-count badge; updates the Pages deploy action to its Node.js 24 release.
 
 ## 4.2.2 — 2026-12-04
 

@@ -88,7 +88,7 @@
     },
     {
       "path": ".github/workflows/pages.yml",
-      "sha256": "aefb11b284ff9c108e01ce9694d5f137368db9cb802cdf63dc43510a0240c5ec",
+      "sha256": "9b9bfa39dd137a3af49024626117496b68d127ead2c8e38046f8c63e9e923bcb",
       "bytes": 1490
     },
     {
@@ -103,8 +103,8 @@
     },
     {
       "path": "CHANGELOG.md",
-      "sha256": "f48282f4f8a69837268b35e229be8972e209266ccd3c5b76a4ebf84fc90a4ebe",
-      "bytes": 7629
+      "sha256": "1c66a642dc596be9f593d9e54ab4abb246522f67bf97a579cf4c733e4cab3290",
+      "bytes": 7773
     },
     {
       "path": "CODE_OF_CONDUCT.md",
@@ -143,13 +143,13 @@
     },
     {
       "path": "README.md",
-      "sha256": "2cfd5922b62969f05f934a9a223851e5d02f16645afc6cc740ccb5b421bf7812",
-      "bytes": 7679
+      "sha256": "15d8c635b6a5837c83d2212276918181ebd729115f96446dcffd414da0a67722",
+      "bytes": 7764
     },
     {
       "path": "README.zh-TW.md",
-      "sha256": "2d06b3c2a8c36c495297598d3d6e1403818d915b8a749483ebcb349035b142b6",
-      "bytes": 7267
+      "sha256": "717ba486076c4fd1cd526d7fd3f00f7f0933b4d728ebca0eb8a9a13244c34879",
+      "bytes": 7352
     },
     {
       "path": "SECURITY.md",
@@ -513,8 +513,8 @@
     },
     {
       "path": "docs/RESEARCH_AND_COMPATIBILITY.md",
-      "sha256": "c8dfb7f5986e563d1ff5098d71add50f10a9acffbba6306ae3016b1640aa4e09",
-      "bytes": 6255
+      "sha256": "94d4d9bcadc90981f0ce0a1f23c726012879ec3ef6d5ad2899226ab68db77a49",
+      "bytes": 6425
     },
     {
       "path": "docs/VERIFICATION.md",
@@ -773,8 +773,8 @@
     },
     {
       "path": "research/distribution_ecosystem_review_2026-12-04.md",
-      "sha256": "5562e0dae7df8329fafcca114f484a62eb711ba0e479786c01b2df604b5a059e",
-      "bytes": 4235
+      "sha256": "a553ea7a82bea0011f1451b1b060116c718464d0773bc1d0553ad7df6bbc35fb",
+      "bytes": 4686
     },
     {
       "path": "research/ecosystem_review.md",
@@ -978,13 +978,13 @@
     },
     {
       "path": "scripts/validate_package.py",
-      "sha256": "08cafed7c1f7cebf6c340b5f38b6cf24d90904cb4538d72dffe7fffdc7004704",
-      "bytes": 13333
+      "sha256": "39a4b403ad335308bd6e1ec28b64ad069b8715f01d8ab3702b3e628960620b96",
+      "bytes": 13472
     },
     {
       "path": "site/index.html",
-      "sha256": "1a41ceb72ad9f093392348de69fa204166bcb2ffe71db0229dc1530526120469",
-      "bytes": 18714
+      "sha256": "c5f2bdb8a161b4894b4fd7e9340aecc7d3ea87d86b543302671f2165aec3ce32",
+      "bytes": 18792
     },
     {
       "path": "site/robots.txt",
