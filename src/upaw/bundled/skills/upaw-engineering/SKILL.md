@@ -3,7 +3,7 @@ name: upaw-engineering
 description: Design, implement, integrate and verify bounded software changes with exact baselines, meaningful tests and honest deployment boundaries.
 license: Apache-2.0
 metadata:
-  version: "4.2.2"
+  version: "4.2.3"
 ---
 
 # S3 — Software engineering

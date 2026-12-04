@@ -219,9 +219,42 @@ class RuntimeRegressionTests(unittest.TestCase):
         self.task()
         self.command()
         task_transition(self.s, "T", "cancelled")
-        self.assertFalse(run_once(self.s, allow_commands=True)["claimed"])
+        self.assertFalse(run_once(self.s, allow_commands=True, job_id="J")["claimed"])
         self.assertEqual(show_job(self.s, "J")["job"]["state"], "cancelled")
         self.assertFalse((self.root / "sentinel.txt").exists())
+
+    def test_local_command_opt_in_requires_specific_job_selection(self):
+        self.task()
+        self.command()
+        result = run_once(self.s, allow_commands=True)
+        self.assertFalse(result.get("claimed", False))
+        self.assertEqual(show_job(self.s, "J")["job"]["state"], "queued")
+        self.assertFalse((self.root / "sentinel.txt").exists())
+
+    def test_external_worker_must_select_exact_local_command_job(self):
+        self.task()
+        self.command()
+        with self.assertRaises(WorkflowError):
+            claim_job(self.s, "worker", allow_commands=True)
+        self.assertEqual(show_job(self.s, "J")["job"]["state"], "queued")
+        exact = claim_job(self.s, "worker", allow_commands=True, job_id="J")
+        self.assertTrue(exact["claimed"])
+        self.assertEqual(exact["job"]["id"], "J")
+
+    def test_local_command_discards_stdout_and_stderr_without_buffering_them(self):
+        self.task()
+        submit_job(self.s, {"job_id":"J", "task_id":"T", "kind":"local-command",
+                            "argv":[sys.executable, "-c",
+                                    "import sys; sys.stdout.write('x'*1048576); sys.stderr.write('y'*1048576)"],
+                            "timeout_seconds":5})
+        result = run_once(self.s, allow_commands=True, job_id="J")
+        self.assertTrue(result["ok"])
+        self.assertEqual(result["state"], "awaiting_review")
+        self.assertEqual(result["result"]["returncode"], 0)
+        self.assertNotIn("stdout_sha256", result["result"])
+        self.assertNotIn("stderr_sha256", result["result"])
+        self.assertNotIn("stdout_bytes", result["result"])
+        self.assertNotIn("stderr_bytes", result["result"])
 
     def test_cancellation_after_claim_before_execution_stops_command(self):
         self.task()
@@ -232,14 +265,14 @@ class RuntimeRegressionTests(unittest.TestCase):
             task_transition(self.s, "T", "cancelled")
             return result
         with patch("upaw.durable.claim_job", side_effect=claim_then_cancel):
-            result = run_once(self.s, allow_commands=True)
+            result = run_once(self.s, allow_commands=True, job_id="J")
         self.assertEqual(result["state"], "cancelled")
         self.assertFalse((self.root / "sentinel.txt").exists())
 
     def test_command_cannot_use_checked_status_to_bypass_task_gate(self):
         self.task()
         self.command()
-        claim = claim_job(self.s, "worker", allow_commands=True)["job"]
+        claim = claim_job(self.s, "worker", allow_commands=True, job_id="J")["job"]
         with self.assertRaises(WorkflowError):
             finish_claim(self.s, "J", "worker", claim["epoch"], "checked", {"ok":True})
 

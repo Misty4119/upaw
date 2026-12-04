@@ -31,6 +31,8 @@ TEXT_FILENAMES = {"LICENSE", "NOTICE", ".gitignore", ".gitattributes", "CODEOWNE
 MAX_MEMBER_BYTES = 16 * 1024 * 1024
 MAX_ARCHIVE_BYTES = 64 * 1024 * 1024
 PLUGIN_IMAGE_FILES = {"plugin-assets/upaw-logo.png", "plugin-assets/upaw-logo-dark.png"}
+SITE_IMAGE_FILES = {"site/assets/upaw-social-card.png"}
+PUBLISHABLE_IMAGE_FILES = PLUGIN_IMAGE_FILES | SITE_IMAGE_FILES
 
 
 def safe_relative(value):
@@ -64,11 +66,21 @@ def _ignored(path):
     relative = path.as_posix()
     if relative == ".agents/plugins/marketplace.json":
         return False
+    # Keep historical single-skill archives in Git for provenance, but include
+    # only the current archive in a newly built Complete distribution.
+    if _is_historical_single_skill_archive(path):
+        return True
     if relative == "docs/superpowers/plans" or relative.startswith("docs/superpowers/plans/"):
         return True
     return (any(part in IGNORED or part.endswith(".egg-info") for part in path.parts)
             or path.suffix in (".pyc", ".pyo") or path.as_posix() == ".upaw-install.json"
             or path.as_posix() in IGNORED_FILES)
+
+
+def _is_historical_single_skill_archive(path):
+    return (path.parts[:1] == ("distributions",)
+            and re.fullmatch(r"UPAW-v\d+\.\d+\.\d+-Single-Skill\.zip", path.name)
+            and path.name != SINGLE_NAME)
 
 
 def _is_text_path(path):
@@ -98,7 +110,7 @@ def collect_source(root, *, allow_new_files=False):
         if rel.as_posix() == "MANIFEST.json":
             continue
         allowed_zip = rel.as_posix() == "distributions/" + SINGLE_NAME
-        allowed_image = rel.as_posix() in PLUGIN_IMAGE_FILES
+        allowed_image = rel.as_posix() in PUBLISHABLE_IMAGE_FILES
         require(_is_text_path(path) or allowed_zip or allowed_image,
                 f"Unexpected file type in source: {rel}")
         require(not path.name.startswith(".env") and path.suffix not in (".key", ".pem", ".p12"),
@@ -377,7 +389,7 @@ def verify_archive(archive, *, require_manifest=False, single_skill=False):
             require(rel not in seen and info.file_size <= MAX_MEMBER_BYTES, "Duplicate or oversized archive member")
             seen.add(rel)
             require(_is_text_path(Path(rel)) or rel == "distributions/" + SINGLE_NAME
-                    or rel in PLUGIN_IMAGE_FILES,
+                    or rel in PUBLISHABLE_IMAGE_FILES,
                     "Unexpected archive file type")
         for info in infos:
             rel = info.filename[len(PACKAGE) + 1:]

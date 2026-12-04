@@ -8,12 +8,12 @@ from unittest.mock import patch
 from datetime import datetime, timezone, timedelta
 from dataclasses import asdict
 
-from upaw.core import Store, init, WorkflowError, object_digest, digest
+from upaw.core import Store, init, WorkflowError, object_digest, digest, VERSION
 from upaw.v4 import task_create, task_transition
 from upaw.durable import (runtime_init, submit_job, claim_job, run_once, finish_claim,
                           heartbeat, list_jobs, prepare_effect, show_effect, dispatch_effect, reconcile_effect, capsule)
 from upaw.adapters import Operation, AuthorityDecision, EffectReceipt
-from upaw.portable import profiles, capability_report, install, uninstall, destination
+from upaw.portable import profiles, capability_report, install, uninstall, destination, verify_source_package
 
 class Host:
     def __init__(self, *, allow=True, fail=False, verify=True, stale=False):
@@ -69,7 +69,7 @@ class NewRuntimeTests(unittest.TestCase):
         import sys
         submit_job(self.s,{'job_id':'J-1','task_id':'T-1','kind':'local-command',
                             'argv':[sys.executable,'-c',"print('test-only')"], 'timeout_seconds':3})
-        res=run_once(self.s,allow_commands=True)
+        res=run_once(self.s,allow_commands=True,job_id='J-1')
         self.assertTrue(res['ok']);self.assertEqual(res['state'],'awaiting_review')
         self.assertNotIn('test-only',json.dumps(res))
     def test_stale_lease_cannot_finish(self):
@@ -88,9 +88,9 @@ class NewRuntimeTests(unittest.TestCase):
         self.assertTrue(heartbeat(self.s,'J-1','owner-A',claimed['epoch'])['ok'])
     def test_abandoned_command_is_uncertain_and_not_retried(self):
         submit_job(self.s,{'job_id':'J-1','task_id':'T-1','kind':'local-command','argv':['python','--version']})
-        claim=claim_job(self.s,'owner-A',allow_commands=True)['job']
+        claim=claim_job(self.s,'owner-A',allow_commands=True,job_id='J-1')['job']
         with self.s.tx():self.s.conn.execute('UPDATE runtime_jobs SET lease_until=0 WHERE id=?',('J-1',))
-        self.assertFalse(claim_job(self.s,'owner-B',allow_commands=True)['claimed'])
+        self.assertFalse(claim_job(self.s,'owner-B',allow_commands=True,job_id='J-1')['claimed'])
         self.assertEqual(list_jobs(self.s)['jobs'][0]['state'],'uncertain')
     def test_readonly_reclaim_stops_at_attempt_budget(self):
         self.submit_file(max_attempts=2)
@@ -193,6 +193,32 @@ class PortableTests(unittest.TestCase):
         with patch('upaw.portable._source_root',return_value=mutated):
             with self.assertRaises(WorkflowError):install(target=self.root,apply=True)
         self.assertFalse(destination(self.root,'generic').exists())
+    def test_source_package_rejects_oversized_single_member_before_hashing(self):
+        source=self.root/'oversized-file';source.mkdir()
+        members={'SKILL.md':b'x','scripts/upaw.py':b'x','src/upaw/core.py':b'x','large.bin':b'123456'}
+        import hashlib
+        for rel,data in members.items():
+            p=source/rel;p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(data)
+        manifest={'package':'universal-persistent-agent-workflow','version':VERSION,'files':[
+            {'path':rel,'sha256':hashlib.sha256(data).hexdigest(),'bytes':len(data)} for rel,data in members.items()]}
+        (source/'MANIFEST.json').write_text(json.dumps(manifest),encoding='utf-8')
+        with patch('upaw.portable.MAX_MEMBER_BYTES',5),patch('upaw.portable.file_digest') as hash_file:
+            with self.assertRaisesRegex(WorkflowError,'too large'):
+                verify_source_package(source)
+            hash_file.assert_not_called()
+    def test_source_package_rejects_aggregate_size_before_hashing(self):
+        source=self.root/'oversized-total';source.mkdir()
+        members={'SKILL.md':b'x','scripts/upaw.py':b'x','src/upaw/core.py':b'x','one.bin':b'1234','two.bin':b'5678'}
+        import hashlib
+        for rel,data in members.items():
+            p=source/rel;p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(data)
+        manifest={'package':'universal-persistent-agent-workflow','version':VERSION,'files':[
+            {'path':rel,'sha256':hashlib.sha256(data).hexdigest(),'bytes':len(data)} for rel,data in members.items()]}
+        (source/'MANIFEST.json').write_text(json.dumps(manifest),encoding='utf-8')
+        with patch('upaw.portable.MAX_MEMBER_BYTES',100),patch('upaw.portable.MAX_ARCHIVE_BYTES',10),patch('upaw.portable.file_digest') as hash_file:
+            with self.assertRaisesRegex(WorkflowError,'total size'):
+                verify_source_package(source)
+            hash_file.assert_not_called()
     def test_symlink_target_rejected(self):
         link=self.root/'link';link.symlink_to(self.root,target_is_directory=True)
         with self.assertRaises(WorkflowError):destination(link,'generic')

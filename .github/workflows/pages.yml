@@ -34,6 +34,7 @@ jobs:
           site_dir="$RUNNER_TEMP/upaw-site"
           mkdir -p "$site_dir/assets"
           cp site/index.html site/robots.txt site/sitemap.xml "$site_dir/"
+          cp site/assets/upaw-social-card.png "$site_dir/assets/upaw-social-card.png"
           cp plugin-assets/upaw-logo.png "$site_dir/assets/upaw-logo.png"
           cp plugin-assets/upaw-logo-dark.png "$site_dir/assets/upaw-logo-dark.png"
       - name: Upload Pages artifact

@@ -4,11 +4,21 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="UPAW is one coherent workflow framework for AI agents: plan proportionately, work within host authority, verify outcomes and resume safely.">
-    <meta name="theme-color" content="#f5f7fc">
+    <meta name="theme-color" content="#f5f7fc" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#0d1020" media="(prefers-color-scheme: dark)">
     <meta property="og:type" content="website">
+    <meta property="og:url" content="https://misty4119.github.io/upaw/">
     <meta property="og:title" content="UPAW — A workflow framework for AI agents">
     <meta property="og:description" content="Plan proportionately. Act within authority. Verify outcomes. Continue safely.">
-    <meta property="og:image" content="https://misty4119.github.io/upaw/assets/upaw-logo.png">
+    <meta property="og:image" content="https://misty4119.github.io/upaw/assets/upaw-social-card.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="UPAW: Universal Persistent Agent Workflow. Plan proportionately, act within authority, verify outcomes and continue safely.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="UPAW — A workflow framework for AI agents">
+    <meta name="twitter:description" content="Plan proportionately. Act within authority. Verify outcomes. Continue safely.">
+    <meta name="twitter:image" content="https://misty4119.github.io/upaw/assets/upaw-social-card.png">
+    <link rel="canonical" href="https://misty4119.github.io/upaw/">
     <link rel="icon" type="image/png" href="assets/upaw-logo.png">
     <title>UPAW — A workflow framework for AI agents</title>
     <style>
@@ -26,7 +36,11 @@
         --shadow: 0 24px 70px rgb(31 38 84 / 9%);
       }
       * { box-sizing: border-box; }
-      html { scroll-behavior: smooth; }
+      html { scroll-behavior: smooth; scroll-padding-top: 1rem; }
+      h1, h2, h3 { text-wrap: balance; }
+      a:focus-visible, button:focus-visible { outline: 3px solid var(--teal); outline-offset: 4px; }
+      .skip-link { position: absolute; top: 8px; left: 8px; z-index: 10; padding: 10px 14px; border-radius: 8px; background: var(--surface); color: var(--ink); transform: translateY(-160%); }
+      .skip-link:focus { transform: translateY(0); }
       body {
         margin: 0;
         background:
@@ -63,11 +77,18 @@
       .hero-art picture { z-index: 1; display: block; width: min(76%, 300px); filter: drop-shadow(0 20px 24px rgb(36 39 93 / 14%)); }
       .hero-art img { display: block; width: 100%; height: auto; border-radius: 25%; }
       .hero-note { position: absolute; right: 20px; bottom: 17px; z-index: 2; color: var(--muted); font-size: 11px; letter-spacing: .04em; }
-      .section { padding-block: 82px; border-top: 1px solid var(--line); }
+      .section { padding-block: 82px; border-top: 1px solid var(--line); scroll-margin-top: 1rem; }
       .section-head { display: flex; align-items: end; justify-content: space-between; gap: 32px; margin-bottom: 28px; }
       h2 { margin: 9px 0 0; font-size: clamp(28px, 4vw, 42px); line-height: 1.08; letter-spacing: -.045em; }
       .section-head p { max-width: 430px; margin: 0; color: var(--muted); }
       .install-grid, .feature-grid, .route-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+      .native-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 24px; }
+      .native-heading { margin: 28px 0 0; font-size: 18px; letter-spacing: -.025em; }
+      .native-grid .card { padding: 20px; }
+      .native-grid .command { align-items: start; }
+      .native-grid .copy { margin-left: auto; }
+      .native-grid code { overflow-wrap: anywhere; }
+      .native-link { display: inline-flex; min-height: 40px; align-items: center; margin-top: 18px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 9px; background: var(--surface-soft); color: var(--ink); font-size: 13px; font-weight: 700; text-decoration: none; }
       .card { min-width: 0; padding: 24px; border: 1px solid var(--line); border-radius: 20px; background: var(--surface); box-shadow: 0 10px 28px rgb(31 38 84 / 4%); }
       .card-top { display: flex; align-items: start; justify-content: space-between; gap: 15px; }
       .card h3 { margin: 0; font-size: 18px; letter-spacing: -.025em; }
@@ -102,6 +123,7 @@
         .hero { grid-template-columns: 1fr; gap: 34px; padding-top: 50px; }
         .hero-art { min-height: 300px; }
         .route-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .native-grid { grid-template-columns: 1fr; }
         .section-head { display: block; }
         .section-head p { margin-top: 13px; }
         .boundary { grid-template-columns: 1fr; gap: 16px; }
@@ -145,12 +167,13 @@
     </style>
   </head>
   <body>
-    <div class="wrap">
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <div class="wrap" id="top">
       <header class="topbar">
         <a class="brand" href="#top" aria-label="UPAW home">
           <picture>
             <source media="(prefers-color-scheme: dark)" srcset="assets/upaw-logo-dark.png">
-            <img src="assets/upaw-logo.png" alt="">
+            <img src="assets/upaw-logo.png" alt="" width="1254" height="1254">
           </picture>
           <span class="wordmark">UPAW<small>Universal Persistent Agent Workflow</small></span>
         </a>
@@ -163,7 +186,7 @@
         </nav>
       </header>
 
-      <main id="top">
+      <main id="main-content">
         <section class="hero" aria-labelledby="hero-title">
           <div>
             <span class="eyebrow">One framework · 27 installable skills</span>
@@ -177,7 +200,7 @@
           <div class="hero-art" aria-label="UPAW workflow mark">
             <picture>
               <source media="(prefers-color-scheme: dark)" srcset="assets/upaw-logo-dark.png">
-              <img src="assets/upaw-logo.png" alt="UPAW mark: connected workflow nodes moving in a continuous cycle">
+              <img src="assets/upaw-logo.png" alt="UPAW mark: connected workflow nodes moving in a continuous cycle" width="1254" height="1254">
             </picture>
             <span class="hero-note">Orient → act → verify → continue</span>
           </div>
@@ -186,21 +209,39 @@
         <section class="section" id="install" aria-labelledby="install-title">
           <div class="section-head">
             <div><span class="eyebrow">Start with one command</span><h2 id="install-title">Use it where you work.</h2></div>
-            <p>Install the portable core skill with the community Skills CLI. Choose project scope to share it with a repository, or global scope to use it across projects.</p>
+            <p>Start with the portable skill, or choose a native install for the agent host you use. Each option names what it installs and where it comes from.</p>
           </div>
           <div class="install-grid">
             <article class="card">
               <div class="card-top"><div><h3>For this project</h3><p>Available to agents working in the current repository.</p></div><span class="scope">Project</span></div>
-              <div class="command"><code id="project-command">npx skills add https://github.com/Misty4119/upaw/tree/v4.2.2/skills/universal-persistent-agent-workflow --agent codex --agent claude-code</code><button class="copy" type="button" data-copy="project-command">Copy</button></div>
+              <div class="command"><code id="project-command">npx skills add https://github.com/Misty4119/upaw/tree/v4.2.3/skills/universal-persistent-agent-workflow --agent codex --agent claude-code</code><button class="copy" type="button" data-copy="project-command">Copy</button></div>
               <div class="copy-status" id="project-status" aria-live="polite"></div>
             </article>
             <article class="card">
               <div class="card-top"><div><h3>Across your projects</h3><p>Install for Codex and Claude Code in your user profile.</p></div><span class="scope">Global</span></div>
-              <div class="command"><code id="global-command">npx skills add https://github.com/Misty4119/upaw/tree/v4.2.2/skills/universal-persistent-agent-workflow --global --agent codex --agent claude-code</code><button class="copy" type="button" data-copy="global-command">Copy</button></div>
+              <div class="command"><code id="global-command">npx skills add https://github.com/Misty4119/upaw/tree/v4.2.3/skills/universal-persistent-agent-workflow --global --agent codex --agent claude-code</code><button class="copy" type="button" data-copy="global-command">Copy</button></div>
               <div class="copy-status" id="global-status" aria-live="polite"></div>
             </article>
           </div>
-          <p class="small-note">Requires Node.js 22.20+. The CLI manages host-specific skill paths and can update installed skills. <a href="https://github.com/Misty4119/upaw/blob/main/docs/INSTALLATION.md">See platform and plugin options</a>.</p>
+          <h3 class="native-heading">Native host installs</h3>
+          <div class="native-grid">
+            <article class="card">
+              <div class="card-top"><div><h3>Gemini CLI</h3><p>Install the primary workflow skill with Gemini's built-in manager.</p></div><span class="scope">Skill</span></div>
+              <div class="command"><code id="gemini-command">gemini skills install https://github.com/Misty4119/upaw --path skills/universal-persistent-agent-workflow --scope user</code><button class="copy" type="button" data-copy="gemini-command">Copy</button></div>
+              <div class="copy-status" id="gemini-status" aria-live="polite"></div>
+            </article>
+            <article class="card">
+              <div class="card-top"><div><h3>GitHub Copilot CLI</h3><p>Install the primary workflow skill into your user profile.</p></div><span class="scope">Skill</span></div>
+              <div class="command"><code id="copilot-command">gh skill install Misty4119/upaw universal-persistent-agent-workflow@v4.2.3 --agent github-copilot --scope user</code><button class="copy" type="button" data-copy="copilot-command">Copy</button></div>
+              <div class="copy-status" id="copilot-status" aria-live="polite"></div>
+            </article>
+            <article class="card">
+              <div class="card-top"><div><h3>VS Code</h3><p>Open the GitHub-hosted marketplace and install the full plugin.</p></div><span class="scope">Plugin</span></div>
+              <a class="native-link" href="https://vscode.dev/redirect?url=vscode%3A%2F%2Fchat-plugin%2Finstall%3Fsource%3DMisty4119%252Fupaw%2523v4.2.3%26plugin%3Dupaw">Open in VS Code ↗</a>
+              <p class="small-note">VS Code asks you to confirm. Copilot Agent Host support and organization policy can affect availability.</p>
+            </article>
+          </div>
+          <p class="small-note">The <code>gh skill</code> command is currently in preview. A pinned Gemini CLI extension bundles all 27 skills; its public Gallery discovery is automatic and may take time after the repository manifest, topic and release tag are present. <a href="https://github.com/Misty4119/upaw/blob/main/docs/INSTALLATION.md">See full-extension, plugin and manual install options</a>.</p>
         </section>
 
         <section class="section" aria-labelledby="workflow-title">
@@ -223,7 +264,7 @@
           </div>
           <div class="feature-grid">
             <article class="feature"><h3>Portable skills</h3><p>Use the primary workflow or install focused skills for planning, research, engineering, evidence, recovery and more.</p></article>
-            <article class="feature"><h3>Native marketplaces</h3><p>Install the full skill set through the repository-hosted Claude Code and Codex plugin catalogs.</p></article>
+            <article class="feature"><h3>Native host installs</h3><p>Use repository-hosted Claude Code, Codex and VS Code plugin catalogs, Gemini CLI extensions, or GitHub Copilot CLI skills.</p></article>
             <article class="feature"><h3>Optional local runtime</h3><p>Use the Python CLI and SQLite workflow records when local inspection or persistence helps.</p></article>
           </div>
         </section>
@@ -237,7 +278,7 @@
       </main>
 
       <footer>
-        <span>UPAW v4.2.2 · Apache-2.0 · Built for inspectable, local-first workflows.</span>
+        <span>UPAW v4.2.3 · Apache-2.0 · Built for inspectable, local-first workflows.</span>
         <nav aria-label="Project links">
           <a href="https://github.com/Misty4119/upaw/blob/main/docs/GETTING_STARTED.md">Getting started</a>
           <a href="https://github.com/Misty4119/upaw/blob/main/docs/ARCHITECTURE.md">Architecture</a>

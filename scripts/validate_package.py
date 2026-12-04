@@ -57,6 +57,7 @@ class _SiteInventory(HTMLParser):
         self.title = False
         self.description = False
         self.logo_sources = set()
+        self.meta = {}
 
     def handle_startendtag(self, tag, attrs):
         self.handle_starttag(tag, attrs)
@@ -68,6 +69,10 @@ class _SiteInventory(HTMLParser):
     def handle_starttag(self, tag, attrs):
         self._tag = tag
         values = dict(attrs)
+        if tag == "meta":
+            key = values.get("property") or values.get("name")
+            if key:
+                self.meta[key.lower()] = values.get("content", "")
         if tag == "meta" and values.get("name", "").lower() == "description":
             self.description = bool(values.get("content", "").strip())
         if tag == "img" and values.get("alt", "").strip():
@@ -81,6 +86,10 @@ class _SiteInventory(HTMLParser):
 
 
 def _validate_discovery_assets(members):
+    gemini = strict_json(members["gemini-extension.json"].decode("utf-8"))
+    require(gemini.get("name") == "upaw" and gemini.get("version") == VERSION and
+            bool(gemini.get("description")), "Gemini CLI extension manifest must match the package version")
+
     config = strict_json(members["skills.sh.json"].decode("utf-8"))
     require(isinstance(config, dict) and
             config.get("$schema") == "https://skills.sh/schemas/skills.sh.schema.json" and
@@ -106,6 +115,31 @@ def _validate_discovery_assets(members):
             "Website install links and version label must match the current package version")
     require("https://skills.sh/Misty4119/upaw" in page,
             "Website must link to UPAW's live community skills directory listing")
+    require("gemini skills install https://github.com/Misty4119/upaw --path skills/universal-persistent-agent-workflow --scope user" in page,
+            "Website must include the Gemini CLI native skill install command")
+    require(f"universal-persistent-agent-workflow@v{VERSION}" in page,
+            "Website must include a version-pinned GitHub Copilot CLI skill install command")
+    require("vscode.dev/redirect?url=vscode%3A%2F%2Fchat-plugin%2Finstall" in page and
+            f"%2523v{VERSION}" in page,
+            "Website must include a version-pinned VS Code plugin install link")
+    require('class="skip-link"' in page and 'href="#main-content"' in page and
+            'id="main-content"' in page and "a:focus-visible" in page,
+            "Website must provide keyboard skip navigation and visible focus styles")
+    require('media="(prefers-color-scheme: dark)"' in page and
+            'meta property="og:url"' in page and 'rel="canonical"' in page,
+            "Website must declare its canonical URL and light/dark browser theme colors")
+    require(parser.meta.get("og:image") == "https://misty4119.github.io/upaw/assets/upaw-social-card.png" and
+            parser.meta.get("twitter:image") == parser.meta.get("og:image") and
+            parser.meta.get("twitter:card") == "summary_large_image" and
+            parser.meta.get("og:image:width") == "1200" and parser.meta.get("og:image:height") == "630",
+            "Website must advertise a standard-size social preview image")
+    social_image = members.get("site/assets/upaw-social-card.png", b"")
+    require(social_image.startswith(b"\x89PNG\r\n\x1a\n") and
+            int.from_bytes(social_image[16:20], "big") == 1200 and
+            int.from_bytes(social_image[20:24], "big") == 630,
+            "Social preview image must be a valid 1200x630 PNG")
+    require('width="1254" height="1254"' in page,
+            "Website logo images must declare intrinsic dimensions")
     require(parser.logo_sources == {"assets/upaw-logo.png", "assets/upaw-logo-dark.png"},
             "Website must include accessible light and dark UPAW logos")
     require("google-analytics" not in page.lower() and "googletagmanager" not in page.lower() and

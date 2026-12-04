@@ -15,7 +15,7 @@ UPAW is an independent product with a single workflow model—not a loose collec
 
 Install the main skill into a project with the community Skills CLI (Node.js 22.20+):
 
-    npx skills add https://github.com/Misty4119/upaw/tree/v4.2.2/skills/universal-persistent-agent-workflow -a codex
+    npx skills add https://github.com/Misty4119/upaw/tree/v4.2.3/skills/universal-persistent-agent-workflow -a codex
 
 For Claude Code, use `-a claude-code`. The CLI installs the self-contained portable skill; it does not install or run the optional Python runtime. See [all installation choices](docs/INSTALLATION.md).
 
@@ -29,6 +29,22 @@ For Codex CLI, add the repository marketplace and install its plugin:
 
     codex plugin marketplace add Misty4119/upaw
     codex plugin add upaw@upaw
+
+For Gemini CLI, install the primary skill with its native skill manager:
+
+    gemini skills install https://github.com/Misty4119/upaw --path skills/universal-persistent-agent-workflow --scope user
+
+To install all 27 skills as a pinned extension, see the [Gemini CLI options](docs/INSTALLATION.md#gemini-cli).
+
+For GitHub Copilot CLI, install the primary skill (the `gh skill` feature is in
+preview):
+
+    gh skill install Misty4119/upaw universal-persistent-agent-workflow@v4.2.3 --agent github-copilot --scope user
+
+For VS Code, open UPAW's repository marketplace install link and review the
+consent prompt:
+
+[Install UPAW in VS Code](https://vscode.dev/redirect?url=vscode%3A%2F%2Fchat-plugin%2Finstall%3Fsource%3DMisty4119%252Fupaw%2523v4.2.3%26plugin%3Dupaw)
 
 Use one UPAW delivery route per host; installing both the standalone primary skill and full plugin loads the primary workflow twice.
 
@@ -46,16 +62,20 @@ Then ask your agent to do a real task. UPAW keeps simple work direct and helps s
 
 | Need | Install | Includes |
 | --- | --- | --- |
-| Use UPAW as an agent skill | `npx skills add https://github.com/Misty4119/upaw/tree/v4.2.2/skills/universal-persistent-agent-workflow -a codex` | Portable instructions, references, assets, license and attribution notice |
-| Install for Codex and Claude Code across projects | `npx skills add https://github.com/Misty4119/upaw/tree/v4.2.2/skills/universal-persistent-agent-workflow --global --agent codex --agent claude-code` | One global install routed to each host's skill directory |
+| Use UPAW as an agent skill | `npx skills add https://github.com/Misty4119/upaw/tree/v4.2.3/skills/universal-persistent-agent-workflow -a codex` | Portable instructions, references, assets, license and attribution notice |
+| Install for Codex and Claude Code across projects | `npx skills add https://github.com/Misty4119/upaw/tree/v4.2.3/skills/universal-persistent-agent-workflow --global --agent codex --agent claude-code` | One global install routed to each host's skill directory |
 | Install the full plugin in Claude Code | `claude plugin install upaw --marketplace Misty4119/upaw` | All 27 skills from the repository marketplace; Claude Code 2.1.292+ |
 | Install the full plugin in Codex CLI | `codex plugin marketplace add Misty4119/upaw` then `codex plugin add upaw@upaw` | All 27 skills from the repository marketplace |
-| Use the local CLI from a release | `uvx --from "git+https://github.com/Misty4119/upaw.git@v4.2.2" upaw --help` | Python CLI and bundled portable resources |
+| Install the primary skill in Gemini CLI | `gemini skills install https://github.com/Misty4119/upaw --path skills/universal-persistent-agent-workflow --scope user` | Native skill install from the repository's default branch; for a pinned full extension see the install guide |
+| Install the full extension in Gemini CLI | `gemini extensions install https://github.com/Misty4119/upaw --ref v4.2.3` | All 27 skills from a pinned tag; public Gallery indexing is automatic after the manifest, topic, and tag are present |
+| Install the primary skill in GitHub Copilot CLI | `gh skill install Misty4119/upaw universal-persistent-agent-workflow@v4.2.3 --agent github-copilot --scope user` | Version-pinned primary skill; `gh skill` is currently in preview |
+| Install the full plugin in VS Code | [Open UPAW in VS Code](https://vscode.dev/redirect?url=vscode%3A%2F%2Fchat-plugin%2Finstall%3Fsource%3DMisty4119%252Fupaw%2523v4.2.3%26plugin%3Dupaw) | Repository marketplace route for Copilot Agent Host; preview and organization-policy availability may vary |
+| Use the local CLI from a release | `uvx --from "git+https://github.com/Misty4119/upaw.git@v4.2.3" upaw --help` | Python CLI and bundled portable resources |
 | Inspect or develop the framework | Download the Complete ZIP or clone this repository | Source, docs, tests, schemas, samples, eval fixtures |
-| Use one portable skill ZIP | Download UPAW-v4.2.2-Single-Skill.zip | One Agent Skill entry, references, assets, license and notice; no runtime |
-| Prepare an OpenAI skills-only plugin draft | [Download the OpenAI Plugin ZIP](https://github.com/Misty4119/upaw/releases/download/v4.2.2/UPAW-v4.2.2-OpenAI-Plugin.zip) | Root-layout package with 27 skills, metadata, icons, privacy and terms; no runtime or MCP server |
+| Use one portable skill ZIP | Download UPAW-v4.2.3-Single-Skill.zip | One Agent Skill entry, references, assets, license and notice; no runtime |
+| Prepare an OpenAI skills-only plugin draft | [Download the OpenAI Plugin ZIP](https://github.com/Misty4119/upaw/releases/download/v4.2.3/UPAW-v4.2.3-OpenAI-Plugin.zip) | Root-layout package with 27 skills, metadata, icons, privacy and terms; no runtime or MCP server |
 
-The Python package is available from GitHub source and release artifacts. It is **not published to PyPI**. Claude Code and Codex repository marketplaces are self-managed GitHub catalogs, not official vendor-directory listings. UPAW has not been listed in Anthropic's or OpenAI's public directories. No MCP server is bundled.
+The Python package is available from GitHub source and release artifacts. It is **not published to PyPI**. GitHub Copilot CLI and VS Code routes install directly from the repository; they are not curated public listings. Gemini Gallery indexing is automatic and may take time. Claude Code and Codex repository marketplaces are self-managed GitHub catalogs. OpenAI developer identity verification is in review; UPAW has not been submitted for plugin review. No Anthropic public-directory listing is claimed. No MCP server is bundled.
 
 ## Example: inspect the routing recommendation
 
@@ -103,4 +123,4 @@ UPAW is licensed under [Apache License 2.0](LICENSE). The project owner confirme
 
 ## Current limits
 
-UPAW does not promise background work between sessions, automatic host activation, model quality, authenticated external effects, or cross-provider benchmark results. Optional local command workers run with the current process's operating-system permissions; use a real host sandbox when isolation is required. See the [security and authority model](docs/05-security-authority.md).
+UPAW does not promise background work between sessions, automatic host activation, model quality, authenticated external effects, or cross-provider benchmark results. Optional local command workers require an exact job ID and explicit opt-in, then run with the current process's operating-system permissions; this is not a sandbox. Use a real host sandbox when isolation is required. See the [security and authority model](docs/05-security-authority.md).

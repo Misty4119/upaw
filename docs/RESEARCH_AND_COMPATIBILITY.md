@@ -25,10 +25,11 @@ linked official documentation for current behavior.
   checked. See the [customization guide](https://www.skills.sh/docs/customize).
 - **Agent Plugins:** UPAW includes a v1.0.0 `plugin.json` and fixed `skills/`
   location, plus repository-hosted Claude Code and Codex marketplace catalogs.
-  These self-managed catalogs are not official Anthropic/OpenAI directory
-  listings. See the
+  VS Code can install the plugin through a consent-gated repository marketplace
+  deep link when Copilot Agent Host support is available. This is a client-side
+  route, not a curated listing. See the
   [Agent Plugins specification](https://agent-plugins.org/specification) and
-  [compatible clients](https://agent-plugins.org/compatible-clients).
+  [VS Code plugin installation](https://code.visualstudio.com/docs/agent-customization/agent-plugins#_share-and-install-plugins-with-deep-links).
 - **Claude Code:** the GitHub-hosted marketplace points at the repository root;
   Claude Code discovers the existing `skills/` tree by default. The plugin
   manifest also carries Anthropic directory metadata and policy links, but an
@@ -42,7 +43,9 @@ linked official documentation for current behavior.
   `.agents/plugins/marketplace.json` file separately supports Codex CLI and the
   ChatGPT desktop app as a repository marketplace. Uploading a ZIP creates a
   draft and does not publish a directory listing. The optional hosted Skills
-  API is a separate versioned upload service and is not used here. See the
+  API is a separate versioned upload service and is not used here. OpenAI
+  developer identity verification is currently in review; UPAW has not been
+  submitted for plugin review. See the
   [official plugin guide](https://developers.openai.com/plugins/build/plugins),
   [directory submission guide](https://developers.openai.com/plugins/deploy/submission),
   and [Skills API guide](https://developers.openai.com/api/docs/guides/tools-skills).
@@ -56,13 +59,32 @@ linked official documentation for current behavior.
   each host's native documentation and do not claim that a file install proves
   runtime behavior on every host.
 
+## Additional verified host paths
+
+- **Gemini CLI:** a root `gemini-extension.json` exposes the existing 27-skill
+  tree as an extension. The public gallery discovers tagged repositories from
+  the `gemini-cli-extension` topic and root manifest; indexing is automatic,
+  not an accepted vendor review. Gemini CLI 0.49.0 on Windows installed and
+  discovered the extension with Node.js 24.23.0; Node.js 24.19.0 installed the
+  files but exited with a libuv assertion. Node.js 24.20.0 includes the
+  upstream Windows assertion fix. The built-in `gemini skills install` path
+  also completed in an isolated profile. See the [extension reference](https://github.com/google-gemini/gemini-cli/blob/main/docs/extensions/reference.md),
+  [gallery release requirements](https://github.com/google-gemini/gemini-cli/blob/main/docs/extensions/releasing.md),
+  and [Agent Skills support](https://geminicli.com/docs/cli/skills/).
+- **GitHub Copilot CLI:** `gh skill install` can fetch UPAW's primary skill
+  from an immutable release tag into a user-selected host scope. GitHub marks
+  this CLI feature as preview; successful direct installation does not mean
+  GitHub's public skill search has indexed UPAW. See the
+  [GitHub CLI skill manual](https://cli.github.com/manual/gh_skill) and
+  [Copilot skill guide](https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-cloud-agent/add-skills).
+
 ## Design decisions
 
 | Decision | Reason |
 | --- | --- |
 | Keep one UPAW entry and workflow model | ELO and Self-Improving Orchestration inform the design but remain integrated into one product, not parallel controllers. |
 | Keep the portable skill usable without Python | The core value is workflow guidance; local persistence and deterministic utilities are optional. |
-| Publish via GitHub releases, `npx skills`, and repository marketplaces | Git tags and inspectable sources provide simple, versioned installs without maintaining a separate package registry. |
+| Publish via GitHub releases, `npx skills`, `gh skill`, Gemini extensions, and repository marketplaces | Use maintained host installers and inspectable versioned sources without creating a redundant npm wrapper. |
 | Provide Python wheel/sdist as release assets, not PyPI | The CLI remains installable from a version tag; publishing to PyPI adds account and supply-chain operations with no current need. |
 | Keep marketplace catalogs in the repository; do not add an MCP server | UPAW has no live remote service. Repository marketplaces provide native installs; no official vendor-directory listing is claimed. |
 | Require an explicit manifest refresh for new files | Prevents local reports or notes from silently entering a release when a package is rebuilt. |
@@ -72,9 +94,12 @@ linked official documentation for current behavior.
 
 The repository tests target Python 3.11+ and the package uses Python's standard
 library at runtime. CI exercises Windows, macOS, and Linux on supported Python
-versions. The `npx skills` CLI supports a wider set of hosts; that does not mean
-UPAW has been behaviorally evaluated in every host or model. Runtime activation,
-model quality, and external tool effects remain host-dependent.
+versions. Install smoke tests cover the Skills CLI, GitHub Copilot CLI, and
+Gemini CLI skill/extension discovery. The VS Code marketplace link is checked
+against the documented URL format but has not been opened in a local VS Code
+client. These checks establish packaging and file discovery, not cross-model
+or task-quality results. Runtime activation, model quality, and external tool
+effects remain host-dependent.
 
 UPAW's evaluation fixtures are deterministic software checks and proposals.
 They are not cross-model benchmarks and do not establish automatic skill

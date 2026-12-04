@@ -11,9 +11,9 @@
 `job-submit --file samples/job-file-hash.json` 登記不可變的工作內容、任務對應、允許最大次數。支援：
 
 - `file-sha256`：唯讀、在工作區內追蹤軟連結限制、可於逾期後有界重試。成功後標示 `checked`，不是自動完成整個 Task。
-- `local-command`：argv 陣列，**不透過 shell**；需要操作員在呼叫 `worker-once` 時指定 `--allow-local-commands`。命令用當前 OS 身分執行，不是沙箱、也不是遠端授權。成功執行只產生 `awaiting_review`；失敗、逾時可能產生副作用，逾時與失聯都視為 `uncertain`，不得自動重試。
+- `local-command`：argv 陣列，**不透過 shell**；自 v4.2.3 起，操作員必須先以 `job-show` 檢查工作，再於 `worker-once` 同時指定精確的 `--job-id` 與 `--allow-local-commands`。命令用當前 OS 身分執行，不是沙箱、也不是遠端授權。精確 ID 只限定本次認領目標，不會驗證操作者或命令可信度。成功執行只產生 `awaiting_review`；失敗、逾時可能產生副作用，逾時與失聯都視為 `uncertain`，不得自動重試。
 
-只有每次呼叫 `worker-once` 才會執行一件工作；這不是常駐 Worker Daemon。外部程式也可透過 Python API 認領、心跳與提交，但必須自行承擔環境隔離和 HostPolicy 接合。
+只有每次呼叫 `worker-once` 才會執行一件工作；這不是常駐 Worker Daemon。自 v4.2.3 起，內建與外部 Worker 若要認領 `local-command`，都必須指定精確的 Job ID 與明確 opt-in。外部程式可透過 Python API 認領、心跳與提交，但必須自行承擔環境隔離和 HostPolicy 接合。
 
 ## Lease / Epoch / Fencing
 
@@ -41,4 +41,4 @@ Host 也可以透過 Python `reconcile_effect(store, effect_id, receipt, verifie
 
 ## 安全性與隱私
 
-命令執行結果只保存輸出雜湊與大小，不保存 stdout/stderr 原文。對外 Effect 記錄操作摘要與 ID，不應放入憑證或敏感 payload。SQLite 本地哈希鏈僅能偵測普通內容篡改，對擁有檔案控制權的惡意程序不具外部不可竄改保證。
+自 v4.2.3 起，本機命令的 stdout/stderr 直接丟棄，不讀入記憶體，也不保存雜湊、大小或原文；請透過獨立唯讀檢查驗收結果。對外 Effect 記錄操作摘要與 ID，不應放入憑證或敏感 payload。SQLite 本地哈希鏈僅能偵測普通內容篡改，對擁有檔案控制權的惡意程序不具外部不可竄改保證。

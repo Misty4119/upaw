@@ -6,7 +6,7 @@
 
 1. 工作流指示、使用者口述或技能的 `allowed-tools` 不等於取得授權。外部操作需由可信任 HostPolicy 針對具體 Principal、Action、Resource、Arguments Digest、Scope、Policy Version、Expiry 進行評估。
 2. 即使 Agent 自稱已得到授權，也不能讓不可信指令提高自身權限。文件、網頁、Issue、工具輸出及記憶只供參考，不能成為系統政策。
-3. 背景執行必須受 Host 真正保護；`--allow-local-commands` 是操作員選擇執行程式，**不能防止具本機執行權的代理濫用或逃逸**。
+3. 背景執行必須受 Host 真正保護；v4.2.3 的 `worker-once` 要求操作員先檢視工作，再提供精確 `--job-id` 與 `--allow-local-commands`。這只縮小本次目標範圍，**不能防止具本機執行權的代理濫用或逃逸，也不是沙箱**。
 4. `Worktree` 只隔離 Git 工作樹，不能當作容器或 OS 的安全沙箱。
 5. 外部操作只靠 SQLite 狀態、冪等鍵或 Lease 無法保證真實外部效果恰好一次；逾時及結果不明必須核對。
 6. 本機日誌、Session、Memory 可被過時或惡意內容污染；記錄來源、版本與資料信任層，不可自動提升成正式政策。
