@@ -48,8 +48,8 @@
     },
     {
       "path": ".github/ISSUE_TEMPLATE/bug_report.yml",
-      "sha256": "7bf3ede680ef73a83cd998effbb85e4ffd441090d61f51b4f13f1c6fc4ad02ce",
-      "bytes": 1017
+      "sha256": "f3c4f2ea07be72c2bcd99502a2666163d87fd3b6c9a22aeae614cf23632ef700",
+      "bytes": 1065
     },
     {
       "path": ".github/ISSUE_TEMPLATE/config.yml",
