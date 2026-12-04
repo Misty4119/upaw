@@ -76,10 +76,10 @@ official public plugin directories. The plugin loads the 27 skills under
 
 ### Claude Code
 
-Claude Code 2.1.292 or later supports a single shell command:
+Claude Code 2.1.292 or later supports a single shell command. Pin the marketplace source to the release you want:
 
 ```sh
-claude plugin install upaw --marketplace Misty4119/upaw
+claude plugin install upaw --marketplace Misty4119/upaw#v4.2.3
 ```
 
 For earlier Claude Code releases that support plugins, add the marketplace and
@@ -99,10 +99,10 @@ claude plugin update upaw@upaw
 
 ### Codex CLI
 
-Add the repository marketplace and install the plugin:
+Add the release-pinned repository marketplace and install the plugin:
 
 ```sh
-codex plugin marketplace add Misty4119/upaw
+codex plugin marketplace add Misty4119/upaw@v4.2.3
 codex plugin add upaw@upaw
 ```
 
@@ -127,6 +127,10 @@ specific release with all 27 skills, use the extension route:
 gemini extensions install https://github.com/Misty4119/upaw --ref v4.2.3
 ```
 
+The skill install asks you to confirm the source. In an already-open Gemini
+CLI session, run `/skills reload` to refresh skill discovery. The skill command
+uses the default branch; the extension command pins the release tag.
+
 The extension bundles Agent Skills from the repository's `skills/` directory.
 It does not register MCP servers, hooks, shell commands, or background tasks.
 Gemini CLI asks for consent when installing an extension. To check the
@@ -149,8 +153,8 @@ check `gemini extensions list` before retrying. See the
 
 ### GitHub Copilot CLI
 
-GitHub CLI's `gh skill` feature can install the primary skill into the
-GitHub Copilot user profile:
+GitHub CLI 2.90.0 or later's preview `gh skill` feature can install the
+primary skill into the GitHub Copilot user profile:
 
 ```sh
 gh skill install Misty4119/upaw universal-persistent-agent-workflow@v4.2.3 --agent github-copilot --scope user
@@ -200,10 +204,11 @@ declared. With [uv](https://docs.astral.sh/uv/):
 uvx --from "git+https://github.com/Misty4119/upaw.git@v4.2.3" upaw --help
 ```
 
-Or install a persistent tool:
+This runs the help command in uv's temporary tool environment; it does not
+install a persistent `upaw` executable. To install a persistent tool, run:
 
 ```sh
-uv tool install --from "git+https://github.com/Misty4119/upaw.git@v4.2.3" upaw
+uv tool install --from "git+https://github.com/Misty4119/upaw.git@v4.2.3" universal-persistent-agent-workflow
 upaw --help
 ```
 
