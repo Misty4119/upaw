@@ -87,18 +87,21 @@ search result for UPAW.
 ## Broader launch and feedback channels
 
 - **Product Hunt** is a free, general product launch page, not an agent package
-  registry. It requires a personal account with a verified email, product
-  metadata, a logo and at least one gallery image. The maker should be present
-  to answer feedback; its rules prohibit asking for or paying for upvotes. It
-  is a reasonable launch-day experiment once the product page has clear
-  install screenshots and a short demo. The owner must post from their own
-  personal account. [Launch FAQ](https://help.producthunt.com/en/articles/17734646-8-launch-faq-and-myths) · [Product page requirements](https://help.producthunt.com/en/articles/17834537-4-build-your-product-page) · [Promotion rules](https://help.producthunt.com/en/articles/17734384-5-how-to-promote-your-launch-and-what-to-avoid)
-- **Hacker News Show HN** can fit because UPAW is downloadable and users can
-  install and try it without signing up for a UPAW service. It is not a landing
-  page submission: the person posting must have built the project, be available
-  to discuss it, and explain what is interesting about it. HN says not to ask
-  for votes and not to post generated text. The owner should write and post any
-  Show HN personally after preparing a concise, runnable demo. [Show HN rules](https://news.ycombinator.com/showhn.html) · [HN guidelines](https://news.ycombinator.com/newsguidelines.html)
+  registry. Its current requirements include a personal account with a verified
+  email, posting access, product metadata, a logo and at least one gallery
+  image. The maker should be present to answer feedback; its rules prohibit
+  asking for or paying for upvotes. It is a reasonable launch-day experiment
+  once the page has clear install screenshots and a short demo. The owner must
+  post from their own personal account; no owner account or posting access was
+  verified here. [Launch FAQ](https://help.producthunt.com/en/articles/17734646-8-launch-faq-and-myths) · [Product page requirements](https://help.producthunt.com/en/articles/17834537-4-build-your-product-page) · [Promotion rules](https://help.producthunt.com/en/articles/17734384-5-how-to-promote-your-launch-and-what-to-avoid)
+- **Hacker News Show HN** could fit because UPAW is downloadable and users can
+  try it without a UPAW account or service. However, the current HN notice says
+  Show HNs are temporarily restricted and asks newer users to first become
+  contributors. A post must be the maker's own, non-trivial project, with the
+  author available to discuss it. HN prohibits generated or AI-edited post
+  text and discourages using the site primarily for promotion. Do not submit
+  until the restriction changes and the owner personally writes and posts a
+  substantive, runnable demo. [Current Show HN notice](https://news.ycombinator.com/showlim) · [Show HN rules](https://news.ycombinator.com/showhn.html) · [HN guidelines](https://news.ycombinator.com/newsguidelines.html)
 
 These are awareness/feedback channels, not durable install registries. They
 should follow useful releases or a concrete public demo rather than repeat the
