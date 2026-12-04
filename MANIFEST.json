@@ -88,8 +88,8 @@
     },
     {
       "path": ".github/workflows/pages.yml",
-      "sha256": "e5c97309537014baf2a0f1b2d6699710b49b399402b3d5087e351b266b4c79cc",
-      "bytes": 1357
+      "sha256": "aefb11b284ff9c108e01ce9694d5f137368db9cb802cdf63dc43510a0240c5ec",
+      "bytes": 1490
     },
     {
       "path": ".github/workflows/release.yml",
@@ -103,8 +103,8 @@
     },
     {
       "path": "CHANGELOG.md",
-      "sha256": "444a587fb0521c561aabe0fb648b5219b950d3535a0cb9b956e5be7cc8c1147b",
-      "bytes": 7503
+      "sha256": "f48282f4f8a69837268b35e229be8972e209266ccd3c5b76a4ebf84fc90a4ebe",
+      "bytes": 7629
     },
     {
       "path": "CODE_OF_CONDUCT.md",
