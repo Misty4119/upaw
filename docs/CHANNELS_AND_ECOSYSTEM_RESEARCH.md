@@ -5,19 +5,22 @@ supported client versions, and review queues can change.
 
 ## Existing baseline
 
-UPAW already has a public GitHub repository and v4.2.3 release, a GitHub Pages
-site, a Skills.sh community listing, a `npx skills` path, and repository-hosted
-Claude Code and Codex/ChatGPT desktop plugin catalogs. OpenAI's official plugin
-submission is a separate account review and does not prevent work on the
-channels below. A marketplace page, an installable repository, and a reviewed
-vendor directory are different distribution states.
+UPAW has a public GitHub repository and the published v4.2.3 release, a live
+GitHub Pages site, a public Skills.sh repository page, a `npx skills` install
+path, and repository-hosted Claude Code and Codex/ChatGPT desktop plugin
+catalogs. The Skills.sh page currently identifies the primary workflow skill;
+it does not establish that all 27 skills are separately listed or ranked.
+OpenAI identity verification is still in review, and UPAW has not been
+submitted to its official plugin directory. A reachable page, an installable
+repository, an automatically indexed gallery entry, and a reviewed vendor
+listing are different distribution states.
 
 ## Highest-value additional channels
 
 | Channel | What it offers | UPAW fit and requirements | Recommendation |
 | --- | --- | --- | --- |
-| **Gemini CLI Extension Gallery** | A vendor-maintained public gallery and native `gemini extensions install` flow. | UPAW now has the root manifest and a pinned extension install path. The gallery auto-indexes a public GitHub repository after it has a root `gemini-extension.json`, the `gemini-cli-extension` repository topic, and a tag; there is no application form. Indexing uses GitHub Code Search, so the docs allow for a 24–48 hour or longer delay. | **Ready for automatic indexing after v4.2.3 is tagged and the repository topic is added.** Do not call it listed until it appears in the Gallery. Local extension smoke tests passed with Gemini CLI 0.49.0 and Node.js 24.23.0; Node 24.19.0 has an upstream Windows libuv assertion at exit. [Gallery/release rules](https://github.com/google-gemini/gemini-cli/blob/main/docs/extensions/releasing.md) · [Extension format](https://github.com/google-gemini/gemini-cli/blob/main/docs/extensions/reference.md) · [Agent Skills](https://geminicli.com/docs/cli/skills/) |
-| **GitHub Copilot CLI skill commands** | GitHub-native search, preview, installation, update, and repository publishing commands. | `gh skill` is public preview and requires GitHub CLI 2.90.0+. A user can install directly from a repository with `gh skill install Misty4119/upaw universal-persistent-agent-workflow@v4.2.3 --agent github-copilot --scope user`. Local research verified `gh skill preview Misty4119/upaw upaw-evidence`; `gh skill search upaw-pattern-build` returned no result at check time, so do not claim that UPAW is already indexed in search. `gh skill publish` creates a GitHub Release; it is not a separate skills directory and would overlap UPAW's release workflow. | **Direct install command added.** Keep search results labelled preview/index-dependent. Do not run the publisher command as a second release mechanism; it duplicates UPAW's existing release workflow. [GitHub instructions](https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-cloud-agent/add-skills) · [`gh skill` manual](https://cli.github.com/manual/gh_skill) · [`gh skill publish`](https://cli.github.com/manual/gh_skill_publish) |
+| **Gemini CLI Extension Gallery** | A vendor-maintained public gallery and native `gemini extensions install` flow. | UPAW has the root manifest, the `gemini-cli-extension` topic, and the published v4.2.3 tag. The official gallery auto-indexes public tagged repositories with the root manifest and topic; there is no application form. Its crawler runs daily and relies on GitHub Code Search, which can lag 24–48 hours or longer. At this check, the official code-search API query for `repo:Misty4119/upaw filename:gemini-extension.json` returned 0, so the gallery listing is **pending**, not live. The exact release install succeeded with Gemini CLI 0.49.0 on Windows and listed all 27 skills. | **Eligible and waiting for indexing.** If still absent after 24–48 hours, use the official GitHub search URL to trigger/check manifest indexing, then wait for the next crawler cycle. Do not call it listed until it appears in the Gallery. Local smoke tests passed with Node.js 24.23.0; Node 24.19.0 has an upstream Windows libuv assertion at exit. [Gallery/release rules](https://github.com/google-gemini/gemini-cli/blob/main/docs/extensions/releasing.md) · [Extension format](https://github.com/google-gemini/gemini-cli/blob/main/docs/extensions/reference.md) · [Agent Skills](https://geminicli.com/docs/cli/skills/) |
+| **GitHub Copilot CLI skill commands** | GitHub-native search, preview, installation, update, and repository publishing commands. | `gh skill` is public preview and requires GitHub CLI 2.90.0+. A user can install directly from a repository with `gh skill install Misty4119/upaw universal-persistent-agent-workflow@v4.2.3 --agent github-copilot --scope user`. The version-pinned install was smoke-tested in an isolated directory using `--dir`; it fetched tag v4.2.3. Search is index-dependent; do not claim that UPAW is already indexed in public search. `gh skill publish` creates a GitHub Release; it is not a separate skills directory and would overlap UPAW's release workflow. | **Direct install verified; public search/listing not claimed.** Keep the preview label and version pin visible. Do not run the publisher command as a second release mechanism; it duplicates UPAW's existing release workflow. [GitHub instructions](https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-cloud-agent/add-skills) · [`gh skill` manual](https://cli.github.com/manual/gh_skill) · [`gh skill publish`](https://cli.github.com/manual/gh_skill_publish) |
 | **VS Code / Copilot Customization Marketplace** | Native browse and install for individual skills and agent plugins; plugin install deep links are supported. | The unified Customization Marketplace is in preview and its experimental GitHub Feed can search for skills. VS Code also supports Agent Plugins 1.0 packages with a root `plugin.json` and `skills/` tree; UPAW has both. A repository marketplace can be added by users, and a deep link can ask them to confirm adding it and installing `upaw`. Enterprise policy and harness choice can disable or hide these surfaces. | **Link added from the documented format; local install not tested because the `code` CLI is unavailable.** Present it as a preview client path, not a curated listing. Agent plugins are distinct from Visual Studio extensions, so a VS Code extension wrapper is unnecessary. [Marketplace and skills](https://code.visualstudio.com/docs/agent-customization/overview) · [Agent Skills reference](https://code.visualstudio.com/docs/agents/reference/agent-skills-reference) · [Agent Plugin manifest and deep links](https://code.visualstudio.com/docs/agents/reference/agent-plugin-reference) |
 | **GitHub's Awesome Copilot external-plugin catalog** | A curated catalog surfaced in Copilot CLI and VS Code. | Current contribution docs allow public GitHub-hosted external plugins through an issue form. The form requests a tag/ref and immutable commit SHA, license, author and listing metadata, and factual policy confirmations. Intake runs manifest/skill validation and a Copilot CLI install smoke test, then a maintainer reviews it. Apache-2.0 is an accepted SPDX expression. Updates need a new pinned ref/SHA and another review cycle. | **Not submitted.** Its contribution terms say contributions are licensed under MIT; the user ruled out accepting additional legal agreements. Keep this channel closed unless that permission changes. [Contribution and external-plugin workflow](https://github.com/github/awesome-copilot/blob/main/CONTRIBUTING.md) · [Plugin catalog](https://github.com/github/awesome-copilot/blob/main/docs/README.plugins.md) |
 | **Anthropic's official plugin directory** | One listing can reach claude.ai, Cowork, and Claude Code through account sync. | Submission is through Anthropic's developer portal and requires a paid claude.ai plan (Pro, Max, Ultra, or an authorized Team/Enterprise owner). UPAW already has a Claude plugin manifest, marketplace metadata, privacy/terms URLs, and public source. Portal validation and human review remain. | **Pursue if the owner has an eligible Claude plan.** This is separate from the existing Claude Code repository marketplace and OpenAI's review. [Publish and distribute](https://code.claude.com/docs/en/plugins/publish) |
@@ -32,6 +35,9 @@ this checkout produced these results:
 - `gh skill search upaw-pattern-build` returned an empty result. GitHub's
   documented search uses public code search and is in preview; this is not
   evidence that direct repository installation is broken.
+- `gh skill install Misty4119/upaw universal-persistent-agent-workflow@v4.2.3
+  --dir <temporary-directory>` resolved the tag and installed the primary skill
+  in an isolated directory. No project or user profile was changed.
 - `gh skill publish --dry-run` failed on the repository-root skill because
   its directory is `.` while its declared name is
   `universal-persistent-agent-workflow`.
@@ -42,6 +48,33 @@ this checkout produced these results:
 These checks make GitHub CLI a real additional **installation** route today.
 They do not establish an independent curated marketplace listing or a live
 search result for UPAW.
+
+### Live distribution checks after v4.2.3
+
+- The public release is [v4.2.3](https://github.com/Misty4119/upaw/releases/tag/v4.2.3).
+  Its Complete ZIP, Single-Skill ZIP, OpenAI skills-only ZIP, Python wheel,
+  source archive, and `SHA256SUMS` are reachable; all five listed artifact
+  digests matched files downloaded from the release.
+- The project site returned HTTP 200. The public
+  [Skills.sh repository page](https://skills.sh/Misty4119/upaw) also returned
+  HTTP 200 and currently describes **one** skill: the primary
+  `universal-persistent-agent-workflow`. Do not describe that page as a
+  27-skill directory listing.
+- A v4.2.3 launch announcement is published in the repository's
+  [Announcements discussion](https://github.com/Misty4119/upaw/discussions/6).
+  This is an owned-project feedback channel, not an external directory listing.
+- The primary skill installed from the v4.2.3 GitHub tag through the Skills
+  CLI. A separate isolated full-depth Codex install discovered all 27 skills;
+  it was run with `DISABLE_TELEMETRY=1`, so this validation did not create a
+  Skills.sh install-count signal. The Skills CLI documents that opting out
+  disables its anonymous install telemetry. [CLI reference](https://www.skills.sh/docs/cli)
+- The Python runtime command
+  `uvx --from "git+https://github.com/Misty4119/upaw.git@v4.2.3" upaw --help`
+  built the tagged Git source and ran successfully. `uvx` runs tools from an
+  isolated temporary environment and supports Git/tag sources. [uv tool guide](https://docs.astral.sh/uv/guides/tools/)
+- The tagged Gemini extension installed from GitHub Releases in an isolated
+  temporary profile and listed all 27 skills. This verifies the native install
+  path, not gallery indexing or model behavior.
 
 ## Other viable paths with material constraints
 
@@ -89,15 +122,19 @@ same announcement.
 
 ## Recommended order
 
-1. Release v4.2.3, add the `gemini-cli-extension` topic, and wait for the
-   Gemini Gallery crawler. Verify the listing before calling it live.
-2. Keep the `gh skill` install command visible, but label the feature as
-   preview and do not claim that UPAW appears in public search.
+1. v4.2.3 is released and the required Gemini topic is present. The native
+   install works, but GitHub Code Search currently returns zero for the root
+   manifest. Wait for indexing; if the gallery is still absent after 24–48
+   hours, trigger/check GitHub code indexing as Gemini's official guide says.
+2. Keep the `gh skill` direct install command visible, label the feature as
+   preview, and do not claim that UPAW appears in public search.
 3. Treat VS Code's deep link as an optional preview path until it has been
    tested in a supported Copilot Agent Host client.
-4. OpenAI developer identity verification is in review; UPAW has not been
-   submitted for the plugin directory. If the owner has an eligible Claude
-   plan, Anthropic's official directory is another separate submission path.
+4. OpenAI developer identity verification is still in review; the owner reports
+   the portal estimates 90 days. Treat this as an account-verification estimate,
+   not an official plugin-review or listing SLA. UPAW has not been submitted for
+   the plugin directory. If the owner has an eligible Claude plan, Anthropic's
+   official directory is another separate submission path.
 5. Consider PyPI only if the optional Python runtime becomes a first-class
    distribution target. Product Hunt and Show HN are human-led launch and
    feedback channels, not package registries.
@@ -119,7 +156,7 @@ documentation, repositories, or terms as of **2026-12-04**.
 | **Hugging Face Skills Marketplace** | Hugging Face exposes a curated marketplace with `hf skills list/add/update`; the repository says users can contribute skills, and its publish script generates the marketplace metadata from the maintained repo. Its documented skills focus on Hub, datasets, model training, and related HF workflows; this is not an open index for arbitrary skill packs. [HF Skills docs](https://huggingface.co/docs/hub/agents-skills) · [Repository contribution/publish instructions](https://github.com/huggingface/skills#contribute-or-customize-a-skill) | Do not submit the general UPAW pack. Revisit only if UPAW authors a genuinely Hugging Face-specific skill with accurate Hub procedures; then follow the repository PR workflow and maintainer review. |
 | **NVIDIA Verified Agent Skills** | NVIDIA's catalog is for product-owned skills. Skill changes are made in the owning source repo and use the NVSkills request/signing workflow; new catalog entries require an owner/team path. The trust pipeline includes security scanning, task-set evaluation, signed artifacts, and skill cards. Apache-2.0 is an allowed license, but the source repo must attest OSS clearance and no additional licenses/components; commits require DCO sign-off. [NVIDIA skills](https://docs.nvidia.com/skills/) · [Contribution requirements](https://github.com/NVIDIA/skills/blob/main/CONTRIBUTING.md) | Not a suitable directory for the generic UPAW framework. Consider only a concrete NVIDIA-specific workflow with a product-team sponsor and the required review/signing work; do not claim NVIDIA verification from ordinary `npx skills` installation. |
 | **npm package + `skills sync`** | The current Vercel CLI documents stable `npx skills sync` (since CLI 1.9; `experimental_sync` remains an alias): it reads installed npm dependencies and links discovered root or `skills/<name>/SKILL.md` entries into agent directories. A project's `skills` array in `package.json` is separately described as a proposal/RFC, so do not rely on that field as settled behavior. npm Trusted Publishing can publish from GitHub Actions with OIDC instead of long-lived tokens and automatically attach provenance when both the package and source repository are public; it requires configuring the npm package's trusted publisher. [CLI sync docs](https://github.com/vercel-labs/skills/blob/main/docs/commands.md#skills-sync) · [npm Trusted Publishing](https://docs.npmjs.com/trusted-publishers/) | Possible versioned package channel, but UPAW has no `package.json` and its existing `npx skills add Misty4119/upaw` path already installs the skills directly. A skills-only npm package would add a parallel manifest, namespace/account setup, release automation, and support burden. Defer unless users specifically need npm-lockfile-managed skill dependencies. This does not justify advertising `npx upaw`. |
-| **uv Git installation for the Python runtime** | `uvx` and `uv tool install` officially support package sources from Git and can pin a tag or commit. UPAW's `pyproject.toml` defines an `upaw` executable and a tagged version, so a candidate is `uvx --from git+https://github.com/Misty4119/upaw@v4.2.3 upaw --help` or `uv tool install git+https://github.com/Misty4119/upaw@v4.2.3`. [uv tool sources](https://docs.astral.sh/uv/guides/tools/) | Worth testing as a direct runtime install option; it is not a skills directory or registry listing. The exact UPAW commands were not smoke-tested in this research pass, so do not document them as verified until run against a release tag. |
+| **uv Git installation for the Python runtime** | `uvx` and `uv tool install` support Git package sources and pinned tags or commits. UPAW's `pyproject.toml` defines the `upaw` command. The exact command `uvx --from "git+https://github.com/Misty4119/upaw.git@v4.2.3" upaw --help` built the release tag and ran successfully. [uv tool sources](https://docs.astral.sh/uv/guides/tools/) | **Verified direct runtime install.** This is a runtime distribution path, not a skill directory or listing. It remains GitHub-hosted; UPAW is not published to PyPI. |
 | **Open VSX Registry** | Open VSX publishes VS Code extensions as `.vsix` packages. Publishing requires an Eclipse account, an Open VSX namespace, a token, and accepting the Eclipse Foundation Publisher Agreement. [Publishing guide](https://github.com/eclipse-openvsx/openvsx/wiki/Publishing-Extensions) | Do not create a VS Code extension wrapper just to place Agent Skills there. UPAW already has an Agent Plugin install path; Agent Plugins are not VS Code extensions, and the extra publisher agreement is outside the current authorization. |
 
 ### Discovery and packaging improvements worth keeping
